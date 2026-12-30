@@ -1,10 +1,10 @@
 /* Markiva — Editorial Monochrome Black & White Design System */
 
 :root {
-  --bg: #f6f6f5;
+  --bg: #ffffff;
   --bg-elev: #ffffff;
-  --bg-soft: #eeeeee;
-  --bg-pill: #e4e4e4;
+  --bg-soft: #f3f3f3;
+  --bg-pill: #eaeaea;
   --ink: #0b0b0b;
   --ink-soft: #424242;
   --ink-muted: #717171;
@@ -73,17 +73,7 @@ body {
   color: var(--ink);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  background-image:
-    linear-gradient(to right, rgba(0,0,0,0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0,0,0,0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
   min-height: 100vh;
-}
-
-[data-theme="dark"] body {
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.028) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.028) 1px, transparent 1px);
 }
 
 button, input, textarea, select {
@@ -169,11 +159,10 @@ img { display: block; max-width: 100%; }
 }
 
 .brand-sub {
-  font-size: 0.7rem;
-  color: var(--ink-muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  font-weight: 500;
 }
 
 .search-wrap {
