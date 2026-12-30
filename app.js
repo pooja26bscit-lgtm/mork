@@ -875,16 +875,26 @@
       return `${m.statement} ${m.answer} ${m.explanation}`.toLowerCase().includes(q);
     });
 
-    return { sites, videos, glossary, textbook, myths };
+    const arts = (DATA.traditionalArts || []).filter((a) => {
+      if (!q) return false;
+      return `${a.title} ${a.origin} ${a.category} ${a.easyDesc} ${a.materials}`.toLowerCase().includes(q);
+    });
+
+    const stories = (DATA.heritageStories || []).filter((st) => {
+      if (!q) return false;
+      return `${st.title} ${st.region} ${st.story}`.toLowerCase().includes(q);
+    });
+
+    return { sites, videos, glossary, textbook, myths, arts, stories };
   }
 
   function renderSearchHub() {
     const box = document.getElementById("searchHubContainer");
     const q = searchQuery.trim();
-    const popular = ["Symmetry", "Water", "Earthquake", "UNESCO", "Chola", "Silk Road", "Astronomy", "Mudbrick", "Std 10", "Taj Mahal"];
+    const popular = ["Symmetry", "Pietra Dura", "Mud Festival", "Water", "Earthquake", "UNESCO", "Chola", "Silk Road", "Std 10", "Taj Mahal"];
     const recent = Array.isArray(state.recentSearches) ? state.recentSearches : [];
     const results = runTopicSearch(q);
-    const total = results.sites.length + results.videos.length + results.glossary.length + results.textbook.length + results.myths.length;
+    const total = results.sites.length + results.videos.length + results.glossary.length + results.textbook.length + results.myths.length + results.arts.length + results.stories.length;
 
     let bodyHtml = "";
     if (!q) {
@@ -918,15 +928,17 @@
       const showSites = searchCategory === "all" || searchCategory === "sites";
       const showVideos = searchCategory === "all" || searchCategory === "videos";
       const showGlossary = searchCategory === "all" || searchCategory === "glossary";
+      const showCulture = searchCategory === "all" || searchCategory === "culture";
       const showTextbook = searchCategory === "all" || searchCategory === "textbook";
 
       bodyHtml = `
         <div class="chip-row" style="margin-bottom:18px;">
           <button class="chip ${searchCategory === "all" ? "active" : ""}" type="button" data-scat="all">All (${total})</button>
-          <button class="chip ${searchCategory === "sites" ? "active" : ""}" type="button" data-scat="sites">Heritage Sites (${results.sites.length})</button>
-          <button class="chip ${searchCategory === "videos" ? "active" : ""}" type="button" data-scat="videos">Video Lessons (${results.videos.length})</button>
-          <button class="chip ${searchCategory === "glossary" ? "active" : ""}" type="button" data-scat="glossary">Vocabulary (${results.glossary.length})</button>
-          <button class="chip ${searchCategory === "textbook" ? "active" : ""}" type="button" data-scat="textbook">Textbook Topics (${results.textbook.length + results.myths.length})</button>
+          <button class="chip ${searchCategory === "sites" ? "active" : ""}" type="button" data-scat="sites">Sites (${results.sites.length})</button>
+          <button class="chip ${searchCategory === "culture" ? "active" : ""}" type="button" data-scat="culture">Art &amp; Stories (${results.arts.length + results.stories.length})</button>
+          <button class="chip ${searchCategory === "videos" ? "active" : ""}" type="button" data-scat="videos">Videos (${results.videos.length})</button>
+          <button class="chip ${searchCategory === "glossary" ? "active" : ""}" type="button" data-scat="glossary">Words (${results.glossary.length})</button>
+          <button class="chip ${searchCategory === "textbook" ? "active" : ""}" type="button" data-scat="textbook">Textbook (${results.textbook.length + results.myths.length})</button>
         </div>
 
         ${showSites && results.sites.length ? `
@@ -945,6 +957,32 @@
                 </article>
               `).join("")}
             </div>
+          </div>
+        ` : ""}
+
+        ${showCulture && (results.arts.length || results.stories.length) ? `
+          <div class="search-result-group">
+            <h3 class="search-group-title">Traditional Art, Architecture &amp; Stories (${results.arts.length + results.stories.length})</h3>
+            ${results.arts.map((a) => `
+              <div class="search-list-card">
+                <div>
+                  <span class="era-pill" style="display:inline-block;margin-bottom:4px;font-size:0.65rem;">${escapeHtml(a.category)}</span>
+                  <div><strong>${escapeHtml(a.title)}</strong> <span style="font-size:0.78rem;color:var(--ink-muted);">· ${escapeHtml(a.origin)}</span></div>
+                  <div style="font-size:0.84rem;color:var(--ink-soft);">${escapeHtml(a.easyDesc)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" data-sr-site="${escapeHtml(a.siteId)}">Open Lesson</button>
+              </div>
+            `).join("")}
+            ${results.stories.map((st) => `
+              <div class="search-list-card">
+                <div>
+                  <span class="era-pill" style="display:inline-block;margin-bottom:4px;font-size:0.65rem;">${escapeHtml(st.region)}</span>
+                  <div><strong>${escapeHtml(st.title)}</strong></div>
+                  <div style="font-size:0.84rem;color:var(--ink-soft);">${escapeHtml(st.story)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" data-sr-site="${escapeHtml(st.siteId)}">Open Lesson</button>
+              </div>
+            `).join("")}
           </div>
         ` : ""}
 
@@ -2790,8 +2828,11 @@
       e.preventDefault();
       searchQuery = document.getElementById("globalSearch").value;
       searchCategory = "all";
-      saveRecentSearch(searchQuery);
+      if (searchQuery.trim()) saveRecentSearch(searchQuery);
       switchTab("search");
+      if (!searchQuery.trim()) {
+        setTimeout(() => document.getElementById("hubSearchInput")?.focus(), 120);
+      }
     });
 
     document.getElementById("globalSearch").addEventListener("input", (e) => {
