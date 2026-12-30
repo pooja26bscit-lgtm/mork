@@ -2407,6 +2407,14 @@
             ${renderStarButton({ id: `${site.id}:easy`, siteId: site.id, siteName: site.name, label: "Easy Summary", text: site.easyExplain })}
           </div>
         ` : ""}
+        ${Array.isArray(site.clearSteps) && site.clearSteps.length ? `
+          <div class="mk-card" style="padding:14px 16px;margin:12px 0;gap:8px;">
+            <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Clear 3-Point Explanation</div>
+            <ul style="margin:0;padding-left:18px;display:grid;gap:6px;font-size:0.9rem;line-height:1.45;">
+              ${site.clearSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
         ${tbPic ? `
           <div class="mk-card" style="padding:14px;margin:14px 0;">
             <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Textbook Diagram · ${escapeHtml(tbPic.topic)}</div>

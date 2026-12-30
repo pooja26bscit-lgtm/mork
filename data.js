@@ -40,6 +40,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 696, y: 215 },
       summary: "A famous white marble building in Agra built to remember Mumtaz Mahal, known for its mirror-like balance and garden pools.",
       easyExplain: "In simple words: A king built this white marble monument out of love. Everything on the left matches the right, and the four corner towers lean slightly outward so they won't fall on the main building during an earthquake.",
+      clearSteps: [
+        "What it is: A white marble monument in Agra built in 1653 CE.",
+        "How it stays safe: The four tall corner towers tilt slightly outward away from the tomb.",
+        "Remember for exams: Famous for mirror balance (symmetry), Charbagh 4-part garden, and Pietra Dura gemstone flowers."
+      ],
       story: [
         "In 1632, Emperor Shah Jahan started building the Taj Mahal to honor his wife, Mumtaz Mahal. About 20,000 skilled workers, artists, and builders worked together for over 20 years.",
         "The white marble building sits inside a big four-part garden with long water pools. The water reflects the dome like a giant mirror, turning pink in the morning, bright white at noon, and golden at sunset.",
@@ -94,6 +99,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 702, y: 263 },
       summary: "A tall Chola stone temple built from heavy granite blocks that lock together like puzzle pieces without any cement.",
       easyExplain: "In simple words: Over 1,000 years ago, builders stacked huge granite stones without any glue or cement. They fit so tightly that the tall tower still stands strong today.",
+      clearSteps: [
+        "What it is: A 66-meter granite temple in Thanjavur built by King Rajaraja Chola I in 1010 CE.",
+        "How it stays strong: Stones lock together like puzzle pieces with zero cement.",
+        "Remember for exams: Has an 80-ton top stone and Tamil wall carvings about Chola art and life."
+      ],
       story: [
         "King Rajaraja Chola I built the Brihadeeswarar Temple in just seven years. Its main tower rises 66 meters high above the flat fields of Thanjavur in South India.",
         "What makes it amazing is that builders used zero cement or glue. They cut hard granite stones so neatly that the blocks lock together by their own weight — even though they had to carry over 130,000 tons of stone from faraway hills.",
@@ -148,6 +158,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 562, y: 204 },
       summary: "The oldest Wonder of the Ancient World, made from 2.3 million giant stone blocks.",
       easyExplain: "In simple words: Ancient Egyptians built this giant triangle-shaped tomb for their king using millions of heavy stones, lined up almost perfectly with North, South, East, and West.",
+      clearSteps: [
+        "What it is: A 4,500-year-old stone pyramid in Egypt built for Pharaoh Khufu.",
+        "How it works: Built from 2.3 million stone blocks with empty rooms inside to spread out heavy weight.",
+        "Remember for exams: Tallest human building for nearly 3,800 years and aligned with true North, South, East, West."
+      ],
       story: [
         "Built for King (Pharaoh) Khufu around 2560 BCE, the Great Pyramid was 146.6 meters tall. It stayed the tallest building on Earth for nearly 3,800 years!",
         "Historians found out that it was built by thousands of skilled workers, stone cutters, boat crews, and cooks who lived in a nearby town with bakeries and doctors.",
@@ -202,6 +217,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 583, y: 202 },
       summary: "A desert city carved straight into pink rock cliffs, kept alive by smart water pipes.",
       easyExplain: "In simple words: Instead of stacking bricks up, people carved buildings right into giant pink canyon rocks. They also built clay pipes and dams to catch every drop of desert rain.",
+      clearSteps: [
+        "What it is: A desert city in Jordan carved straight into rose-red rock cliffs.",
+        "How it survived: Nabataean builders used stone dams, clay water pipes, and underground tanks to save rainwater.",
+        "Remember for exams: Entered through the narrow Siq canyon; famous for top-down cliff carving."
+      ],
       story: [
         "Hidden behind a narrow rocky path called the Siq, Petra was the busy home of the Nabataeans — smart desert traders who sold spices, silk, and perfumes.",
         "Instead of building with bricks from the ground up, artists carved whole buildings from the top down straight into the pink sandstone cliffs.",
@@ -256,6 +276,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 515, y: 162 },
       summary: "The biggest ancient Roman stadium, which invented numbered gates still used in sports stadiums today.",
       easyExplain: "In simple words: The Romans built a huge round stone stadium for 50,000 people. Its 76 numbered doors let everyone walk out in minutes — just like today's cricket or football stadiums.",
+      clearSteps: [
+        "What it is: Rome's biggest ancient stone and concrete stadium (opened 80 CE).",
+        "How it worked: 76 numbered exit doors (vomitoria) emptied 50,000 people in under 15 minutes.",
+        "Remember for exams: Inspired modern sports stadiums; had underground tunnels and wooden lifts (Hypogeum)."
+      ],
       story: [
         "Opened in 80 CE in Rome, the Colosseum was built from strong limestone and early Roman concrete. It could hold about 50,000 people!",
         "If you have ever walked through a numbered stadium gate, you used a Roman idea: 76 numbered doorways let huge crowds enter or leave in under 15 minutes.",
@@ -310,6 +335,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 542, y: 171 },
       summary: "A famous marble temple on a hill in Athens that uses gentle curves to look perfectly straight.",
       easyExplain: "In simple words: Ancient Greek builders knew our eyes can play tricks on us, so they gave the floor and columns tiny curves to make the whole temple look crisp and straight.",
+      clearSteps: [
+        "What it is: A famous marble temple on the Acropolis hill in Athens, Greece (432 BCE).",
+        "How it works: Gentle curves on columns (entasis) and floor fix eye illusions so lines look straight.",
+        "Remember for exams: Symbol of Athenian democracy; originally painted in bright blue, red, and gold."
+      ],
       story: [
         "Standing high on the Acropolis hill, the Parthenon was finished in 432 BCE to honor Athena, the patron goddess of Athens, and celebrate Greek learning and democracy.",
         "Greek builders noticed that long, dead-flat stone lines can look slightly bent from far away. So they curved the marble floor slightly upward and made the columns gently wider in the middle.",
@@ -364,6 +394,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 263, y: 318 },
       summary: "An Inca mountain city in Peru built with puzzle-fit stones that stay safe during earthquakes.",
       easyExplain: "In simple words: High in the misty Andes mountains, Inca builders stacked granite stones without glue so they can shake gently in an earthquake and settle right back in place.",
+      clearSteps: [
+        "What it is: An Inca mountain city high in Peru (built around 1450 CE).",
+        "How it stays safe: Cement-free stones dance safely in earthquakes, and 60% hidden gravel drains stop landslides.",
+        "Remember for exams: Famous for stepped farm terraces and the Intihuatana sun-watching stone."
+      ],
       story: [
         "High in the Andes mountains at 2,430 meters up, Machu Picchu was built around 1450 CE as a royal home and sky-watching center for Inca Emperor Pachacuti.",
         "Even without iron tools or wheeled carts, Inca workers shaped stones so tightly that not even a knife blade fits between them. With no cement, the stones can wiggle safely during earthquakes and settle back down.",
@@ -418,6 +453,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 204, y: 229 },
       summary: "An ancient Maya city whose main pyramid has 365 steps — one for every day of the year.",
       easyExplain: "In simple words: The Maya people built a giant step pyramid that works like a stone calendar and makes a bird-like echo when you clap your hands in front of it.",
+      clearSteps: [
+        "What it is: A Maya city in Mexico featuring the El Castillo step pyramid.",
+        "How it works: 4 stairways × 91 steps + 1 top temple = 365 days in a solar year.",
+        "Remember for exams: Equinox sunlight draws a snake shadow, and handclaps echo like a quetzal bird."
+      ],
       story: [
         "Surrounded by green jungle in Mexico, Chichen Itza was a lively Maya city famous for science, sports, and watching the stars.",
         "Its main pyramid (El Castillo) hides a calendar in stone: each of its four staircases has 91 steps. Multiply 91 by 4 and add the top platform — you get 365, the days in a year!",
@@ -472,6 +512,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 800, y: 170 },
       summary: "Over 21,000 kilometers of stone walls and watchtowers built across mountains to guard borders and send smoke signals.",
       easyExplain: "In simple words: Different Chinese rulers built and joined thousands of kilometers of walls and towers over 2,000 years to guard trade routes and send fast smoke alerts.",
+      clearSteps: [
+        "What it is: Over 21,000 km of connected walls and watchtowers across northern China.",
+        "How it worked: Guarded Silk Road trade, relayed smoke/fire signals, and used sticky-rice lime mortar.",
+        "Remember for exams: Cannot be seen easily from the Moon with bare eyes — it is long, but narrow like a road."
+      ],
       story: [
         "The Great Wall is not just one wall — it is a huge system of walls, forts, and watchtowers built by several Chinese dynasties over nearly 2,000 years.",
         "Besides guarding northern borders and Silk Road traders, soldiers used the towers like a fast messaging system — sending smoke signals by day and fire beacons by night.",
@@ -526,6 +571,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 866, y: 184 },
       summary: "Japan's 'White Heron Castle,' coated in fireproof white plaster with clever maze paths.",
       easyExplain: "In simple words: This graceful white wooden castle looks like a flying bird, uses thick white plaster to stop fires, and hides secret extra floors inside.",
+      clearSteps: [
+        "What it is: Japan's 'White Heron Castle' completed in 1609 CE.",
+        "How it stays safe: Thick white shikkui plaster stops fires, and giant tree trunks steady it in earthquakes.",
+        "Remember for exams: Looks like 5 stories outside, but hides 6 floors and a basement inside."
+      ],
       story: [
         "Finished in 1609, Himeji Castle is Japan's best-preserved wooden castle, famous for its bright white walls and curving roofs.",
         "The white color is actually thick lime plaster (shikkui) that protects the wooden building from rain and fire.",
@@ -580,6 +630,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 778, y: 263 },
       summary: "The world's largest religious monument, kept steady by a giant water moat around it.",
       easyExplain: "In simple words: Angkor Wat has five lotus-shaped stone towers and long carved picture walls. Its huge water moat isn't just pretty — it keeps the soft ground damp so the heavy towers never sink.",
+      clearSteps: [
+        "What it is: The world's largest religious monument, built in Cambodia around 1150 CE.",
+        "How it stays steady: A 5-billion-liter water moat keeps the sandy ground damp so towers never tilt.",
+        "Remember for exams: Five lotus-shaped towers and 800 meters of carved story walls (bas-reliefs)."
+      ],
       story: [
         "Built in the 1100s under King Suryavarman II, Angkor Wat covers more than 160 hectares, making it the largest religious monument in the world.",
         "Its five stone towers are shaped like lotus buds and surrounded by a huge rectangular water moat. That water keeps the sandy soil steady underneath so the heavy towers don't crack or tilt.",
@@ -634,6 +689,11 @@ window.MARKIVA_DATA = {
       mapCoords: { x: 472, y: 263 },
       summary: "The world's largest mudbrick building, cared for every year by the whole town during a joyful festival.",
       easyExplain: "In simple words: People built this giant mosque out of sun-dried mud bricks that keep the inside cool in the desert heat. Every spring, the whole town gathers with music to put fresh mud plaster on the walls.",
+      clearSteps: [
+        "What it is: The world's largest mudbrick (adobe) building in Djenne, Mali.",
+        "How it works: Thick mud walls keep heat out naturally, and wooden poles (toron) act as built-in ladders.",
+        "Remember for exams: Renewed every year by the whole town during the joyful Crépissage festival."
+      ],
       story: [
         "Standing in the town square of Djenne in Mali, the Great Mosque is the biggest mudbrick (adobe) building on Earth. The first mosque here dates back to the 1200s.",
         "Thick mud walls act like natural air conditioning: they block the blazing daytime heat so the inside stays cool.",
