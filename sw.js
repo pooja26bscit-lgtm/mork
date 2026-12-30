@@ -26,7 +26,8 @@ const PRECACHE_ASSETS = [
   "./assets/images/angkor-wat.svg",
   "./assets/images/djenne-mosque.jpg",
   "./assets/images/scan-bookmark-art.svg",
-  "./assets/images/silk-road-bookmark.svg"
+  "./assets/images/silk-road-bookmark.svg",
+  "./assets/images/markiva-logo.jpg"
 ];
 
 self.addEventListener("install", (event) => {

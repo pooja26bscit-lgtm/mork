@@ -24,7 +24,7 @@ import com.getcapacitor.BridgeActivity;
  */
 public class MainActivity extends BridgeActivity {
 
-    private static final String BRAND_LAPIS = "#1b2f46";
+    private static final String BRAND_LAPIS = "#0B0B0B";
     private static final long BACK_PRESS_INTERVAL_MS = 2000L;
     private long lastBackPressedAt = 0L;
 

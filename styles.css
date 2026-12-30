@@ -3267,6 +3267,55 @@ img { display: block; max-width: 100%; }
   transform: translateX(3px);
 }
 
+.brand-mark.logo-mark {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1.5px solid var(--ink);
+}
+
+.brand-mark.logo-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Usability & Accessibility (Prompt 16): crisp focus rings & comfortable touch targets */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .btn, .mk-pill-btn, .chip, .grade-chip, .dock-btn {
+    min-height: 40px;
+  }
+}
+
+/* Enforce pure black-and-white monochrome across all monument & video imagery */
+.site-media img,
+.hero-media img,
+.home-hero-media img,
+.video-thumb-wrap img,
+.modal-hero img,
+.map-preview-media img,
+.story-stage img {
+  filter: grayscale(100%) contrast(1.08) !important;
+}
+
+.site-card:hover .site-media img,
+.hero-card:hover .hero-media img,
+.video-card:hover .video-thumb-wrap img {
+  filter: grayscale(100%) contrast(1.12) !important;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 960px) {
   .mk-home-top-grid { grid-template-columns: 1fr; }
