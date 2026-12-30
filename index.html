@@ -248,13 +248,14 @@
         </div>
       </a>
 
-      <div class="search-wrap">
+      <form id="globalSearchForm" class="search-wrap" role="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="m20 20-3.5-3.5" />
         </svg>
-        <input id="globalSearch" class="search-input" type="search" placeholder="Search monuments, eras, countries..." aria-label="Search heritage sites" />
-      </div>
+        <input id="globalSearch" class="search-input" type="search" placeholder="Search topic, monument, term, Std..." aria-label="Search heritage topics" />
+        <button id="globalSearchBtn" class="search-submit-btn" type="submit" aria-label="Search topics">Search</button>
+      </form>
 
       <div class="topbar-stats">
         <span class="offline-pill" title="Saved heritage cards work offline">
@@ -296,6 +297,10 @@
       <button class="nav-tab hub-btn active" data-tab="home" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
         <span>Home Page</span>
+      </button>
+      <button class="nav-tab hub-btn" data-tab="search" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>Search</span>
       </button>
       <button class="nav-tab hub-btn" data-tab="aimood" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.2 3.4L16 18l-4-2.7L8 18l1.2-5.1L5 9.5l5.1-1.7z"/></svg>
@@ -341,6 +346,18 @@
     <!-- HOME PAGE (GRADE-ADAPTIVE BLACK & WHITE EDITION) -->
     <section id="view-home" class="view-panel active">
       <div id="homeDashboard"></div>
+    </section>
+
+    <!-- DEDICATED TOPIC SEARCH VIEW (PROMPT 7) -->
+    <section id="view-search" class="view-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Smart Curriculum Search</div>
+          <h2 class="section-title">Search Any Heritage Topic</h2>
+          <p class="section-desc">Instantly find monuments, easy textbook chapters, video lessons, vocabulary terms, and myth-or-fact cards.</p>
+        </div>
+      </div>
+      <div id="searchHubContainer"></div>
     </section>
 
     <!-- AI MOOD COMPANION VIEW -->
@@ -530,9 +547,9 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
       <span>Home</span>
     </button>
-    <button class="dock-btn" data-tab="aimood" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.2 3.4L16 18l-4-2.7L8 18l1.2-5.1L5 9.5l5.1-1.7z"/></svg>
-      <span>AI Mood</span>
+    <button class="dock-btn" data-tab="search" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Search</span>
     </button>
     <button class="dock-btn" data-tab="bookmarks" type="button">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>

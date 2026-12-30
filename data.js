@@ -38,14 +38,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/taj-mahal.jpg",
       accent: "#c47451",
       mapCoords: { x: 696, y: 215 },
-      summary: "An ivory-white marble mausoleum famed for mirror symmetry, inlaid gemstones, and garden water channels.",
+      summary: "A famous white marble building in Agra built to remember Mumtaz Mahal, known for its mirror-like balance and garden pools.",
+      easyExplain: "In simple words: A king built this white marble monument out of love. Everything on the left matches the right, and the four corner towers lean slightly outward so they won't fall on the main building during an earthquake.",
       story: [
-        "Commissioned in 1632 by Emperor Shah Jahan to honor his wife Mumtaz Mahal, the Taj Mahal brought together roughly 20,000 artisans, calligraphers, stonecutters, and garden designers from across South and Central Asia.",
-        "Rather than standing alone, the tomb anchors a vast charbagh — a four-part paradise garden divided by reflecting pools that mirror the central dome as light shifts from rose-pink at dawn to pearl-white at noon and amber at dusk.",
-        "Architects even leaned the four corner minarets slightly outward by a few degrees so that if an earthquake ever struck, the towers would fall away from the main mausoleum instead of onto it."
+        "In 1632, Emperor Shah Jahan started building the Taj Mahal to honor his wife, Mumtaz Mahal. About 20,000 skilled workers, artists, and builders worked together for over 20 years.",
+        "The white marble building sits inside a big four-part garden with long water pools. The water reflects the dome like a giant mirror, turning pink in the morning, bright white at noon, and golden at sunset.",
+        "Smart builders tilted the four tall corner towers (minarets) slightly outward. If an earthquake ever hits, the towers will fall away from the main tomb instead of crashing onto it."
       ],
-      whyItMatters: "It showcases how engineering, optical illusion, botany, and geometry unite into one of humanity's clearest expressions of symmetry and cultural fusion.",
-      secretFact: "The Arabic calligraphy inlaid in black marble grows subtly taller as it rises up the archway, so from ground level every letter appears the exact same size!",
+      whyItMatters: "It shows how art, math, gardens, and smart safety design can come together in one peaceful monument.",
+      secretFact: "The black letters carved high up on the doorway are actually bigger than the ones at the bottom — so from the ground, every letter looks the exact same size!",
       architecture: [
         { title: "Double Onion Dome", detail: "An outer marble shell rises 35 meters high while a lower inner ceiling keeps the interior acoustic chamber balanced." },
         { title: "Pietra Dura Inlay", detail: "Semi-precious stones like jade, jasper, lapis lazuli, and carnelian are fitted flush into carved marble grooves to form delicate florals." },
@@ -91,14 +92,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/brihadeeswarar-temple.svg",
       accent: "#b07d32",
       mapCoords: { x: 702, y: 263 },
-      summary: "A towering Chola granite masterpiece capped by an 80-ton capstone and built without mortar.",
+      summary: "A tall Chola stone temple built from heavy granite blocks that lock together like puzzle pieces without any cement.",
+      easyExplain: "In simple words: Over 1,000 years ago, builders stacked huge granite stones without any glue or cement. They fit so tightly that the tall tower still stands strong today.",
       story: [
-        "Built by King Rajaraja Chola I in just seven years, the Brihadeeswarar Temple (Peruvudaiyar Kovil) rose 66 meters above the flat rice plains of Thanjavur as a celebration of Chola artistry, astronomy, and maritime wealth.",
-        "Remarkably, the entire temple is carved from hard granite using interlocking stone joints rather than cement or mortar — even though no granite quarries existed anywhere near Thanjavur. Workers hauled over 130,000 tons of stone across rivers and plains.",
-        "Its walls preserve centuries of Tamil inscriptions recording dancers, musicians, bronze sculptors, tax records, and donations, turning the temple into a living stone archive of medieval South India."
+        "King Rajaraja Chola I built the Brihadeeswarar Temple in just seven years. Its main tower rises 66 meters high above the flat fields of Thanjavur in South India.",
+        "What makes it amazing is that builders used zero cement or glue. They cut hard granite stones so neatly that the blocks lock together by their own weight — even though they had to carry over 130,000 tons of stone from faraway hills.",
+        "The stone walls are also covered in neat Tamil writing that tells us about dancers, musicians, artists, and daily life in old South India."
       ],
-      whyItMatters: "It proves that medieval South Indian builders achieved astonishing structural height, acoustic precision, and civic record-keeping using pure interlocking stone geometry.",
-      secretFact: "The temple's hollow pyramidal vimana tower is capped with a single carved granite block weighing roughly 80 tons — likely rolled up a gentle 6-kilometer earthen ramp!",
+      whyItMatters: "It proves that ancient builders in South India could raise giant, long-lasting buildings using clever stone shapes instead of cement.",
+      secretFact: "At the very top sits one giant carved stone weighing about 80 tons — workers likely rolled it up a gentle 6-kilometer dirt ramp to place it there!",
       architecture: [
         { title: "Interlocking Granite Masonry", detail: "Precisely chiseled stone blocks lock together without mortar, resisting tropical monsoons and centuries of tremors." },
         { title: "66-Meter Hollow Vimana", detail: "The stepped spire tapers in 13 graceful tiers, keeping its colossal center of gravity stable." },
@@ -144,14 +146,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/great-pyramid.svg",
       accent: "#c0933b",
       mapCoords: { x: 562, y: 204 },
-      summary: "The last surviving Wonder of the Ancient World, built from 2.3 million precisely aligned stone blocks.",
+      summary: "The oldest Wonder of the Ancient World, made from 2.3 million giant stone blocks.",
+      easyExplain: "In simple words: Ancient Egyptians built this giant triangle-shaped tomb for their king using millions of heavy stones, lined up almost perfectly with North, South, East, and West.",
       story: [
-        "Constructed for Pharaoh Khufu around 2560 BCE, the Great Pyramid stood 146.6 meters tall — remaining the tallest human-made structure on Earth for nearly 3,800 years.",
-        "Modern archaeology revealed that the pyramid wasn't built by isolated captives, but by a well-organized workforce of tens of thousands of skilled masons, surveyors, boat crews, and seasonal farmers housed in a planned workers' village with bakeries and medical clinics.",
-        "Originally sheathed in gleaming white Tura limestone, it reflected the desert sun like a beacon aligned almost perfectly to true north, south, east, and west."
+        "Built for King (Pharaoh) Khufu around 2560 BCE, the Great Pyramid was 146.6 meters tall. It stayed the tallest building on Earth for nearly 3,800 years!",
+        "Historians found out that it was built by thousands of skilled workers, stone cutters, boat crews, and cooks who lived in a nearby town with bakeries and doctors.",
+        "Long ago, smooth white limestone covered the outside so it shone brightly in the desert sun."
       ],
-      whyItMatters: "It demonstrates the birth of large-scale surveying, project logistics, river transport, and mathematical precision over 4,500 years ago.",
-      secretFact: "Its four base sides align to the cardinal compass directions within roughly 0.05 degrees — more accurate than many modern buildings!",
+      whyItMatters: "It shows how people 4,500 years ago planned huge projects, moved heavy rocks on river boats, and measured angles with great care.",
+      secretFact: "The four sides of the pyramid point almost straight to true North, South, East, and West — even more accurately than many modern buildings!",
       architecture: [
         { title: "2.3 Million Stone Blocks", detail: "Core limestone blocks average 2.5 tons each, while interior granite beams weigh up to 80 tons." },
         { title: "Relieving Chambers", detail: "Five stacked granite cavities above the King's Chamber redirect crushing weight safely outward." },
@@ -197,14 +200,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/petra.jpg",
       accent: "#b5563c",
       mapCoords: { x: 583, y: 202 },
-      summary: "A desert caravan city carved directly into rose-red canyon cliffs and sustained by genius water engineering.",
+      summary: "A desert city carved straight into pink rock cliffs, kept alive by smart water pipes.",
+      easyExplain: "In simple words: Instead of stacking bricks up, people carved buildings right into giant pink canyon rocks. They also built clay pipes and dams to catch every drop of desert rain.",
       story: [
-        "Hidden behind the narrow, twisting sandstone canyon called the Siq, Petra was the bustling capital of the Nabataeans — clever desert traders who controlled lucrative routes carrying frankincense, myrrh, silk, and spices between Arabia, Egypt, and the Mediterranean.",
-        "Instead of stacking bricks upward, Nabataean sculptors carved entire facades top-down straight out of living cliffside stone, blending Greek columns, Egyptian shapes, and Mesopotamian motifs into one unforgettable style.",
-        "Because Petra received less than 15 cm of rain per year, its engineers built dams, hidden stone pipes, ceramic aqueducts, and rock cisterns to capture flash floods and supply gardens, fountains, and thousands of residents."
+        "Hidden behind a narrow rocky path called the Siq, Petra was the busy home of the Nabataeans — smart desert traders who sold spices, silk, and perfumes.",
+        "Instead of building with bricks from the ground up, artists carved whole buildings from the top down straight into the pink sandstone cliffs.",
+        "Because Petra is in a dry desert with very little rain, its builders made stone dams, clay water pipes, and underground tanks to save rainwater for gardens and drinking."
       ],
-      whyItMatters: "Petra teaches students how human ingenuity can transform an arid desert into a thriving multicultural crossroads through smart water conservation.",
-      secretFact: "Despite being nicknamed 'The Treasury' (Al-Khazneh), archaeologists believe the iconic facade was actually carved as a royal tomb — not a bank vault!",
+      whyItMatters: "Petra teaches us how smart water saving can turn a dry desert into a lively city.",
+      secretFact: "Even though people call the famous building 'The Treasury,' experts think it was actually a royal tomb, not a bank!",
       architecture: [
         { title: "Top-Down Cliff Carving", detail: "Artisans chiseled facades starting from the roofline downward so scaffolding stayed minimal and safe." },
         { title: "Ceramic Water Pipes", detail: "Pressurized terracotta pipelines snaked along canyon walls to carry drinking water year-round." },
@@ -250,14 +254,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/colosseum.svg",
       accent: "#a86d48",
       mapCoords: { x: 515, y: 162 },
-      summary: "The ancient world's largest amphitheater, inventing crowd-flow engineering still used in modern stadiums.",
+      summary: "The biggest ancient Roman stadium, which invented numbered gates still used in sports stadiums today.",
+      easyExplain: "In simple words: The Romans built a huge round stone stadium for 50,000 people. Its 76 numbered doors let everyone walk out in minutes — just like today's cricket or football stadiums.",
       story: [
-        "Built from travertine limestone, volcanic tuff, and pioneering Roman concrete, the Flavian Amphitheater — known today as the Colosseum — seated roughly 50,000 spectators when it opened in 80 CE.",
-        "If you have ever walked through a numbered stadium gate, you have used a Roman invention: 76 numbered entrances (vomitoria) allowed the entire crowd to enter or exit in under 15 minutes, seated strictly by social rank.",
-        "Beneath the sand-covered arena floor stretched the hypogeum — a two-level maze of tunnels, trapdoors, pulleys, and wooden elevators that dramatically raised scenery and animals right into the spotlight."
+        "Opened in 80 CE in Rome, the Colosseum was built from strong limestone and early Roman concrete. It could hold about 50,000 people!",
+        "If you have ever walked through a numbered stadium gate, you used a Roman idea: 76 numbered doorways let huge crowds enter or leave in under 15 minutes.",
+        "Under the sandy floor was a hidden two-floor basement with tunnels, trapdoors, and wooden lifts that popped scenery up into the arena."
       ],
-      whyItMatters: "Modern sports arenas, concrete vaults, emergency exit planning, and public sunshades all owe direct blueprints to Roman amphitheater engineering.",
-      secretFact: "Sailors stationed in Rome operated a giant retractable canvas awning called the velarium, shielding spectators from the fierce summer sun!",
+      whyItMatters: "Today's sports stadiums, concrete arches, and quick exit doors all borrow ideas from Roman builders.",
+      secretFact: "Trained sailors pulled a giant cloth roof over the top of the Colosseum to give the crowd shade from the hot summer sun!",
       architecture: [
         { title: "Arched Concrete Vaults", detail: "Three tiers of rounded arches distributed immense weight efficiently while letting light and air flow inside." },
         { title: "76 Vomitoria Gates", detail: "Numbered radial staircases emptied 50,000 spectators rapidly — inspiring modern stadium exits." },
@@ -303,14 +308,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/parthenon.svg",
       accent: "#3d6a87",
       mapCoords: { x: 542, y: 171 },
-      summary: "An ivory marble temple perched above Athens that uses subtle optical illusions to look impossibly straight.",
+      summary: "A famous marble temple on a hill in Athens that uses gentle curves to look perfectly straight.",
+      easyExplain: "In simple words: Ancient Greek builders knew our eyes can play tricks on us, so they gave the floor and columns tiny curves to make the whole temple look crisp and straight.",
       story: [
-        "Crowning the rocky limestone hilltop of the Acropolis, the Parthenon was completed in 432 BCE as a civic symbol of Athenian democracy, philosophy, and devotion to the city's patron goddess, Athena.",
-        "Greek architects discovered a fascinating secret about human eyesight: truly straight horizontal lines can appear to sag slightly from a distance. So they gave almost no line in the Parthenon a dead-flat edge — curving the floor subtly upward and tilting columns gently inward.",
-        "Originally gleaming with crisp painted blues, reds, and golds — not plain white marble — the Parthenon stood as both a treasure house and a textbook in sculptural storytelling."
+        "Standing high on the Acropolis hill, the Parthenon was finished in 432 BCE to honor Athena, the patron goddess of Athens, and celebrate Greek learning and democracy.",
+        "Greek builders noticed that long, dead-flat stone lines can look slightly bent from far away. So they curved the marble floor slightly upward and made the columns gently wider in the middle.",
+        "Long ago, it wasn't plain white — parts of it were painted in bright blue, red, and gold!"
       ],
-      whyItMatters: "It links ancient democracy, geometry, visual perception, and architectural harmony in ways that still shape courthouses, libraries, and museums today.",
-      secretFact: "Every single stone column bulges subtly near its middle (a curve called entasis) and leans slightly inward — if extended skyward, the corner columns would meet roughly 1.5 miles up!",
+      whyItMatters: "It connects ancient Greek ideas about democracy, art, and math to buildings like museums and schools today.",
+      secretFact: "Every column leans slightly inward — if you stretched the corner columns high into the sky, they would meet about 1.5 miles up!",
       architecture: [
         { title: "Entasis Optical Curve", detail: "Columns swell by just a few centimeters at mid-height so they look crisp and straight instead of pinched." },
         { title: "Subtly Domed Floor", detail: "The marble platform rises slightly in the center to counteract optical sagging and drain rainwater." },
@@ -356,14 +362,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/machu-picchu.jpg",
       accent: "#3f6f5b",
       mapCoords: { x: 263, y: 318 },
-      summary: "A mist-wrapped Inca mountain citadel engineered with earthquake-dancing stone walls and layered farm terraces.",
+      summary: "An Inca mountain city in Peru built with puzzle-fit stones that stay safe during earthquakes.",
+      easyExplain: "In simple words: High in the misty Andes mountains, Inca builders stacked granite stones without glue so they can shake gently in an earthquake and settle right back in place.",
       story: [
-        "Set high along a dramatic Andes ridge at 2,430 meters above sea level, Machu Picchu was built around 1450 CE as a royal estate and astronomical sanctuary for Emperor Pachacuti.",
-        "Without iron tools, horses, or wheeled carts, Inca stonemasons shaped granite blocks so tightly that not even a thin knife blade fits between them. Even more astonishing, the stones sit without mortar so they can jiggle gently during earthquakes and settle right back into place.",
-        "Hundreds of stepped agricultural terraces stabilized the steep mountain slopes, prevented landslides during tropical rains, and grew potatoes, maize, and quinoa using hidden gravel drainage layers."
+        "High in the Andes mountains at 2,430 meters up, Machu Picchu was built around 1450 CE as a royal home and sky-watching center for Inca Emperor Pachacuti.",
+        "Even without iron tools or wheeled carts, Inca workers shaped stones so tightly that not even a knife blade fits between them. With no cement, the stones can wiggle safely during earthquakes and settle back down.",
+        "Stepped farm terraces along the steep mountainside stopped mudslides and grew corn and potatoes."
       ],
-      whyItMatters: "Machu Picchu is a masterclass in working with — rather than fighting — steep mountain geography, monsoon rainfall, and active seismic faults.",
-      secretFact: "Nearly 60% of the construction effort at Machu Picchu lies invisible underground — giant drainage beds of gravel and crushed rock that keep the citadel from sliding down the mountain!",
+      whyItMatters: "Machu Picchu shows how people can build safely on steep, rainy, earthquake-prone mountains by working with nature.",
+      secretFact: "About 60% of the building work is actually hidden underground — deep layers of gravel and rocks that drain rainwater away so the city doesn't slide down the mountain!",
       architecture: [
         { title: "Ashlar Dry-Stone Walls", detail: "Rounded beveled blocks interlock without mortar, absorbing seismic energy safely." },
         { title: "Subsurface Terrace Drainage", detail: "Layered topsoil, sand, and stone chips filter heavy Andean rain straight off the ridge." },
@@ -409,14 +416,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/chichen-itza.svg",
       accent: "#607d44",
       mapCoords: { x: 204, y: 229 },
-      summary: "A brilliant Maya astronomy city whose pyramid doubles as a giant stone solar calendar and acoustic echo instrument.",
+      summary: "An ancient Maya city whose main pyramid has 365 steps — one for every day of the year.",
+      easyExplain: "In simple words: The Maya people built a giant step pyramid that works like a stone calendar and makes a bird-like echo when you clap your hands in front of it.",
       story: [
-        "Rising above the lush Yucatan jungle, Chichen Itza was one of the largest and most cosmopolitan Maya cities, uniting science, sports, trade, and sky-watching across roughly four square miles.",
-        "Its centerpiece, the Temple of Kukulcan (El Castillo), hides a calendar right inside its stones: each of its four staircases has 91 steps. Multiply 91 by 4 and add the top platform — you get exactly 365, the days in a solar year!",
-        "Every spring and autumn equinox, afternoon sunlight grazes the northwest corner balustrade to cast seven triangular shadows that look just like a giant feathered serpent gliding smoothly down the stairs."
+        "Surrounded by green jungle in Mexico, Chichen Itza was a lively Maya city famous for science, sports, and watching the stars.",
+        "Its main pyramid (El Castillo) hides a calendar in stone: each of its four staircases has 91 steps. Multiply 91 by 4 and add the top platform — you get 365, the days in a year!",
+        "Twice a year in March and September, sunlight casts triangle shadows down the steps that look like a giant snake sliding down."
       ],
-      whyItMatters: "It shows that ancient Maya astronomers tracked planetary cycles, solar geometry, and acoustic physics with astonishing mathematical precision.",
-      secretFact: "If you stand in front of El Castillo's stairs and clap your hands, the echo bouncing back sounds remarkably like the chirp of a sacred quetzal bird!",
+      whyItMatters: "It shows how carefully Maya scientists studied the sun, stars, and sound hundreds of years ago.",
+      secretFact: "If you stand in front of the pyramid's stairs and clap, the echo sounds just like the chirp of a sacred quetzal bird!",
       architecture: [
         { title: "365-Day Stone Calendar", detail: "Four stairways of 91 steps plus the summit platform total 365 — matching the solar year." },
         { title: "Equinox Serpent Shadow", detail: "Calculated solar angles project a rippling triangular shadow down the northern staircase twice a year." },
@@ -462,14 +470,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/great-wall.jpg",
       accent: "#a8523d",
       mapCoords: { x: 800, y: 170 },
-      summary: "Over 21,000 kilometers of connected walls, watchtowers, and smoke-signal relays stretching across mountains and deserts.",
+      summary: "Over 21,000 kilometers of stone walls and watchtowers built across mountains to guard borders and send smoke signals.",
+      easyExplain: "In simple words: Different Chinese rulers built and joined thousands of kilometers of walls and towers over 2,000 years to guard trade routes and send fast smoke alerts.",
       story: [
-        "Rather than one single wall built overnight, the Great Wall is a vast network of ridges, earthen ramparts, stone fortifications, and watchtowers built and rebuilt by multiple dynasties over nearly 2,000 years.",
-        "Besides defending northern borders, the Wall served as a rapid-communication highway and customs corridor along routes feeding the Silk Road. Soldiers stationed at watchtowers relayed messages hundreds of kilometers in hours using wolf-dung smoke by day and fire beacons by night.",
-        "During the Ming Dynasty, masons famously mixed cooked sticky rice soup into lime mortar, creating a flexible bio-adhesive so tough that some wall sections still resist weeds and earthquakes today."
+        "The Great Wall is not just one wall — it is a huge system of walls, forts, and watchtowers built by several Chinese dynasties over nearly 2,000 years.",
+        "Besides guarding northern borders and Silk Road traders, soldiers used the towers like a fast messaging system — sending smoke signals by day and fire beacons by night.",
+        "Later builders even mixed cooked sticky rice soup into their lime mortar, making a super-strong natural glue!"
       ],
-      whyItMatters: "It illuminates how geography, long-distance communication networks, trade regulation, and early materials science shaped East Asian history.",
-      secretFact: "Contrary to the popular myth, the Great Wall is NOT easily visible from the Moon with the naked eye — it's long, but only about as wide as a two-lane road!",
+      whyItMatters: "It helps us understand how geography, trade routes like the Silk Road, and early science shaped East Asia.",
+      secretFact: "Contrary to popular myth, you CANNOT easily see the Great Wall from the Moon with your eyes — it is very long, but only as wide as a two-lane road!",
       architecture: [
         { title: "Sticky-Rice Mortar", detail: "Amylopectin from cooked glutinous rice bonded calcium carbonate into an ultra-durable flexible mortar." },
         { title: "Beacon Smoke Relays", detail: "Elevated watchtowers signaled alerts swiftly along mountain crests using fire and smoke codes." },
@@ -515,14 +524,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/himeji-castle.jpg",
       accent: "#5e748a",
       mapCoords: { x: 866, y: 184 },
-      summary: "Nicknamed the White Heron Castle, this soaring wooden fortress combines elegance, fireproofing, and clever maze defenses.",
+      summary: "Japan's 'White Heron Castle,' coated in fireproof white plaster with clever maze paths.",
+      easyExplain: "In simple words: This graceful white wooden castle looks like a flying bird, uses thick white plaster to stop fires, and hides secret extra floors inside.",
       story: [
-        "Completed in 1609, Himeji Castle is Japan's best-preserved original feudal castle, soaring five stories outside yet clever enough to hide six full interior floors plus a basement.",
-        "Its dazzling white appearance isn't just for beauty: every wooden wall is coated in thick white fire-resistant plaster (shikkui) to protect the timber keep from flaming arrows and sparks.",
-        "Although it never faced a full siege, Himeji's layout works like a giant puzzle — twisting uphill paths, narrow gates, and curved fan-shaped stone foundations slow intruders and guide them safely past dead ends."
+        "Finished in 1609, Himeji Castle is Japan's best-preserved wooden castle, famous for its bright white walls and curving roofs.",
+        "The white color is actually thick lime plaster (shikkui) that protects the wooden building from rain and fire.",
+        "Its winding uphill paths and narrow gates work like a puzzle to slow down anyone trying to attack."
       ],
-      whyItMatters: "It shows how timber engineering, seismic flexibility, fireproofing plaster, and artistic grace can coexist in one enduring monument.",
-      secretFact: "From the outside, Himeji's keep looks like it has 5 stories — but step inside and you will discover 6 floors plus a basement level designed to confuse attackers!",
+      whyItMatters: "It shows how wooden buildings can stay strong against earthquakes, weather, and fire while looking peaceful and graceful.",
+      secretFact: "From outside, Himeji looks like it has 5 stories — but inside there are 6 floors plus a hidden basement!",
       architecture: [
         { title: "Shikkui Fireproof Plaster", detail: "White lime plaster made with seaweed paste and hemp fibers shielded wooden timbers from fire." },
         { title: "Giant Timber Pillars", detail: "Two massive cypress tree trunks anchor the entire keep vertically to absorb earthquake sway." },
@@ -568,14 +578,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/angkor-wat.svg",
       accent: "#9e6b4f",
       mapCoords: { x: 778, y: 263 },
-      summary: "The world's largest religious monument, floated by a wide stabilizing moat and carved with half-mile story galleries.",
+      summary: "The world's largest religious monument, kept steady by a giant water moat around it.",
+      easyExplain: "In simple words: Angkor Wat has five lotus-shaped stone towers and long carved picture walls. Its huge water moat isn't just pretty — it keeps the soft ground damp so the heavy towers never sink.",
       story: [
-        "Commissioned by King Suryavarman II in the early 1100s, Angkor Wat spans more than 160 hectares — making it the largest religious monument ever built on Earth.",
-        "Its five sandstone towers rise like sculpted lotus buds representing Mount Meru, the mythic center of the cosmos, encircled by a crisp rectangular moat over 5 kilometers around. That moat isn't just decorative: it keeps the groundwater table steady beneath the temple so the soft sandy soil never cracks or sinks!",
-        "Uniquely among temples of its era, Angkor Wat faces west toward the setting sun and lines up precisely so sunrise illuminates the central tower directly on the spring equinox."
+        "Built in the 1100s under King Suryavarman II, Angkor Wat covers more than 160 hectares, making it the largest religious monument in the world.",
+        "Its five stone towers are shaped like lotus buds and surrounded by a huge rectangular water moat. That water keeps the sandy soil steady underneath so the heavy towers don't crack or tilt.",
+        "Long carved stone walls tell stories of daily life, festivals, and ancient legends."
       ],
-      whyItMatters: "Angkor Wat unites urban water management, cosmic storytelling, and delicate stone bas-relief craft across an entire ancient capital network.",
-      secretFact: "Its perimeter moat holds roughly 5 billion liters of water — functioning as a giant hydraulic stabilizer that stops Angkor's massive stone towers from shifting during dry seasons!",
+      whyItMatters: "Angkor Wat shows how ancient builders combined storytelling art with smart water control.",
+      secretFact: "The moat holds about 5 billion liters of water — acting like a giant cushion that keeps the ground steady all year round!",
       architecture: [
         { title: "Stabilizing Hydraulic Moat", detail: "Keeps soil damp beneath heavy sandstone foundations so structures don't settle unevenly." },
         { title: "800-Meter Bas-Relief Gallery", detail: "Continuous carved panels unfold epics, royal processions, and daily Khmer life." },
@@ -621,14 +632,15 @@ window.MARKIVA_DATA = {
       image: "assets/images/djenne-mosque.jpg",
       accent: "#b77a3f",
       mapCoords: { x: 472, y: 263 },
-      summary: "The world's largest mudbrick building, cared for each year by an entire joyful community replastering festival.",
+      summary: "The world's largest mudbrick building, cared for every year by the whole town during a joyful festival.",
+      easyExplain: "In simple words: People built this giant mosque out of sun-dried mud bricks that keep the inside cool in the desert heat. Every spring, the whole town gathers with music to put fresh mud plaster on the walls.",
       story: [
-        "Rising proudly above the busy market square of Djenne in West Africa, the Great Mosque is the largest adobe (sun-baked mudbrick) structure on Earth. While the current monument was rebuilt in 1907, the first mosque on this spot dates back to the 1200s during the flourishing era of trans-Saharan trade and scholarship.",
-        "Thick earthen walls act as natural air conditioning: during blazing afternoons they absorb heat slowly, keeping the vast prayer hall remarkably cool — and then gently radiate warmth overnight.",
-        "Every spring, the entire city celebrates the Crépissage festival: music plays, teams mix smooth river mud and rice husks, and villagers climb the wooden beams sticking out of the facade to coat the mosque in a gleaming fresh protective layer."
+        "Standing in the town square of Djenne in Mali, the Great Mosque is the biggest mudbrick (adobe) building on Earth. The first mosque here dates back to the 1200s.",
+        "Thick mud walls act like natural air conditioning: they block the blazing daytime heat so the inside stays cool.",
+        "Every spring, the town holds the Crépissage festival — neighbors play music, mix smooth river mud, and climb the wooden beams sticking out of the walls to coat the building fresh."
       ],
-      whyItMatters: "Djenne reminds students that sustainable architecture isn't just about ancient stone — living, community-maintained earth buildings can cool climates naturally and bring neighborhoods together.",
-      secretFact: "The hundreds of wooden poles (toron) bristling out of the walls aren't just striking decoration — they serve as permanent built-in scaffolding for the yearly community replastering festival!",
+      whyItMatters: "It shows that eco-friendly earth buildings can cool homes naturally and bring a whole community together.",
+      secretFact: "The wooden poles sticking out of the walls aren't just for looks — they act as built-in ladders for the yearly mud-plastering festival!",
       architecture: [
         { title: "Toron Built-in Scaffolding", detail: "Palm-wood beams protrude permanently through the mudbrick walls for safe annual maintenance." },
         { title: "Passive Thermal Walls", detail: "Massive adobe walls buffer harsh desert heat swings without electricity." },
@@ -757,35 +769,35 @@ window.MARKIVA_DATA = {
     "High School (Grades 9–12)": {
       shortLabel: "Grades 9–12",
       track: "Heritage Scholars Track",
-      headline: "Architecture, Cultural Synthesis & Conservation",
-      intro: "Board- and exam-ready cultural heritage studies emphasizing architectural analysis, historical continuity, civic identity, and evidence-backed essays.",
-      examTip: "Essay formula: Name the architectural feature + explain its structural function + connect it to the empire's economy or culture.",
-      dailyQuote: "To read architecture critically is to read society itself — its science, faith, trade, and ambition carved in stone.",
+      headline: "Architecture, Culture & Saving Our Past",
+      intro: "Clear, exam-ready lessons in simple English — understand building styles, how cultures shared ideas, and how we protect old monuments.",
+      examTip: "Easy essay trick: 1) Name one building feature, 2) Explain how it works in simple words, 3) Tell why it helped people.",
+      dailyQuote: "Every old building is like an open storybook showing how people lived, thought, and solved problems.",
       recommendedSites: ["parthenon", "angkor-wat", "taj-mahal", "himeji-castle"],
       pillars: [
-        { num: "01", title: "Architectural Orders", summary: "Distinguish Doric symmetry, Indo-Islamic charbagh geometry, Dravidian vimanas, Khmer lotus towers, and Sudano-Sahelian adobe." },
-        { num: "02", title: "Cultural Diffusion", summary: "Trace how Greek columns influenced Petra, Persian gardens shaped Agra, and maritime trade energized Chola & Khmer hubs." },
-        { num: "03", title: "Living Sustainability", summary: "Analyze passive thermal mudbrick walls in Djenne, groundwater moats at Angkor, and seismic dry-stone joints in Peru." },
-        { num: "04", title: "Citation & Synthesis", summary: "Use Markiva's Field Notes & Citation Copy tool to back essays and school projects with crisp verified facts." }
+        { num: "01", title: "Building Styles", summary: "Spot key styles easily: Greek columns, Mughal gardens, South Indian stone towers, Khmer lotus towers, and African mudbrick." },
+        { num: "02", title: "Sharing Ideas", summary: "See how traders and travelers shared building ideas across countries — like Greek columns inspiring Petra in Jordan." },
+        { num: "03", title: "Nature-Friendly Design", summary: "Learn how mud walls keep Djenne cool, water moats steady Angkor Wat, and loose-fit stones keep Machu Picchu safe." },
+        { num: "04", title: "Easy Exam Notes", summary: "Save clear study points in Field Notes and copy ready-made citations for school projects." }
       ],
-      quickTopics: ["Optical Curves & Symmetry", "Cultural Diffusion", "Seismic Architecture", "Primary Source Writing"],
+      quickTopics: ["Building Styles", "Shared Ideas", "Earthquake Safety", "Easy Exam Notes"],
       primaryAction: { label: "Start 10-Question Exam", tab: "quiz" }
     },
     "College / University": {
       shortLabel: "College",
       track: "Research Fellows Track",
-      headline: "Historiography, Sustainability & Heritage Policy",
-      intro: "Comparative heritage perspectives linking vernacular material science, community stewardship, preservation ethics, and urban hydrology.",
-      examTip: "Seminar prompt: contrast stone monumentality (Brihadeeswarar, Giza) against living annual stewardship (Djenne Crépissage).",
-      dailyQuote: "Preservation is not freezing the past in amber — it is negotiating living continuity between memory and modern cities.",
+      headline: "Smart Materials, Community Care & History",
+      intro: "Easy-to-read comparisons of ancient building materials, local community care, sky-watching, and water planning.",
+      examTip: "Great comparison: Contrast heavy stone temples (Brihadeeswarar, Giza) with living mudbrick care in Djenne.",
+      dailyQuote: "Saving heritage does not mean locking the past away — it means keeping it alive and useful for people today.",
       recommendedSites: ["djenne-mosque", "angkor-wat", "parthenon", "petra"],
       pillars: [
-        { num: "01", title: "Material Science", summary: "Evaluate lime-rice biopolymers, interlocking ashlar friction, pozzolanic Roman concrete, and thermal-mass earth construction." },
-        { num: "02", title: "Community Stewardship", summary: "Examine participatory conservation models where local guilds actively renew heritage sites every season." },
-        { num: "03", title: "Spatial Cosmology", summary: "Investigate astronomical alignment in Chichen Itza, Angkor Wat, Giza, and Intihuatana solar observatories." },
-        { num: "04", title: "Critical Research", summary: "Build comparative notes in your Journal and export clean `.txt` briefings for coursework and presentations." }
+        { num: "01", title: "Clever Materials", summary: "See how sticky-rice glue, interlocking granite, Roman concrete, and sun-dried mud bricks last for centuries." },
+        { num: "02", title: "Town Teamwork", summary: "Look at how local townspeople still come together every year to care for and repair monuments like Djenne." },
+        { num: "03", title: "Sun & Star Maps", summary: "See how builders lined up Chichen Itza, Angkor Wat, and Giza with the sun and stars." },
+        { num: "04", title: "Simple Research Notes", summary: "Keep clean notes in your Journal and download a neat summary for class presentations." }
       ],
-      quickTopics: ["Vernacular Sustainability", "Heritage Ethics", "Archaeoastronomy", "Urban Hydrology"],
+      quickTopics: ["Smart Materials", "Town Teamwork", "Sun & Stars", "Water Planning"],
       primaryAction: { label: "Open My Journal", tab: "journal" }
     },
     "Educator / Teacher": {

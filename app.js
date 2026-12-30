@@ -21,6 +21,7 @@
     bestQuizPct: 0,
     quizzesTaken: 0,
     matchWins: 0,
+    recentSearches: [],
     theme: localStorage.getItem(THEME_KEY) || "light"
   });
 
@@ -56,6 +57,7 @@
   let mythIdx = 0;
   let mythAnswered = false;
   let mythScore = 0;
+  let searchCategory = "all";
   let selectedRegion = "All";
   let selectedEra = "All";
   let timelineEra = "All";
@@ -187,6 +189,7 @@
       panel.classList.toggle("active", panel.id === `view-${tab}`);
     });
     if (tab === "home") renderHome();
+    if (tab === "search") renderSearchHub();
     if (tab === "aimood") renderAIMood();
     if (tab === "bookmarks") renderBookmarks();
     if (tab === "profile") renderProfile();
@@ -296,6 +299,7 @@
             <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">Test your knowledge and earn badges</p>
           </div>
           <div class="mk-activity-row">
+            <button id="actSearchTopicBtn" class="mk-pill-btn" type="button">⌕ Search Topic</button>
             <button id="act60sQuizBtn" class="mk-pill-btn" type="button">⚡ 60s Quiz</button>
             <button id="actHistoryNotesBtn" class="mk-pill-btn" type="button">💬 History Notes</button>
             <button id="actMythFactBtn" class="mk-pill-btn" type="button">✓ Myth or Fact</button>
@@ -433,6 +437,10 @@
     // Wire Mockup Card Actions
     document.getElementById("openScannerBtn").addEventListener("click", openScanModal);
     document.getElementById("featuredSilkRoadCard").addEventListener("click", () => openLesson("great-wall", "video"));
+    document.getElementById("actSearchTopicBtn").addEventListener("click", () => {
+      switchTab("search");
+      setTimeout(() => document.getElementById("hubSearchInput")?.focus(), 120);
+    });
     document.getElementById("act60sQuizBtn").addEventListener("click", () => {
       switchTab("quiz");
       startQuiz("quick");
@@ -629,6 +637,268 @@
         renderMythModal();
       });
     }
+  }
+
+  /* ---------- Dedicated Multi-Topic Search Engine (Prompt 7) ---------- */
+  function saveRecentSearch(q) {
+    const clean = String(q || "").trim();
+    if (clean.length < 2) return;
+    if (!Array.isArray(state.recentSearches)) state.recentSearches = [];
+    state.recentSearches = [clean, ...state.recentSearches.filter((x) => x.toLowerCase() !== clean.toLowerCase())].slice(0, 6);
+    saveState();
+  }
+
+  function runTopicSearch(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const sites = DATA.sites.filter((s) => {
+      if (!q) return false;
+      const hay = [
+        s.name, s.location, s.country, s.region, s.era, s.civilization,
+        s.style, s.summary, s.whyItMatters, s.secretFact,
+        ...s.story,
+        ...s.architecture.map((a) => `${a.title} ${a.detail}`),
+        ...s.glossary.map((g) => `${g.term} ${g.def}`)
+      ].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    const videos = (DATA.videoLessons || []).filter((v) => {
+      if (!q) return false;
+      return `${v.title} ${v.easySummary} ${v.level}`.toLowerCase().includes(q);
+    });
+
+    const glossary = [];
+    if (q) {
+      DATA.sites.forEach((s) => {
+        s.glossary.forEach((g) => {
+          if (`${g.term} ${g.def} ${s.name}`.toLowerCase().includes(q)) {
+            glossary.push({ term: g.term, def: g.def, siteId: s.id, siteName: s.name });
+          }
+        });
+      });
+    }
+
+    const textbook = [];
+    if (q) {
+      Object.entries(DATA.stdHighlights || {}).forEach(([std, topic]) => {
+        if (`${std} ${topic}`.toLowerCase().includes(q)) {
+          textbook.push({ label: std, title: topic, detail: "School Standard syllabus focus — click to adapt your Home Page.", std });
+        }
+      });
+      Object.entries(DATA.gradeCurricula || {}).forEach(([gKey, cur]) => {
+        cur.pillars.forEach((p) => {
+          if (`${gKey} ${p.title} ${p.summary} ${cur.quickTopics.join(" ")}`.toLowerCase().includes(q)) {
+            textbook.push({ label: cur.shortLabel, title: p.title, detail: p.summary, gradeKey: gKey });
+          }
+        });
+      });
+    }
+
+    const myths = (DATA.mythFacts || []).filter((m) => {
+      if (!q) return false;
+      return `${m.statement} ${m.answer} ${m.explanation}`.toLowerCase().includes(q);
+    });
+
+    return { sites, videos, glossary, textbook, myths };
+  }
+
+  function renderSearchHub() {
+    const box = document.getElementById("searchHubContainer");
+    const q = searchQuery.trim();
+    const popular = ["Symmetry", "Water", "Earthquake", "UNESCO", "Chola", "Silk Road", "Astronomy", "Mudbrick", "Std 10", "Taj Mahal"];
+    const recent = Array.isArray(state.recentSearches) ? state.recentSearches : [];
+    const results = runTopicSearch(q);
+    const total = results.sites.length + results.videos.length + results.glossary.length + results.textbook.length + results.myths.length;
+
+    let bodyHtml = "";
+    if (!q) {
+      bodyHtml = `
+        <div class="mk-card" style="margin-bottom:20px;">
+          <h3 class="mk-card-title" style="font-size:1.05rem;">Popular Heritage Topics</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--ink-soft);">Tap any topic below or type your own textbook keyword above:</p>
+          <div class="chip-row">
+            ${popular.map((t) => `<button class="mk-pill-btn" type="button" data-search-chip="${escapeHtml(t)}">${escapeHtml(t)}</button>`).join("")}
+          </div>
+        </div>
+        ${recent.length ? `
+          <div class="mk-card">
+            <div class="mk-card-head">
+              <h3 class="mk-card-title" style="font-size:1.05rem;">Recent Searches</h3>
+              <button id="clearRecentSearchBtn" class="text-link" type="button">Clear</button>
+            </div>
+            <div class="chip-row">
+              ${recent.map((r) => `<button class="chip" type="button" data-search-chip="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+    } else if (!total) {
+      bodyHtml = `<div class="empty-state">
+        <h3 style="margin:0 0 8px;font-family:var(--font-display);">No results for “${escapeHtml(q)}”</h3>
+        <p style="margin:0 0 14px;">Try searching keywords like <strong>Taj Mahal</strong>, <strong>Petra</strong>, <strong>Water</strong>, <strong>Vimana</strong>, <strong>UNESCO</strong>, or <strong>Std 8</strong>.</p>
+        <button id="clearHubSearchBtn" class="btn btn-primary btn-sm" type="button">Show Suggested Topics</button>
+      </div>`;
+    } else {
+      const showSites = searchCategory === "all" || searchCategory === "sites";
+      const showVideos = searchCategory === "all" || searchCategory === "videos";
+      const showGlossary = searchCategory === "all" || searchCategory === "glossary";
+      const showTextbook = searchCategory === "all" || searchCategory === "textbook";
+
+      bodyHtml = `
+        <div class="chip-row" style="margin-bottom:18px;">
+          <button class="chip ${searchCategory === "all" ? "active" : ""}" type="button" data-scat="all">All (${total})</button>
+          <button class="chip ${searchCategory === "sites" ? "active" : ""}" type="button" data-scat="sites">Heritage Sites (${results.sites.length})</button>
+          <button class="chip ${searchCategory === "videos" ? "active" : ""}" type="button" data-scat="videos">Video Lessons (${results.videos.length})</button>
+          <button class="chip ${searchCategory === "glossary" ? "active" : ""}" type="button" data-scat="glossary">Vocabulary (${results.glossary.length})</button>
+          <button class="chip ${searchCategory === "textbook" ? "active" : ""}" type="button" data-scat="textbook">Textbook Topics (${results.textbook.length + results.myths.length})</button>
+        </div>
+
+        ${showSites && results.sites.length ? `
+          <div class="search-result-group">
+            <h3 class="search-group-title">Heritage Sites (${results.sites.length})</h3>
+            <div class="card-grid">
+              ${results.sites.map((site) => `
+                <article class="site-card" data-sr-site="${escapeHtml(site.id)}" tabindex="0" role="button">
+                  <div class="site-media">${siteImageMarkup(site)}</div>
+                  <div class="site-body">
+                    <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
+                    <h3 class="site-title">${escapeHtml(site.name)}</h3>
+                    <p class="site-summary">${escapeHtml(site.summary)}</p>
+                    <div class="site-foot"><span>${escapeHtml(site.gradeBand)}</span><span class="site-foot-cta">Open lesson →</span></div>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${showVideos && results.videos.length ? `
+          <div class="search-result-group">
+            <h3 class="search-group-title">Video Lessons (${results.videos.length})</h3>
+            ${results.videos.map((v) => `
+              <div class="search-list-card">
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <img src="${escapeHtml(v.thumb)}" alt="" style="width:76px;height:48px;border-radius:8px;object-fit:cover;filter:grayscale(85%);" />
+                  <div>
+                    <strong>${escapeHtml(v.title)}</strong>
+                    <div style="font-size:0.82rem;color:var(--ink-soft);">${escapeHtml(v.easySummary)}</div>
+                  </div>
+                </div>
+                <button class="btn btn-primary btn-sm" type="button" data-sr-video="${escapeHtml(v.siteId)}">▶ Play</button>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${showGlossary && results.glossary.length ? `
+          <div class="search-result-group">
+            <h3 class="search-group-title">Vocabulary Terms (${results.glossary.length})</h3>
+            ${results.glossary.map((g) => `
+              <div class="search-list-card">
+                <div>
+                  <strong>${escapeHtml(g.term)}</strong> <span style="font-size:0.78rem;color:var(--ink-muted);">· ${escapeHtml(g.siteName)}</span>
+                  <div style="font-size:0.86rem;color:var(--ink-soft);margin-top:2px;">${escapeHtml(g.def)}</div>
+                </div>
+                <button class="btn btn-outline btn-sm" type="button" data-sr-site="${escapeHtml(g.siteId)}">Lesson</button>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+
+        ${showTextbook && (results.textbook.length || results.myths.length) ? `
+          <div class="search-result-group">
+            <h3 class="search-group-title">Textbook Topics &amp; Facts (${results.textbook.length + results.myths.length})</h3>
+            ${results.textbook.map((t) => `
+              <div class="search-list-card">
+                <div>
+                  <span class="era-pill" style="display:inline-block;margin-bottom:4px;font-size:0.65rem;">${escapeHtml(t.label)}</span>
+                  <div><strong>${escapeHtml(t.title)}</strong></div>
+                  <div style="font-size:0.84rem;color:var(--ink-soft);">${escapeHtml(t.detail)}</div>
+                </div>
+                ${t.std ? `<button class="btn btn-outline btn-sm" type="button" data-sr-std="${escapeHtml(t.std)}">Switch Std</button>` : ""}
+              </div>
+            `).join("")}
+            ${results.myths.map((m) => `
+              <div class="search-list-card">
+                <div>
+                  <span class="era-pill" style="display:inline-block;margin-bottom:4px;font-size:0.65rem;">${escapeHtml(m.answer)}</span>
+                  <div><strong>“${escapeHtml(m.statement)}”</strong></div>
+                  <div style="font-size:0.84rem;color:var(--ink-soft);">${escapeHtml(m.explanation)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+    }
+
+    box.innerHTML = `
+      <div class="search-hero-box">
+        <form id="hubSearchForm" class="search-big-form">
+          <input id="hubSearchInput" class="search-big-input" type="search" value="${escapeHtml(searchQuery)}" placeholder="Search monument, dynasty, vocabulary, Std 1–12, or video topic..." aria-label="Search heritage topic" />
+          <button class="btn btn-primary" type="submit">Search</button>
+          ${q ? `<button id="hubClearBtn" class="btn btn-soft" type="button">Clear</button>` : ""}
+        </form>
+        <div style="font-size:0.8rem;color:var(--ink-muted);">Searches offline across all 12 heritage sites, video lessons, vocabulary definitions, textbook pillars, and myth-or-fact cards.</div>
+      </div>
+      ${bodyHtml}
+    `;
+
+    const form = document.getElementById("hubSearchForm");
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = document.getElementById("hubSearchInput").value;
+      document.getElementById("globalSearch").value = searchQuery;
+      searchCategory = "all";
+      saveRecentSearch(searchQuery);
+      renderSearchHub();
+    });
+
+    document.getElementById("hubClearBtn")?.addEventListener("click", () => {
+      searchQuery = "";
+      document.getElementById("globalSearch").value = "";
+      renderSearchHub();
+    });
+    document.getElementById("clearHubSearchBtn")?.addEventListener("click", () => {
+      searchQuery = "";
+      document.getElementById("globalSearch").value = "";
+      renderSearchHub();
+    });
+    document.getElementById("clearRecentSearchBtn")?.addEventListener("click", () => {
+      state.recentSearches = [];
+      saveState();
+      renderSearchHub();
+    });
+
+    box.querySelectorAll("[data-search-chip]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        searchQuery = btn.dataset.searchChip;
+        document.getElementById("globalSearch").value = searchQuery;
+        searchCategory = "all";
+        saveRecentSearch(searchQuery);
+        renderSearchHub();
+      });
+    });
+
+    box.querySelectorAll("[data-scat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        searchCategory = btn.dataset.scat;
+        renderSearchHub();
+      });
+    });
+
+    box.querySelectorAll("[data-sr-site]").forEach((el) => {
+      el.addEventListener("click", () => openLesson(el.dataset.srSite));
+    });
+    box.querySelectorAll("[data-sr-video]").forEach((el) => {
+      el.addEventListener("click", () => openLesson(el.dataset.srVideo, "video"));
+    });
+    box.querySelectorAll("[data-sr-std]").forEach((el) => {
+      el.addEventListener("click", () => {
+        changeStudentGrade(el.dataset.srStd);
+        switchTab("home");
+      });
+    });
   }
 
   /* ---------- AI Mood Companion ---------- */
@@ -1742,16 +2012,17 @@
       const gTerm = site.glossary[activeGlossaryIdx] || site.glossary[0];
       tabBody = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;">
-          <strong style="font-size:0.86rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;">Student Reading</strong>
+          <strong style="font-size:0.86rem;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.06em;">Easy English Lesson</strong>
           <button class="btn btn-outline btn-sm" type="button" id="listenBtn">
-            ${isSpeaking ? "⏸ Stop Narration" : "🔊 Listen to Lesson"}
+            ${isSpeaking ? "⏸ Stop Voice" : "🔊 Listen in Easy English"}
           </button>
         </div>
+        ${site.easyExplain ? `<div class="callout" style="margin-top:0;"><strong>Easy Summary:</strong> ${escapeHtml(site.easyExplain)}</div>` : ""}
         ${site.story.map((p) => `<p style="margin:0 0 12px;font-size:0.96rem;line-height:1.65;">${escapeHtml(p)}</p>`).join("")}
         <div class="callout"><strong>Why It Matters:</strong> ${escapeHtml(site.whyItMatters)}</div>
-        <div class="callout gold"><strong>Did You Know?</strong> ${escapeHtml(site.secretFact)}</div>
-        <h4 style="margin:18px 0 6px;font-family:var(--font-display);">Interactive Vocabulary</h4>
-        <div style="font-size:0.82rem;color:var(--ink-muted);">Click a key term to view its student definition:</div>
+        <div class="callout gold"><strong>Fun Secret Fact:</strong> ${escapeHtml(site.secretFact)}</div>
+        <h4 style="margin:18px 0 6px;font-family:var(--font-display);">Easy Word Guide</h4>
+        <div style="font-size:0.82rem;color:var(--ink-muted);">Tap any word below to read its simple meaning:</div>
         <div class="glossary-chips">
           ${site.glossary.map((g, i) => `<button class="glossary-chip" type="button" data-gidx="${i}" style="${i === activeGlossaryIdx ? "background:var(--primary);color:#fff;" : ""}">${escapeHtml(g.term)}</button>`).join("")}
         </div>
@@ -2307,10 +2578,18 @@
       });
     });
 
+    document.getElementById("globalSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      searchQuery = document.getElementById("globalSearch").value;
+      searchCategory = "all";
+      saveRecentSearch(searchQuery);
+      switchTab("search");
+    });
+
     document.getElementById("globalSearch").addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      if (activeTab !== "explore") switchTab("explore");
-      renderSiteGrid();
+      if (activeTab === "search") renderSearchHub();
+      if (activeTab === "explore") renderSiteGrid();
     });
 
     document.getElementById("themeToggle").addEventListener("click", () => {
