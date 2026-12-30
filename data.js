@@ -48,15 +48,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It shows how art, math, gardens, and smart safety design can come together in one peaceful monument.",
       secretFact: "The black letters carved high up on the doorway are actually bigger than the ones at the bottom — so from the ground, every letter looks the exact same size!",
       architecture: [
-        { title: "Double Onion Dome", detail: "An outer marble shell rises 35 meters high while a lower inner ceiling keeps the interior acoustic chamber balanced." },
-        { title: "Pietra Dura Inlay", detail: "Semi-precious stones like jade, jasper, lapis lazuli, and carnelian are fitted flush into carved marble grooves to form delicate florals." },
-        { title: "Outward-Leaning Minarets", detail: "Four 40-meter towers tilt gently outward as an earthquake-safe structural precaution." },
-        { title: "Charbagh Reflecting Axis", detail: "A Persian-inspired four-quadrant garden channels water symmetrically toward the Yamuna Riverfront." }
+        { title: "Double Onion Dome", detail: "There is a tall outer marble dome on top and a lower inner ceiling inside, making the room sound calm and balanced." },
+        { title: "Pietra Dura (Stone Flowers)", detail: "Colorful shiny stones like jade and jasper are fitted neatly into carved marble to make flower designs." },
+        { title: "Outward-Leaning Towers", detail: "The four tall corner towers tilt slightly outward so they fall away from the main building in an earthquake." },
+        { title: "Four-Part Water Garden", detail: "Long pools divide the garden into four equal squares, reflecting the white building like a mirror." }
       ],
       glossary: [
-        { term: "Charbagh", def: "A four-part quadrilateral garden layout divided by walkways or flowing water channels, symbolizing harmony." },
-        { term: "Pietra Dura", def: "A stone-inlay craft where polished colored gemstones are fitted seamlessly into white marble." },
-        { term: "Mausoleum", def: "A monumental building constructed as a burial chamber or memorial to honor a person." }
+        { term: "Charbagh", def: "A square garden split into four equal parts by walkways and water pools." },
+        { term: "Pietra Dura", def: "The art of pressing colorful polished stones smoothly into white marble like a puzzle." },
+        { term: "Mausoleum", def: "A grand building made to honor and remember someone who passed away." }
       ],
       timeline: [
         { year: "1632", event: "Construction begins under Emperor Shah Jahan along the southern bank of the Yamuna River." },
@@ -102,15 +102,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It proves that ancient builders in South India could raise giant, long-lasting buildings using clever stone shapes instead of cement.",
       secretFact: "At the very top sits one giant carved stone weighing about 80 tons — workers likely rolled it up a gentle 6-kilometer dirt ramp to place it there!",
       architecture: [
-        { title: "Interlocking Granite Masonry", detail: "Precisely chiseled stone blocks lock together without mortar, resisting tropical monsoons and centuries of tremors." },
-        { title: "66-Meter Hollow Vimana", detail: "The stepped spire tapers in 13 graceful tiers, keeping its colossal center of gravity stable." },
-        { title: "Chola Wall Inscriptions", detail: "Hundreds of crisp Tamil engravings act as historical ledgers of art, trade, and village governance." },
-        { title: "Monolithic Nandi Pavilion", detail: "A massive bull sculpture carved from a single stone faces the main sanctum across the sunlit courtyard." }
+        { title: "Glue-Free Granite Blocks", detail: "Heavy granite stones are cut so neatly that they lock together by their own weight — no cement needed." },
+        { title: "66-Meter Tall Tower", detail: "The stepped stone tower narrows gently in 13 layers so it stays steady and balanced." },
+        { title: "Stone Wall Records", detail: "Old Tamil writing carved into the walls tells us about dancers, music, and village life 1,000 years ago." },
+        { title: "Giant Nandi Statue", detail: "A huge bull statue carved out of one single stone sits facing the main temple door." }
       ],
       glossary: [
-        { term: "Vimana", def: "The towering stepped pyramidal superstructure rising directly above the inner sanctum of a South Indian temple." },
-        { term: "Monolith", def: "A large single block or sculpture carved from one continuous piece of stone." },
-        { term: "Dravidian Style", def: "Classical South Indian temple architecture known for soaring tiered towers, pillared halls, and granite carving." }
+        { term: "Vimana", def: "The tall stepped stone tower built right above the main inner room of a South Indian temple." },
+        { term: "Monolith", def: "A large statue or block carved out of one single piece of stone." },
+        { term: "Dravidian Style", def: "Traditional South Indian temple building style with tall layered towers and pillared halls." }
       ],
       timeline: [
         { year: "1003", event: "King Rajaraja Chola I commissions the temple complex in his capital, Thanjavur." },
@@ -156,15 +156,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It shows how people 4,500 years ago planned huge projects, moved heavy rocks on river boats, and measured angles with great care.",
       secretFact: "The four sides of the pyramid point almost straight to true North, South, East, and West — even more accurately than many modern buildings!",
       architecture: [
-        { title: "2.3 Million Stone Blocks", detail: "Core limestone blocks average 2.5 tons each, while interior granite beams weigh up to 80 tons." },
-        { title: "Relieving Chambers", detail: "Five stacked granite cavities above the King's Chamber redirect crushing weight safely outward." },
-        { title: "Cardinal Alignment", detail: "Surveyors used star observations and water-leveled trenches to square the 230-meter base." },
-        { title: "Lost White Casing", detail: "Smooth polished limestone once covered the stepped exterior, shining brightly across the Nile Valley." }
+        { title: "2.3 Million Stone Blocks", detail: "Most limestone blocks weigh about as much as a small car (2.5 tons), and inside granite beams weigh up to 80 tons." },
+        { title: "Weight-Saving Rooms", detail: "Five stacked empty spaces above the King's Room spread out the crushing weight of the stones above." },
+        { title: "True Compass Sides", detail: "Builders used the stars and water channels to line up the base neatly with North, South, East, and West." },
+        { title: "Missing White Cover", detail: "Smooth shiny white limestone once covered the whole outside, glowing in the desert sun." }
       ],
       glossary: [
-        { term: "Old Kingdom", def: "The era of ancient Egyptian history (c. 2686–2181 BCE) famed for pyramid construction and centralized engineering." },
-        { term: "Cardinal Directions", def: "The four principal compass points: north, south, east, and west." },
-        { term: "Relieving Chamber", def: "A hidden empty space built above a room to absorb and redirect structural weight." }
+        { term: "Old Kingdom", def: "An early time in ancient Egypt (around 2686–2181 BCE) famous for building the great pyramids." },
+        { term: "Cardinal Directions", def: "The four main directions on a compass: North, South, East, and West." },
+        { term: "Relieving Chamber", def: "A hidden empty space built above a room to take pressure off the ceiling." }
       ],
       timeline: [
         { year: "c. 2580 BCE", event: "Site leveling and Nile quarry canals begin under vizier Hemiunu." },
@@ -210,15 +210,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "Petra teaches us how smart water saving can turn a dry desert into a lively city.",
       secretFact: "Even though people call the famous building 'The Treasury,' experts think it was actually a royal tomb, not a bank!",
       architecture: [
-        { title: "Top-Down Cliff Carving", detail: "Artisans chiseled facades starting from the roofline downward so scaffolding stayed minimal and safe." },
-        { title: "Ceramic Water Pipes", detail: "Pressurized terracotta pipelines snaked along canyon walls to carry drinking water year-round." },
-        { title: "Flash-Flood Dams", detail: "Stone diversion dams safely guided sudden desert storms away from the Siq entrance." },
-        { title: "Rose-Red Sandstone", detail: "Iron oxides and minerals paint natural bands of pink, ochre, amber, and violet across the cliffs." }
+        { title: "Top-Down Cliff Carving", detail: "Workers carved buildings starting from the top of the cliff downward so they needed fewer wooden ladders." },
+        { title: "Clay Water Pipes", detail: "Baked clay pipes ran along the canyon walls to bring fresh drinking water all year." },
+        { title: "Rainwater Dams", detail: "Strong stone walls blocked sudden desert floods and guided water safely into storage tanks." },
+        { title: "Pink & Red Rock", detail: "Natural minerals inside the sandstone create pretty stripes of pink, orange, and brown." }
       ],
       glossary: [
-        { term: "The Siq", def: "The dramatic 1.2-kilometer narrow sandstone gorge serving as the main natural entrance into Petra." },
-        { term: "Cistern", def: "A waterproof reservoir carved into rock or built underground to store rainwater." },
-        { term: "Nabataeans", def: "Ancient Arab traders and engineers who flourished in southern Jordan between the 4th century BCE and 106 CE." }
+        { term: "The Siq", def: "The narrow, winding 1.2 km rock path that leads into Petra." },
+        { term: "Cistern", def: "A rock tank dug underground to store clean rainwater." },
+        { term: "Nabataeans", def: "Smart desert traders and builders who lived in Jordan more than 2,000 years ago." }
       ],
       timeline: [
         { year: "c. 312 BCE", event: "Nabataeans establish Petra as a defended trade capital." },
@@ -264,15 +264,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "Today's sports stadiums, concrete arches, and quick exit doors all borrow ideas from Roman builders.",
       secretFact: "Trained sailors pulled a giant cloth roof over the top of the Colosseum to give the crowd shade from the hot summer sun!",
       architecture: [
-        { title: "Arched Concrete Vaults", detail: "Three tiers of rounded arches distributed immense weight efficiently while letting light and air flow inside." },
-        { title: "76 Vomitoria Gates", detail: "Numbered radial staircases emptied 50,000 spectators rapidly — inspiring modern stadium exits." },
-        { title: "The Hypogeum", detail: "A hidden underground backstage system used lifts, counterweights, and corridors beneath the sand floor." },
-        { title: "Velarium Sunshade", detail: "Wooden masts around the top rim supported ropes and fabric sails for crowd shade." }
+        { title: "Strong Rounded Arches", detail: "Three rows of stone arches hold up the huge stadium while letting fresh air and sunlight inside." },
+        { title: "76 Numbered Doors", detail: "Numbered exits helped 50,000 people walk out in minutes — the exact idea used in modern stadiums." },
+        { title: "Hidden Underground Floor", detail: "Tunnels and wooden lifts beneath the sand floor raised props and animals up into the show." },
+        { title: "Giant Cloth Sunshade", detail: "Wooden poles at the top held ropes and cloth sails to block hot sunlight for the crowd." }
       ],
       glossary: [
-        { term: "Travertine", def: "A pale, durable limestone widely quarried near Rome for monumental facades." },
-        { term: "Hypogeum", def: "The subterranean tunnel network and staging chambers beneath the Colosseum's arena floor." },
-        { term: "Vomitoria", def: "Wide arched passageways beneath tiered seating designed to let crowds enter and exit rapidly." }
+        { term: "Travertine", def: "A strong pale limestone rock from near Rome used to build the Colosseum." },
+        { term: "Hypogeum", def: "The hidden underground tunnels and rooms under the stadium floor." },
+        { term: "Vomitoria", def: "Wide arched exits under the seats built so big crowds could leave fast." }
       ],
       timeline: [
         { year: "70–72 CE", event: "Emperor Vespasian launches construction on the site of a drained imperial lake." },
@@ -318,15 +318,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It connects ancient Greek ideas about democracy, art, and math to buildings like museums and schools today.",
       secretFact: "Every column leans slightly inward — if you stretched the corner columns high into the sky, they would meet about 1.5 miles up!",
       architecture: [
-        { title: "Entasis Optical Curve", detail: "Columns swell by just a few centimeters at mid-height so they look crisp and straight instead of pinched." },
-        { title: "Subtly Domed Floor", detail: "The marble platform rises slightly in the center to counteract optical sagging and drain rainwater." },
-        { title: "Doric Frieze Reliefs", detail: "Sculpted marble panels wrapped the building to tell civic myths and celebrations." },
-        { title: "Original Polychrome Paint", detail: "Trace pigments show the temple once shimmered in vivid blue, red, and gold accents." }
+        { title: "Gentle Column Curve", detail: "Columns swell slightly in the middle so our eyes see them as crisp and straight instead of thin." },
+        { title: "Slightly Raised Floor", detail: "The marble floor rises a tiny bit in the center so it looks level and lets rainwater run off." },
+        { title: "Carved Story Panels", detail: "Marble picture carvings wrapped around the top of the temple to show Athenian celebrations." },
+        { title: "Bright Ancient Paint", detail: "Tiny paint specks prove the temple once had bright blue, red, and gold colors." }
       ],
       glossary: [
-        { term: "Acropolis", def: "Literally 'high city' — a fortified rocky hilltop overlooking an ancient Greek city." },
-        { term: "Entasis", def: "A slight outward curve carved into a stone column to compensate for human optical illusion." },
-        { term: "Doric Order", def: "The earliest classical Greek column style, recognizable by sturdy fluted shafts and simple capitals." }
+        { term: "Acropolis", def: "A high rocky hilltop in the middle of an ancient Greek city." },
+        { term: "Entasis", def: "A tiny outward curve on a stone column so it looks straight to human eyes." },
+        { term: "Doric Order", def: "The oldest Greek column style, with sturdy grooved pillars and simple tops." }
       ],
       timeline: [
         { year: "447 BCE", event: "Construction begins under Pericles with architects Iktinos and Kallikrates." },
@@ -372,15 +372,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "Machu Picchu shows how people can build safely on steep, rainy, earthquake-prone mountains by working with nature.",
       secretFact: "About 60% of the building work is actually hidden underground — deep layers of gravel and rocks that drain rainwater away so the city doesn't slide down the mountain!",
       architecture: [
-        { title: "Ashlar Dry-Stone Walls", detail: "Rounded beveled blocks interlock without mortar, absorbing seismic energy safely." },
-        { title: "Subsurface Terrace Drainage", detail: "Layered topsoil, sand, and stone chips filter heavy Andean rain straight off the ridge." },
-        { title: "Intihuatana Sun Stone", detail: "A sculpted granite pillar acted as an astronomical sundial tracking solstices and planting seasons." },
-        { title: "Trapezoidal Doorways", detail: "Sloping window and door frames resist sideways shear forces during tremors." }
+        { title: "Earthquake-Safe Stones", detail: "Stones fit tightly with zero cement so they can shake safely during tremors and settle back down." },
+        { title: "Hidden Gravel Drains", detail: "Layers of sand and small rocks under the ground drain heavy mountain rain so walls don't slide." },
+        { title: "Intihuatana Sun Stone", detail: "A carved stone pillar worked like a sundial to track seasons and planting times." },
+        { title: "Sloped Door Frames", detail: "Doors and windows are wider at the bottom than at the top so walls don't crack in earthquakes." }
       ],
       glossary: [
-        { term: "Terrace Farming", def: "Stepped flat platforms carved along steep slopes to create farmland and stop soil erosion." },
-        { term: "Intihuatana", def: "A carved ceremonial stone translated as 'hitching post of the sun,' used to mark solstices." },
-        { term: "Dry-Stone Masonry", def: "Building walls from carefully fitted stones stacked together without any mortar or cement." }
+        { term: "Terrace Farming", def: "Flat steps cut into a steep mountain side to grow food and stop soil from washing away." },
+        { term: "Intihuatana", def: "A carved Inca stone ('hitching post of the sun') used to track seasons." },
+        { term: "Dry-Stone Masonry", def: "Stacking carefully shaped stones together without any cement or glue." }
       ],
       timeline: [
         { year: "c. 1450", event: "Inca Emperor Pachacuti commissions Machu Picchu high above the Urubamba River." },
@@ -426,15 +426,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It shows how carefully Maya scientists studied the sun, stars, and sound hundreds of years ago.",
       secretFact: "If you stand in front of the pyramid's stairs and clap, the echo sounds just like the chirp of a sacred quetzal bird!",
       architecture: [
-        { title: "365-Day Stone Calendar", detail: "Four stairways of 91 steps plus the summit platform total 365 — matching the solar year." },
-        { title: "Equinox Serpent Shadow", detail: "Calculated solar angles project a rippling triangular shadow down the northern staircase twice a year." },
-        { title: "Quetzal Acoustic Echo", detail: "Stepped stone risers transform sharp handclaps into musical bird-like frequency chirps." },
-        { title: "El Caracol Observatory", detail: "A spiral-stair tower aligned narrow viewing windows with Venus rising and setting points." }
+        { title: "365-Day Stone Calendar", detail: "Four stairways of 91 steps each plus 1 top platform add up to 365 — one for every day of the year." },
+        { title: "Snake Shadow Trick", detail: "Twice a year, sunlight draws triangle shadows down the stairs that look like a snake moving." },
+        { title: "Bird-Sound Echo", detail: "Clapping in front of the steps bounces sound back like the chirp of a quetzal bird." },
+        { title: "El Caracol Sky Tower", detail: "A round tower with narrow windows lined up with the planet Venus in the night sky." }
       ],
       glossary: [
-        { term: "Equinox", def: "The two days each year (March and September) when day and night are nearly equal in length worldwide." },
-        { term: "Cenote", def: "A natural limestone sinkhole filled with fresh groundwater — vital water sources across the Yucatan." },
-        { term: "Observatory", def: "A structure designed for tracking stars, planets, solstices, and seasonal sky cycles." }
+        { term: "Equinox", def: "The two days each year (March and September) when day and night are the same length." },
+        { term: "Cenote", def: "A natural deep rock pool filled with fresh underground water." },
+        { term: "Observatory", def: "A building made for watching the sun, moon, stars, and planets." }
       ],
       timeline: [
         { year: "c. 600 CE", event: "Chichen Itza expands as a major Maya ceremonial and trade hub." },
@@ -480,15 +480,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It helps us understand how geography, trade routes like the Silk Road, and early science shaped East Asia.",
       secretFact: "Contrary to popular myth, you CANNOT easily see the Great Wall from the Moon with your eyes — it is very long, but only as wide as a two-lane road!",
       architecture: [
-        { title: "Sticky-Rice Mortar", detail: "Amylopectin from cooked glutinous rice bonded calcium carbonate into an ultra-durable flexible mortar." },
-        { title: "Beacon Smoke Relays", detail: "Elevated watchtowers signaled alerts swiftly along mountain crests using fire and smoke codes." },
-        { title: "Local Material Adaptation", detail: "Builders used packed earth in deserts, granite on cliffs, and kiln-fired bricks near capitals." },
-        { title: "Stepped Ridge Drainage", detail: "Stone spouts channeled mountain rainwater cleanly off the paved wall walkways." }
+        { title: "Sticky-Rice Glue", detail: "Builders mixed cooked sticky rice soup into lime paste to make an extra-strong natural cement." },
+        { title: "Smoke Signal Towers", detail: "Guards sent quick alerts from tower to tower using smoke during the day and fire at night." },
+        { title: "Local Materials", detail: "Workers used packed dirt in dry deserts, heavy stone on mountains, and baked bricks near cities." },
+        { title: "Rainwater Spouts", detail: "Stone drains pushed heavy rainwater off the wall paths so the bricks stayed strong." }
       ],
       glossary: [
-        { term: "Silk Road", def: "An ancient network of trade routes linking East Asia, South Asia, the Middle East, and the Mediterranean." },
-        { term: "Beacon Tower", def: "A raised fortification built to spot movement and transmit visual signals across long distances." },
-        { term: "Rammed Earth", def: "An ancient building method compressing damp soil and gravel inside wooden frames until rock-hard." }
+        { term: "Silk Road", def: "Famous ancient trade roads connecting China, India, the Middle East, and Europe." },
+        { term: "Beacon Tower", def: "A tall watchtower used to spot danger and send smoke or fire messages." },
+        { term: "Rammed Earth", def: "Packing damp dirt and small stones tightly inside wooden frames until it dries hard as rock." }
       ],
       timeline: [
         { year: "c. 220 BCE", event: "Emperor Qin Shi Huang links earlier regional walls into a unified northern frontier." },
@@ -534,15 +534,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It shows how wooden buildings can stay strong against earthquakes, weather, and fire while looking peaceful and graceful.",
       secretFact: "From outside, Himeji looks like it has 5 stories — but inside there are 6 floors plus a hidden basement!",
       architecture: [
-        { title: "Shikkui Fireproof Plaster", detail: "White lime plaster made with seaweed paste and hemp fibers shielded wooden timbers from fire." },
-        { title: "Giant Timber Pillars", detail: "Two massive cypress tree trunks anchor the entire keep vertically to absorb earthquake sway." },
-        { title: "Labyrinthine Approach", detail: "Spiraling moats, hairpin turns, and fake gates turned the hillside into a strategic maze." },
-        { title: "Curved Stone Fans", detail: "Broad swooping dry-stone bases widen smoothly near the bottom to spread weight evenly." }
+        { title: "Fireproof White Plaster", detail: "Thick white lime plaster mixed with seaweed paste protected the wooden castle from fire and rain." },
+        { title: "Giant Tree Pillars", detail: "Two huge cypress tree trunks run straight up through the middle to keep the castle steady in earthquakes." },
+        { title: "Puzzle Walkways", detail: "Winding paths, sharp turns, and narrow gates slowed down attackers like a maze." },
+        { title: "Curved Stone Base", detail: "Wide curving stone walls at the bottom spread the castle's heavy weight evenly." }
       ],
       glossary: [
-        { term: "Shikkui", def: "Traditional Japanese white lime plaster blended with fibers and seaweed extract for weather and fire protection." },
-        { term: "Keep (Tenshu)", def: "The tallest fortified central tower inside a Japanese castle complex." },
-        { term: "Edo Period", def: "An era of Japanese history (1603–1868) marked by stability, urban crafts, and castle towns." }
+        { term: "Shikkui", def: "Smooth white Japanese plaster made from lime and seaweed to protect wood from fire." },
+        { term: "Keep (Tenshu)", def: "The tallest main tower in the center of a Japanese castle." },
+        { term: "Edo Period", def: "A peaceful time in Japan (1603–1868) known for crafts, towns, and castles." }
       ],
       timeline: [
         { year: "1346", event: "An early hilltop fort is first raised at Himeji." },
@@ -588,15 +588,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "Angkor Wat shows how ancient builders combined storytelling art with smart water control.",
       secretFact: "The moat holds about 5 billion liters of water — acting like a giant cushion that keeps the ground steady all year round!",
       architecture: [
-        { title: "Stabilizing Hydraulic Moat", detail: "Keeps soil damp beneath heavy sandstone foundations so structures don't settle unevenly." },
-        { title: "800-Meter Bas-Relief Gallery", detail: "Continuous carved panels unfold epics, royal processions, and daily Khmer life." },
-        { title: "Five Lotus Towers", detail: "Arranged in a symmetrical quincunx pattern symbolizing cosmic balance." },
-        { title: "Laterite Core Blocks", detail: "Iron-rich porous blocks form hidden strong foundations beneath carved outer sandstone." }
+        { title: "Soil-Saving Water Moat", detail: "The wide moat keeps the sandy ground damp underneath so the heavy stone towers never sink." },
+        { title: "Long Story Walls", detail: "800 meters of carved stone walls show legends, royal parades, and everyday life." },
+        { title: "Five Lotus Towers", detail: "Four corner towers surround one tall middle tower, shaped like blooming lotus buds." },
+        { title: "Strong Core Blocks", detail: "Rough iron-rich stones form a strong hidden base under the smooth outer sandstone." }
       ],
       glossary: [
-        { term: "Bas-Relief", def: "Shallow carving raised slightly from a flat stone wall so scenes catch dramatic raking sunlight." },
-        { term: "Groundwater Table", def: "The underground depth where soil and rock become naturally saturated with water." },
-        { term: "Quincunx", def: "A five-point geometric arrangement with four corner elements around a central fifth peak." }
+        { term: "Bas-Relief", def: "Flat stone wall carvings that stand out slightly so sunlight makes the pictures pop." },
+        { term: "Groundwater Table", def: "The underground level where soil and rock are naturally filled with water." },
+        { term: "Quincunx", def: "A five-spot pattern like the number 5 on a dice: four corners around one center." }
       ],
       timeline: [
         { year: "c. 1113 CE", event: "King Suryavarman II launches construction of Angkor Wat." },
@@ -642,15 +642,15 @@ window.MARKIVA_DATA = {
       whyItMatters: "It shows that eco-friendly earth buildings can cool homes naturally and bring a whole community together.",
       secretFact: "The wooden poles sticking out of the walls aren't just for looks — they act as built-in ladders for the yearly mud-plastering festival!",
       architecture: [
-        { title: "Toron Built-in Scaffolding", detail: "Palm-wood beams protrude permanently through the mudbrick walls for safe annual maintenance." },
-        { title: "Passive Thermal Walls", detail: "Massive adobe walls buffer harsh desert heat swings without electricity." },
-        { title: "Ceramic Roof Vents", detail: "Removable clay caps allow rising warm air to escape while sealing out sudden rains." },
-        { title: "Living Crépissage Care", detail: "An entire town renews the smooth earthen plaster together every single year." }
+        { title: "Built-In Wooden Ladders", detail: "Palm-wood poles stick out of the mud walls to strengthen them and act as ladders during repairs." },
+        { title: "Natural Cooling Walls", detail: "Thick mudbrick walls block the hot sun during the day so the prayer hall stays cool inside." },
+        { title: "Clay Roof Vents", detail: "Removable clay caps on the roof let warm air out and keep rain from leaking in." },
+        { title: "Yearly Town Festival", detail: "Every spring, the whole community works together with music to put fresh mud on the walls." }
       ],
       glossary: [
-        { term: "Adobe / Mudbrick", def: "Building bricks crafted from sun-dried clay, sand, water, and natural straw or rice husks." },
-        { term: "Toron", def: "Wooden palm beams set into Sudano-Sahelian walls to strengthen structure and act as climbing scaffolding." },
-        { term: "Crépissage", def: "The celebrated annual community festival of replastering Djenne's Great Mosque." }
+        { term: "Adobe / Mudbrick", def: "Bricks made from sun-dried clay, sand, water, and rice husks or straw." },
+        { term: "Toron", def: "Wooden palm poles built into mud walls that work as permanent ladders." },
+        { term: "Crépissage", def: "The joyful yearly festival where the whole town puts fresh mud plaster on the mosque." }
       ],
       timeline: [
         { year: "c. 1200s", event: "First Great Mosque of Djenne is constructed in the prosperous trade city." },

@@ -2030,7 +2030,7 @@
       `;
     } else if (currentModalTab === "architecture") {
       tabBody = `
-        <p style="margin:0 0 16px;color:var(--ink-soft);font-size:0.94rem;">Explore the four key structural features and engineering breakthroughs that make <strong>${escapeHtml(site.name)}</strong> endure.</p>
+        <p style="margin:0 0 16px;color:var(--ink-soft);font-size:0.94rem;">Here are 4 simple building secrets that help <strong>${escapeHtml(site.name)}</strong> stay strong:</p>
         <div class="arch-list">
           ${site.architecture.map((a, idx) => `
             <div class="arch-card">
@@ -2040,6 +2040,7 @@
             </div>
           `).join("")}
         </div>
+        ${site.easyExplain ? `<div class="callout gold" style="margin-top:16px;"><strong>Remember It Easily:</strong> ${escapeHtml(site.easyExplain)}</div>` : ""}
       `;
     } else if (currentModalTab === "video") {
       const slides = [
