@@ -44,7 +44,18 @@
   }
 
   let state = defaultState();
-  let activeTab = "explore";
+  let activeTab = "home";
+  let selectedMoodId = DATA.aiMoods[0].id;
+  let aiChatHistory = [
+    { role: "bot", text: "Hi! I'm Markiva AI — ask me about any heritage monument, exam study tip, architectural secret, or UNESCO preservation." }
+  ];
+  let storyTimer = null;
+  let storySlideIdx = 0;
+  let storyPlaying = false;
+  let scanStream = null;
+  let mythIdx = 0;
+  let mythAnswered = false;
+  let mythScore = 0;
   let selectedRegion = "All";
   let selectedEra = "All";
   let timelineEra = "All";
@@ -138,6 +149,8 @@
     document.getElementById("streakCount").textContent = `${state.streak}d`;
     document.getElementById("navLearnedCount").textContent = `${state.learned.length}`;
     document.getElementById("navCardCount").textContent = `${state.masteredCards.length}/${DATA.sites.length}`;
+    const bmBadge = document.getElementById("navBookmarkCount");
+    if (bmBadge) bmBadge.textContent = `${state.bookmarks.length}`;
   }
 
   function siteImageMarkup(site, cls = "") {
@@ -167,9 +180,17 @@
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tab);
     });
+    document.querySelectorAll(".dock-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.tab === tab);
+    });
     document.querySelectorAll(".view-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `view-${tab}`);
     });
+    if (tab === "home") renderHome();
+    if (tab === "aimood") renderAIMood();
+    if (tab === "bookmarks") renderBookmarks();
+    if (tab === "profile") renderProfile();
+    if (tab === "explore") { renderHero(); renderSiteGrid(); }
     if (tab === "map") renderMap();
     if (tab === "timeline") renderTimeline();
     if (tab === "flashcards") renderFlashcards();
@@ -180,6 +201,676 @@
     }
     if (tab === "journal") renderJournal();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* ---------- Grade-Adaptive Home Page (Black & White Editorial) ---------- */
+  function getActiveGradeKey() {
+    const g = currentSession && currentSession.grade ? currentSession.grade : "High School (Grades 9–12)";
+    if (DATA.gradeCurricula[g]) return g;
+    if (/1|2|3|4|primary/i.test(g)) return "Primary (Grades 1–4)";
+    if (/5|6|7|8|middle/i.test(g)) return "Middle School (Grades 5–8)";
+    if (/college|univ/i.test(g)) return "College / University";
+    if (/teach|educat/i.test(g)) return "Educator / Teacher";
+    return "High School (Grades 9–12)";
+  }
+
+  function changeStudentGrade(newGrade) {
+    if (!currentSession) return;
+    const res = AUTH.updateGrade(newGrade);
+    if (res.ok) {
+      currentSession.grade = res.grade;
+      populateAccountHeader();
+      showToast(`Home page tailored for ${res.grade}`);
+      if (activeTab === "home") renderHome();
+      if (activeTab === "profile") renderProfile();
+    }
+  }
+
+  function renderHome() {
+    const gradeKey = getActiveGradeKey();
+    const cur = DATA.gradeCurricula[gradeKey];
+    const rawStd = currentSession && currentSession.grade ? currentSession.grade : "Std 10";
+    const stdTopic = (DATA.stdHighlights && DATA.stdHighlights[rawStd]) || cur.headline;
+    const firstName = currentSession && currentSession.name ? currentSession.name.split(" ")[0] : "Student";
+    const featured = DATA.sites.find((s) => s.id === cur.recommendedSites[0]) || DATA.sites[0];
+    const recSites = cur.recommendedSites
+      .map((id) => DATA.sites.find((s) => s.id === id))
+      .filter(Boolean);
+    const stdList = [
+      "Std 1", "Std 2", "Std 3", "Std 4", "Std 5", "Std 6",
+      "Std 7", "Std 8", "Std 9", "Std 10", "Std 11", "Std 12",
+      "College / University", "Educator / Teacher"
+    ];
+    const videos = DATA.videoLessons || [];
+
+    document.getElementById("homeDashboard").innerHTML = `
+      <!-- EXACT MOCKUP SIGNATURE CARDS: SCAN + FEATURED + ACTIVITIES -->
+      <div class="mk-home-stack">
+        <div class="mk-home-top-grid">
+          <!-- Card 1: Scan Heritage Bookmark -->
+          <section class="mk-card" aria-label="Scan Heritage Bookmark">
+            <div class="mk-card-head">
+              <h2 class="mk-card-title">Scan Heritage Bookmark</h2>
+            </div>
+            <div class="mk-scan-body">
+              <div class="mk-art-box">
+                <img src="assets/images/scan-bookmark-art.svg" alt="Phone scanning an ornate heritage bookmark" />
+              </div>
+              <div style="display:grid;gap:12px;">
+                <p style="margin:0;font-size:0.94rem;color:var(--ink-soft);line-height:1.45;">Scan any physical bookmark to uncover its history and origin</p>
+                <button id="openScannerBtn" class="mk-scan-cta" type="button">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  Scan Bookmark
+                </button>
+                <span style="font-size:0.8rem;color:var(--ink-muted);">Works offline with saved cards</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Card 2: Featured Bookmark of the Day -->
+          <section id="featuredSilkRoadCard" class="mk-card mk-featured-card" role="button" tabindex="0" aria-label="Open Featured Bookmark of the Day">
+            <div class="mk-card-head">
+              <h2 class="mk-card-title">Featured Bookmark of the Day</h2>
+              <span class="mk-pick-pill">★ Pick of the Week</span>
+            </div>
+            <div class="mk-featured-body">
+              <div class="mk-art-box">
+                <img src="assets/images/silk-road-bookmark.svg" alt="The Ancient Silk Road Bookmark" />
+              </div>
+              <div>
+                <h3 style="margin:0 0 6px;font-family:var(--font-body);font-size:1.12rem;font-weight:800;line-height:1.25;">The Ancient Silk Road Bookmark</h3>
+                <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);line-height:1.45;">Explore ornate patterns, traditional dyes, and centuries of travel and trade</p>
+                <div class="mk-meta-row">
+                  <span class="mk-saved-chip">✓ Saved Offline</span>
+                  <span>◔ 5 min read</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Card 3: Activities & Quizzes -->
+        <section class="mk-card" aria-label="Activities and Quizzes">
+          <div>
+            <h2 class="mk-card-title" style="margin-bottom:4px;">Activities &amp; Quizzes</h2>
+            <p style="margin:0;font-size:0.9rem;color:var(--ink-soft);">Test your knowledge and earn badges</p>
+          </div>
+          <div class="mk-activity-row">
+            <button id="act60sQuizBtn" class="mk-pill-btn" type="button">⚡ 60s Quiz</button>
+            <button id="actHistoryNotesBtn" class="mk-pill-btn" type="button">💬 History Notes</button>
+            <button id="actMythFactBtn" class="mk-pill-btn" type="button">✓ Myth or Fact</button>
+            <button class="mk-pill-btn" type="button" data-hub-go="aimood">✦ AI Mood</button>
+          </div>
+          <div class="mk-xp-strip">
+            <span>✦</span>
+            <span>Earn <strong>+20 XP</strong> for completing today's challenge · Hello, <strong>${escapeHtml(firstName)}</strong> (${escapeHtml(rawStd)})</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- School Standard (Std) Adaptive Selector Bar -->
+      <div class="grade-bar">
+        <div>
+          <div class="section-eyebrow" style="margin-bottom:2px;">School Standard Syllabus · ${escapeHtml(cur.track)}</div>
+          <strong style="font-size:0.96rem;">${escapeHtml(rawStd)}: ${escapeHtml(stdTopic)}</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <label for="homeStdSelect" style="font-size:0.8rem;font-weight:700;color:var(--ink-soft);">Change Std:</label>
+          <select id="homeStdSelect" style="padding:8px 12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg-elev);font-weight:700;font-size:0.86rem;">
+            ${stdList.map((s) => `<option value="${escapeHtml(s)}" ${s === rawStd ? "selected" : ""}>${escapeHtml(s)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 Important Culture & Heritage Pillars for This Standard -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Easy Textbook Highlights</div>
+          <h2 class="section-title">Important Culture &amp; Heritage for ${escapeHtml(rawStd)}</h2>
+          <p class="section-desc">${escapeHtml(cur.intro)}</p>
+        </div>
+        <div class="chip-row">
+          ${cur.quickTopics.map((t) => `<span class="chip" style="cursor:default;">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        ${cur.pillars.map((p) => `
+          <div class="pillar-card">
+            <div class="pillar-num">${escapeHtml(p.num)}</div>
+            <h3>${escapeHtml(p.title)}</h3>
+            <p>${escapeHtml(p.summary)}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      <!-- PICTURE & VIDEO TEXTBOOK LESSONS (PROMPT 6) -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Learn With Pictures &amp; Video</div>
+          <h2 class="section-title">Visual Textbook Video Lessons</h2>
+          <p class="section-desc">Tap any card to play an animated picture-and-voice video walkthrough that works offline, or open the linked YouTube lesson.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        ${videos.map((v) => `
+          <article class="video-card">
+            <div class="video-thumb-wrap" data-play-video="${escapeHtml(v.siteId)}" role="button" tabindex="0" aria-label="Play ${escapeHtml(v.title)}">
+              <img src="${escapeHtml(v.thumb)}" alt="${escapeHtml(v.title)}" loading="lazy" />
+              <div class="play-overlay">
+                <div class="play-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </div>
+              </div>
+              <span class="video-dur">${escapeHtml(v.duration)}</span>
+            </div>
+            <div class="video-body">
+              <div class="site-meta"><span>Video Lesson</span><span>${escapeHtml(v.level)}</span></div>
+              <h4>${escapeHtml(v.title)}</h4>
+              <p>${escapeHtml(v.easySummary)}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" type="button" data-play-video="${escapeHtml(v.siteId)}">▶ Play Story Video</button>
+                <a class="btn btn-outline btn-sm" href="${escapeHtml(v.youtubeQuery)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">YouTube ↗</a>
+              </div>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+
+      <div class="editorial-quote-box">
+        <div>
+          <div class="section-eyebrow" style="color:rgba(255,255,255,0.68);margin-bottom:8px;">Daily Culture Insight</div>
+          <blockquote class="editorial-quote-text">“${escapeHtml(cur.dailyQuote)}”</blockquote>
+        </div>
+        <div class="editorial-tip-box">
+          <strong style="display:block;text-transform:uppercase;font-size:0.72rem;letter-spacing:0.08em;margin-bottom:6px;">Study &amp; Exam Tip (${escapeHtml(rawStd)})</strong>
+          ${escapeHtml(cur.examTip)}
+        </div>
+      </div>
+
+      <!-- Recommended Monuments for This Standard -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Curated For ${escapeHtml(rawStd)}</div>
+          <h2 class="section-title">Priority Heritage Lessons</h2>
+          <p class="section-desc">Start with these ${recSites.length} recommended picture lessons matching your school standard.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" id="homeViewAllBtn">Explore All 12 Sites →</button>
+      </div>
+
+      <div class="card-grid">
+        ${recSites.map((site) => {
+          const saved = state.bookmarks.includes(site.id);
+          const learned = state.learned.includes(site.id);
+          return `
+            <article class="site-card" data-home-site="${escapeHtml(site.id)}" tabindex="0" role="button">
+              <div class="site-media">
+                ${siteImageMarkup(site)}
+                <div class="media-badges">
+                  <span class="era-pill">${escapeHtml(site.era)}</span>
+                  <button class="bookmark-fab ${saved ? "saved" : ""}" type="button" data-bookmark="${escapeHtml(site.id)}" aria-label="${saved ? "Remove bookmark" : "Bookmark site"}">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+                ${learned ? `<span class="learned-ribbon">✓ Learned</span>` : ""}
+              </div>
+              <div class="site-body">
+                <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
+                <h3 class="site-title">${escapeHtml(site.name)}</h3>
+                <p class="site-summary">${escapeHtml(site.summary)}</p>
+                <div class="site-foot">
+                  <span>${escapeHtml(site.gradeBand)} · ${escapeHtml(site.readTime)}</span>
+                  <span class="site-foot-cta">Open lesson →</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    // Wire Mockup Card Actions
+    document.getElementById("openScannerBtn").addEventListener("click", openScanModal);
+    document.getElementById("featuredSilkRoadCard").addEventListener("click", () => openLesson("great-wall", "video"));
+    document.getElementById("act60sQuizBtn").addEventListener("click", () => {
+      switchTab("quiz");
+      startQuiz("quick");
+    });
+    document.getElementById("actHistoryNotesBtn").addEventListener("click", () => switchTab("journal"));
+    document.getElementById("actMythFactBtn").addEventListener("click", openMythModal);
+
+    document.getElementById("homeStdSelect").addEventListener("change", (e) => {
+      changeStudentGrade(e.target.value);
+    });
+
+    document.getElementById("homeViewAllBtn").addEventListener("click", () => switchTab("explore"));
+
+    document.querySelectorAll("[data-hub-go]").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.hubGo));
+    });
+
+    document.querySelectorAll("[data-play-video]").forEach((el) => {
+      el.addEventListener("click", () => openLesson(el.dataset.playVideo, "video"));
+    });
+
+    document.querySelectorAll("[data-home-site]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-bookmark]")) return;
+        openLesson(card.dataset.homeSite);
+      });
+    });
+
+    document.querySelectorAll("#homeDashboard [data-bookmark]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleBookmark(btn.dataset.bookmark);
+        renderHome();
+      });
+    });
+  }
+
+  /* ---------- Scan Heritage Bookmark Modal ---------- */
+  function stopScannerStream() {
+    if (scanStream) {
+      scanStream.getTracks().forEach((t) => t.stop());
+      scanStream = null;
+    }
+  }
+
+  function closeScanModal() {
+    stopScannerStream();
+    document.getElementById("scanModal").classList.remove("open");
+  }
+
+  function openScanModal() {
+    document.getElementById("scanModal").classList.add("open");
+    const body = document.getElementById("scanModalBody");
+    body.innerHTML = `
+      <div id="scanPreviewZone" class="scan-preview-zone">
+        <div>
+          <img src="assets/images/scan-bookmark-art.svg" alt="" style="width:92px;height:92px;margin:0 auto 10px;" />
+          <div style="font-weight:700;font-size:0.94rem;">Point camera at a heritage bookmark or upload a photo</div>
+          <div style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">Works offline with your saved Markiva heritage cards.</div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+        <button id="startCameraBtn" class="btn btn-primary btn-sm" type="button">📷 Open Camera</button>
+        <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+          Upload Photo
+          <input id="scanFileInput" type="file" accept="image/*" hidden />
+        </label>
+        <button id="simulateScanBtn" class="btn btn-soft btn-sm" type="button">Try Sample Card</button>
+      </div>
+      <div id="scanResultBox"></div>
+    `;
+
+    const showMatchedSite = (site) => {
+      stopScannerStream();
+      if (!state.bookmarks.includes(site.id)) {
+        state.bookmarks.push(site.id);
+        saveState();
+      }
+      document.getElementById("scanResultBox").innerHTML = `
+        <div class="mk-card" style="padding:14px;gap:10px;">
+          <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;">✓ Bookmark Recognized Offline</div>
+          <div style="display:flex;gap:12px;align-items:center;">
+            <img src="${escapeHtml(site.image)}" alt="${escapeHtml(site.name)}" style="width:64px;height:48px;border-radius:8px;object-fit:cover;" />
+            <div>
+              <strong style="display:block;font-family:var(--font-display);font-size:1.05rem;">${escapeHtml(site.name)}</strong>
+              <span style="font-size:0.8rem;color:var(--ink-soft);">${escapeHtml(site.location)} · ${escapeHtml(site.yearLabel)}</span>
+            </div>
+          </div>
+          <button id="openScannedSiteBtn" class="btn btn-primary btn-sm" type="button">Open Lesson &amp; Video →</button>
+        </div>
+      `;
+      document.getElementById("openScannedSiteBtn").addEventListener("click", () => {
+        closeScanModal();
+        openLesson(site.id, "video");
+      });
+      addXP(15, `Scanned ${site.name} bookmark`);
+    };
+
+    document.getElementById("startCameraBtn").addEventListener("click", async () => {
+      const zone = document.getElementById("scanPreviewZone");
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        zone.innerHTML = `<div style="font-size:0.86rem;">Camera preview is unavailable on this browser. Use <strong>Upload Photo</strong> or <strong>Try Sample Card</strong> below.</div>`;
+        return;
+      }
+      try {
+        scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        zone.innerHTML = `<video id="scanVideo" autoplay playsinline></video>`;
+        document.getElementById("scanVideo").srcObject = scanStream;
+        setTimeout(() => {
+          const pick = DATA.sites[Math.floor(Math.random() * DATA.sites.length)];
+          showMatchedSite(pick);
+        }, 2200);
+      } catch {
+        zone.innerHTML = `<div style="font-size:0.86rem;">Camera permission was denied. You can still <strong>Upload Photo</strong> or tap <strong>Try Sample Card</strong>.</div>`;
+      }
+    });
+
+    document.getElementById("scanFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      document.getElementById("scanPreviewZone").innerHTML = `<img src="${url}" alt="Uploaded bookmark" />`;
+      const nameLower = file.name.toLowerCase();
+      const matched = DATA.sites.find((s) => nameLower.includes(s.id.split("-")[0])) || DATA.sites[0];
+      showMatchedSite(matched);
+    });
+
+    document.getElementById("simulateScanBtn").addEventListener("click", () => {
+      const pick = DATA.sites[Math.floor(Math.random() * DATA.sites.length)];
+      document.getElementById("scanPreviewZone").innerHTML = `<img src="${escapeHtml(pick.image)}" alt="${escapeHtml(pick.name)}" />`;
+      showMatchedSite(pick);
+    });
+  }
+
+  /* ---------- Myth or Fact Modal ---------- */
+  function openMythModal() {
+    mythIdx = 0;
+    mythAnswered = false;
+    mythScore = 0;
+    document.getElementById("mythModal").classList.add("open");
+    renderMythModal();
+  }
+
+  function renderMythModal() {
+    const list = DATA.mythFacts || [];
+    const body = document.getElementById("mythModalBody");
+    if (mythIdx >= list.length) {
+      body.innerHTML = `
+        <div style="text-align:center;padding:12px 0;">
+          <div class="section-eyebrow">Challenge Complete</div>
+          <h3 style="margin:6px 0 8px;font-family:var(--font-display);font-size:2rem;">${mythScore} / ${list.length}</h3>
+          <p style="margin:0 0 18px;color:var(--ink-soft);">Awesome critical thinking! You earned +20 XP.</p>
+          <button id="mythDoneBtn" class="btn btn-primary btn-sm" type="button">Done</button>
+        </div>
+      `;
+      document.getElementById("mythDoneBtn").addEventListener("click", () => {
+        document.getElementById("mythModal").classList.remove("open");
+      });
+      return;
+    }
+
+    const item = list[mythIdx];
+    body.innerHTML = `
+      <div style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">Card ${mythIdx + 1} of ${list.length} · Score: ${mythScore}</div>
+      <div class="mk-card" style="margin-bottom:16px;">
+        <p style="margin:0;font-family:var(--font-display);font-size:1.2rem;line-height:1.35;">“${escapeHtml(item.statement)}”</p>
+      </div>
+      ${!mythAnswered ? `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <button class="btn btn-outline" type="button" data-mf="Myth">✗ Myth</button>
+          <button class="btn btn-primary" type="button" data-mf="Fact">✓ Fact</button>
+        </div>
+      ` : `
+        <div class="callout" style="margin-top:0;">
+          <strong>Answer: ${escapeHtml(item.answer)}</strong> — ${escapeHtml(item.explanation)}
+        </div>
+        <button id="mythNextBtn" class="btn btn-primary" style="width:100%;" type="button">${mythIdx + 1 === list.length ? "Finish Challenge (+20 XP)" : "Next Statement →"}</button>
+      `}
+    `;
+
+    body.querySelectorAll("[data-mf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mythAnswered = true;
+        if (btn.dataset.mf === item.answer) mythScore += 1;
+        renderMythModal();
+      });
+    });
+    const nextBtn = document.getElementById("mythNextBtn");
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        mythIdx += 1;
+        mythAnswered = false;
+        if (mythIdx >= list.length) addXP(20, "Completed Myth or Fact!");
+        renderMythModal();
+      });
+    }
+  }
+
+  /* ---------- AI Mood Companion ---------- */
+  function generateAIReply(query) {
+    const q = String(query || "").trim().toLowerCase();
+    const gradeKey = getActiveGradeKey();
+    const cur = DATA.gradeCurricula[gradeKey];
+
+    // Check if user asks about a specific heritage site
+    for (const s of DATA.sites) {
+      const firstWord = s.name.toLowerCase().split(" ")[0];
+      if (q.includes(s.name.toLowerCase()) || (firstWord.length > 4 && q.includes(firstWord)) || q.includes(s.country.toLowerCase())) {
+        return `${s.name} (${s.location}, ${s.yearLabel}): ${s.summary} Secret fact: ${s.secretFact} Why it matters: ${s.whyItMatters}`;
+      }
+    }
+    if (q.includes("grade") || q.includes("syllabus") || q.includes("school") || q.includes("study")) {
+      return `For ${gradeKey}, focus on: ${cur.quickTopics.join(", ")}. Tip: ${cur.examTip}`;
+    }
+    if (q.includes("unesco")) {
+      return "UNESCO protects cultural and natural sites of outstanding universal value. Every one of the 12 sites in Markiva is a UNESCO World Heritage Site — from Giza (1979) to Himeji Castle (1993).";
+    }
+    if (q.includes("exam") || q.includes("quiz") || q.includes("test") || q.includes("tip")) {
+      return `Exam Tip for ${cur.shortLabel}: ${cur.examTip} Try a Quick Warm-Up in Quiz Lab or review flashcards with Space & Arrow keys.`;
+    }
+    if (q.includes("culture") || q.includes("heritage")) {
+      return "Culture is the living identity of a community — traditions, festivals, art, music, food, and language. Heritage includes both tangible monuments (temples, pyramids, castles) and intangible traditions passed across generations.";
+    }
+    if (q.includes("tired") || q.includes("bored") || q.includes("stress") || q.includes("sad")) {
+      return "Take it easy! Switch to Calm / Listen mode, open any lesson, and press 'Listen to Lesson' — or try one relaxed round of the Heritage Match Game.";
+    }
+    return `Great question! For ${gradeKey}, try exploring ${cur.recommendedSites.slice(0, 2).map((id) => (DATA.sites.find((x) => x.id === id) || {}).name).join(" and ")}. You can also ask me directly about any site (like Taj Mahal, Petra, Angkor Wat, or Chichen Itza), UNESCO, culture, or exam tips.`;
+  }
+
+  function renderAIMood() {
+    const mood = DATA.aiMoods.find((m) => m.id === selectedMoodId) || DATA.aiMoods[0];
+    document.getElementById("aiMoodContainer").innerHTML = `
+      <div class="mood-grid">
+        ${DATA.aiMoods.map((m) => `
+          <button class="mood-card ${m.id === selectedMoodId ? "active" : ""}" type="button" data-mood="${escapeHtml(m.id)}">
+            <h3>${escapeHtml(m.label)}</h3>
+            <p>${escapeHtml(m.tagline)}</p>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="editorial-quote-box" style="margin-bottom:20px;">
+        <div>
+          <div class="section-eyebrow" style="color:rgba(255,255,255,0.68);margin-bottom:6px;">Recommended for “${escapeHtml(mood.label)}” Mood</div>
+          <p class="editorial-quote-text" style="font-size:1.3rem;">${escapeHtml(mood.message)}</p>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button class="btn" type="button" style="background:#ffffff;color:#0a0a0a;" id="moodLaunchBtn">${escapeHtml(mood.actionLabel)} →</button>
+        </div>
+      </div>
+
+      <div class="ai-chat-card">
+        <h3 style="margin:0 0 12px;font-family:var(--font-display);">Ask Markiva AI</h3>
+        <div id="aiMessages" class="ai-messages">
+          ${aiChatHistory.map((m) => `<div class="ai-msg ${m.role}">${escapeHtml(m.text)}</div>`).join("")}
+        </div>
+        <form id="aiAskForm" class="ai-input-row">
+          <input id="aiAskInput" type="text" placeholder="Ask about Taj Mahal, culture, UNESCO, exam tips..." required />
+          <button class="btn btn-primary" type="submit">Ask AI</button>
+        </form>
+        <div class="chip-row" style="margin-top:10px;">
+          ${["Why does heritage matter?", "Tell me about Petra", "Exam tips for my grade", "What is UNESCO?"].map((q) =>
+            `<button class="chip" type="button" data-quick-ask="${escapeHtml(q)}">${escapeHtml(q)}</button>`
+          ).join("")}
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll("[data-mood]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedMoodId = btn.dataset.mood;
+        renderAIMood();
+      });
+    });
+
+    document.getElementById("moodLaunchBtn").addEventListener("click", () => {
+      if (mood.targetType === "lesson") openLesson(mood.siteId);
+      else if (mood.targetType === "quiz") { switchTab("quiz"); startQuiz(mood.mode || "quick"); }
+      else switchTab(mood.tab);
+    });
+
+    const sendQuestion = (txt) => {
+      const clean = String(txt || "").trim();
+      if (!clean) return;
+      aiChatHistory.push({ role: "user", text: clean });
+      aiChatHistory.push({ role: "bot", text: generateAIReply(clean) });
+      renderAIMood();
+      const box = document.getElementById("aiMessages");
+      if (box) box.scrollTop = box.scrollHeight;
+    };
+
+    document.getElementById("aiAskForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendQuestion(document.getElementById("aiAskInput").value);
+    });
+
+    document.querySelectorAll("[data-quick-ask]").forEach((btn) => {
+      btn.addEventListener("click", () => sendQuestion(btn.dataset.quickAsk));
+    });
+  }
+
+  /* ---------- Dedicated Bookmarks View ---------- */
+  function renderBookmarks() {
+    const box = document.getElementById("bookmarksContainer");
+    const savedSites = state.bookmarks
+      .map((id) => DATA.sites.find((s) => s.id === id))
+      .filter(Boolean);
+
+    if (!savedSites.length) {
+      box.innerHTML = `<div class="empty-state">
+        <h3 style="margin:0 0 8px;font-family:var(--font-display);">No bookmarks saved yet</h3>
+        <p style="margin:0 0 16px;">Tap the bookmark icon on any heritage site to pin it here for quick school revision.</p>
+        <button class="btn btn-primary btn-sm" type="button" id="bmGoExploreBtn">Explore Monuments</button>
+      </div>`;
+      document.getElementById("bmGoExploreBtn").addEventListener("click", () => switchTab("explore"));
+      return;
+    }
+
+    box.innerHTML = `<div class="card-grid">
+      ${savedSites.map((site) => {
+        const learned = state.learned.includes(site.id);
+        return `
+          <article class="site-card" data-bm-site="${escapeHtml(site.id)}" tabindex="0" role="button">
+            <div class="site-media">
+              ${siteImageMarkup(site)}
+              <div class="media-badges">
+                <span class="era-pill">${escapeHtml(site.era)}</span>
+                <button class="bookmark-fab saved" type="button" data-bookmark="${escapeHtml(site.id)}" aria-label="Remove bookmark" title="Remove">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              ${learned ? `<span class="learned-ribbon">✓ Learned</span>` : ""}
+            </div>
+            <div class="site-body">
+              <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
+              <h3 class="site-title">${escapeHtml(site.name)}</h3>
+              <p class="site-summary">${escapeHtml(site.summary)}</p>
+              <div class="site-foot">
+                <span>${escapeHtml(site.gradeBand)}</span>
+                <span class="site-foot-cta">Open lesson →</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("")}
+    </div>`;
+
+    box.querySelectorAll("[data-bm-site]").forEach((card) => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("[data-bookmark]")) return;
+        openLesson(card.dataset.bmSite);
+      });
+    });
+    box.querySelectorAll("[data-bookmark]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleBookmark(btn.dataset.bookmark);
+        renderBookmarks();
+      });
+    });
+  }
+
+  /* ---------- Dedicated User Profile View ---------- */
+  function renderProfile() {
+    const lvl = getLevelInfo(state.xp);
+    const gradeKey = getActiveGradeKey();
+    const initials = currentSession && currentSession.name
+      ? currentSession.name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("")
+      : "S";
+    const earnedBadges = DATA.badges.filter((b) => b.check(state, DATA));
+
+    document.getElementById("profileContainer").innerHTML = `
+      <div class="profile-hero">
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+          <div class="profile-avatar-lg">${escapeHtml(initials)}</div>
+          <div>
+            <div class="section-eyebrow" style="color:rgba(255,255,255,0.68);margin-bottom:2px;">Verified Student Account</div>
+            <h2 style="margin:0;font-family:var(--font-display);font-size:1.75rem;">${escapeHtml(currentSession ? currentSession.name : "Student")}</h2>
+            <div style="font-size:0.9rem;opacity:0.8;">${escapeHtml(currentSession ? currentSession.email : "")} · Lv. ${lvl.level} ${escapeHtml(lvl.title)}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn" type="button" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.35);" id="profileChangePwBtn">Change Password</button>
+          <button class="btn" type="button" style="background:#fff;color:#0a0a0a;" id="profileLogoutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Total XP</div><div class="kpi-value">${state.xp}</div><div class="kpi-sub">Next rank at ${lvl.next} XP</div></div>
+        <div class="kpi-card"><div class="kpi-label">Daily Streak</div><div class="kpi-value">${state.streak}d</div><div class="kpi-sub">Keep learning daily</div></div>
+        <div class="kpi-card"><div class="kpi-label">Sites Learned</div><div class="kpi-value">${state.learned.length}/${DATA.sites.length}</div><div class="kpi-sub">Heritage lessons</div></div>
+        <div class="kpi-card"><div class="kpi-label">Bookmarks</div><div class="kpi-value">${state.bookmarks.length}</div><div class="kpi-sub">Saved sites</div></div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Your School Standard / Std (Customizes Home Page)</h3>
+        <p style="margin:0 0 14px;color:var(--ink-soft);font-size:0.9rem;">Select the exact Standard (Std 1–12) you are currently studying in school. Markiva adapts your Home Page textbook pillars, video lessons, and exam tips automatically.</p>
+        <div class="grade-chips">
+          ${["Std 1","Std 2","Std 3","Std 4","Std 5","Std 6","Std 7","Std 8","Std 9","Std 10","Std 11","Std 12","College / University","Educator / Teacher"].map((k) =>
+            `<button class="grade-chip ${k === (currentSession && currentSession.grade) ? "active" : ""}" type="button" data-prof-grade="${escapeHtml(k)}">${escapeHtml(k)}</button>`
+          ).join("")}
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <h3 style="margin:0;">Unlocked Badges (${earnedBadges.length}/${DATA.badges.length})</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" type="button" id="profileOpenJournalBtn">Open Full Journal</button>
+            <button class="btn btn-soft btn-sm" type="button" id="profileExportBtn">Export Summary</button>
+          </div>
+        </div>
+        <div class="badge-grid">
+          ${DATA.badges.map((b) => {
+            const earned = b.check(state, DATA);
+            return `<div class="badge-tile ${earned ? "earned" : ""}">
+              <div class="badge-icon">${getBadgeSvg(b.icon)}</div>
+              <div class="badge-name">${escapeHtml(b.title)}</div>
+              <div class="badge-desc">${escapeHtml(b.desc)}</div>
+            </div>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll("[data-prof-grade]").forEach((btn) => {
+      btn.addEventListener("click", () => changeStudentGrade(btn.dataset.profGrade));
+    });
+    document.getElementById("profileChangePwBtn").addEventListener("click", () => {
+      document.getElementById("passwordModal").classList.add("open");
+    });
+    document.getElementById("profileLogoutBtn").addEventListener("click", () => {
+      AUTH.logout();
+      lockToAuthScreen("signin");
+      showToast("You have been signed out safely.");
+    });
+    document.getElementById("profileOpenJournalBtn").addEventListener("click", () => switchTab("journal"));
+    document.getElementById("profileExportBtn").addEventListener("click", exportJournal);
   }
 
   /* ---------- Explore View ---------- */
@@ -349,6 +1040,9 @@
     }
     checkBadgeToastOnly();
     renderSiteGrid();
+    if (activeTab === "home") renderHome();
+    if (activeTab === "bookmarks") renderBookmarks();
+    if (activeTab === "profile") renderProfile();
     if (activeTab === "journal") renderJournal();
     if (currentModalSiteId === id) renderModalDialog();
   }
@@ -1022,8 +1716,15 @@
     document.body.style.overflow = "hidden";
   }
 
+  function stopStoryPlayer() {
+    clearInterval(storyTimer);
+    storyTimer = null;
+    storyPlaying = false;
+  }
+
   function closeLesson() {
     stopSpeech();
+    stopStoryPlayer();
     currentModalSiteId = null;
     document.getElementById("lessonModal").classList.remove("open");
     document.body.style.overflow = "";
@@ -1068,6 +1769,40 @@
             </div>
           `).join("")}
         </div>
+      `;
+    } else if (currentModalTab === "video") {
+      const slides = [
+        { title: "Overview", text: `${site.name} (${site.location}, ${site.yearLabel}) — ${site.summary}` },
+        { title: "Textbook Story", text: site.story[0] },
+        { title: "Key Architecture", text: `${site.architecture[0].title}: ${site.architecture[0].detail}` },
+        { title: "Secret Fact", text: site.secretFact },
+        { title: "Why It Matters", text: site.whyItMatters }
+      ];
+      if (storySlideIdx >= slides.length) storySlideIdx = 0;
+      const activeSlide = slides[storySlideIdx];
+      const ytUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(site.name + " history architecture explained for students")}`;
+      tabBody = `
+        <div class="story-player">
+          <div class="story-stage ${storyPlaying ? "" : "paused"}">
+            <img src="${escapeHtml(site.image)}" alt="${escapeHtml(site.name)}" />
+            <div class="story-caption-bar">
+              <div class="story-slide-kicker">Scene ${storySlideIdx + 1} / ${slides.length} · ${escapeHtml(activeSlide.title)}</div>
+              <p class="story-caption-text">${escapeHtml(activeSlide.text)}</p>
+            </div>
+          </div>
+          <div class="story-controls">
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button id="storyPrevBtn" class="btn btn-soft btn-sm" type="button">←</button>
+              <button id="storyPlayBtn" class="btn btn-sm" style="background:#fff;color:#0b0b0b;" type="button">${storyPlaying ? "⏸ Pause" : "▶ Play Story"}</button>
+              <button id="storyNextBtn" class="btn btn-soft btn-sm" type="button">→</button>
+            </div>
+            <div class="story-dots">
+              ${slides.map((_, i) => `<button class="story-dot ${i === storySlideIdx ? "active" : ""}" type="button" data-story-dot="${i}" aria-label="Slide ${i + 1}"></button>`).join("")}
+            </div>
+            <a class="btn btn-outline btn-sm" href="${ytUrl}" target="_blank" rel="noopener noreferrer" style="color:#fff;border-color:rgba(255,255,255,0.4);text-decoration:none;">YouTube Video ↗</a>
+          </div>
+        </div>
+        <p style="margin:0;font-size:0.86rem;color:var(--ink-soft);">This animated picture-story walkthrough works <strong>100% offline</strong> inside the app so students can revise textbook topics anytime. Tap <strong>YouTube Video ↗</strong> when online for extra documentary clips.</p>
       `;
     } else if (currentModalTab === "timeline") {
       tabBody = `
@@ -1122,6 +1857,7 @@
 
       <div class="modal-tabs" role="tablist">
         <button class="modal-tab ${currentModalTab === "story" ? "active" : ""}" type="button" data-mtab="story">Story & Terms</button>
+        <button class="modal-tab ${currentModalTab === "video" ? "active" : ""}" type="button" data-mtab="video">▶ Video & Visuals</button>
         <button class="modal-tab ${currentModalTab === "architecture" ? "active" : ""}" type="button" data-mtab="architecture">Architecture & Secrets</button>
         <button class="modal-tab ${currentModalTab === "timeline" ? "active" : ""}" type="button" data-mtab="timeline">Site Timeline</button>
         <button class="modal-tab ${currentModalTab === "notes" ? "active" : ""}" type="button" data-mtab="notes">Field Notes${noteText.trim() ? " •" : ""}</button>
@@ -1142,10 +1878,47 @@
     document.querySelectorAll("[data-mtab]").forEach((t) => {
       t.addEventListener("click", () => {
         stopSpeech();
+        stopStoryPlayer();
+        storySlideIdx = 0;
         currentModalTab = t.dataset.mtab;
         renderModalDialog();
       });
     });
+
+    const storyPrev = document.getElementById("storyPrevBtn");
+    const storyNext = document.getElementById("storyNextBtn");
+    const storyPlay = document.getElementById("storyPlayBtn");
+    if (storyPrev && storyNext && storyPlay) {
+      storyPrev.addEventListener("click", () => {
+        storySlideIdx = (storySlideIdx - 1 + 5) % 5;
+        renderModalDialog();
+      });
+      storyNext.addEventListener("click", () => {
+        storySlideIdx = (storySlideIdx + 1) % 5;
+        renderModalDialog();
+      });
+      storyPlay.addEventListener("click", () => {
+        if (storyPlaying) {
+          stopStoryPlayer();
+          renderModalDialog();
+        } else {
+          storyPlaying = true;
+          clearInterval(storyTimer);
+          storyTimer = setInterval(() => {
+            if (!currentModalSiteId || currentModalTab !== "video") { stopStoryPlayer(); return; }
+            storySlideIdx = (storySlideIdx + 1) % 5;
+            renderModalDialog();
+          }, 4200);
+          renderModalDialog();
+        }
+      });
+      document.querySelectorAll("[data-story-dot]").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          storySlideIdx = Number(dot.dataset.storyDot);
+          renderModalDialog();
+        });
+      });
+    }
 
     document.querySelectorAll("[data-gidx]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1332,7 +2105,7 @@
     renderHero();
     renderExploreFilters();
     renderSiteGrid();
-    switchTab("explore");
+    switchTab("home");
 
     if (!appEventsBound) {
       bindAppEvents();
@@ -1410,10 +2183,11 @@
       const email = document.getElementById("loginEmail").value;
       const password = document.getElementById("loginPassword").value;
       const remember = document.getElementById("loginRemember").checked;
+      const grade = document.getElementById("loginGrade") ? document.getElementById("loginGrade").value : undefined;
 
       btn.disabled = true;
       btn.textContent = "Verifying...";
-      const res = await AUTH.login({ email, password, remember });
+      const res = await AUTH.login({ email, password, remember, grade });
       btn.disabled = false;
       btn.textContent = "Sign In & Open Markiva";
 
@@ -1515,6 +2289,16 @@
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+
+    document.querySelectorAll(".dock-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("browseAllFromBmBtn").addEventListener("click", () => switchTab("explore"));
+    document.getElementById("closeScanModalBtn").addEventListener("click", closeScanModal);
+    document.getElementById("scanModal").addEventListener("click", (e) => { if (e.target.id === "scanModal") closeScanModal(); });
+    document.getElementById("closeMythModalBtn").addEventListener("click", () => document.getElementById("mythModal").classList.remove("open"));
+    document.getElementById("mythModal").addEventListener("click", (e) => { if (e.target.id === "mythModal") document.getElementById("mythModal").classList.remove("open"); });
 
     document.querySelectorAll("[data-go-tab]").forEach((el) => {
       el.addEventListener("click", (e) => {

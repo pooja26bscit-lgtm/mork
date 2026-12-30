@@ -719,6 +719,262 @@ window.MARKIVA_DATA = {
     }
   ],
 
+  gradeCurricula: {
+    "Primary (Grades 1–4)": {
+      shortLabel: "Grades 1–4",
+      track: "Young Explorers Track",
+      headline: "Stories, Wonders & Living Traditions",
+      intro: "Simple, exciting culture and heritage essentials for young students — discover famous buildings, festivals, music, and why we take care of our past.",
+      examTip: "Remember: heritage is like a treasure chest passed from grandparents to you — monuments, stories, songs, and food all count!",
+      dailyQuote: "Every old building has a story to tell if we stop and listen closely.",
+      recommendedSites: ["great-pyramid", "taj-mahal", "great-wall", "chichen-itza"],
+      pillars: [
+        { num: "01", title: "What Is Culture?", summary: "The way people live, celebrate festivals, cook traditional food, speak languages, and share art and music." },
+        { num: "02", title: "Famous Wonders", summary: "Huge stone pyramids, white marble palaces, and winding mountain walls built by clever people long ago." },
+        { num: "03", title: "Respect & Care", summary: "Why we never write on monument walls, keep historic parks clean, and listen politely to elders' stories." },
+        { num: "04", title: "Fun Memory Game", summary: "Learn faster by matching each monument picture with its cool secret fact in the Match Game." }
+      ],
+      quickTopics: ["Festivals & Traditions", "Wonders of the World", "Keeping Monuments Clean", "Folk Music & Stories"],
+      primaryAction: { label: "Play Match Game", tab: "match" }
+    },
+    "Middle School (Grades 5–8)": {
+      shortLabel: "Grades 5–8",
+      track: "Junior Historians Track",
+      headline: "Civilizations, Engineering & Global Heritage",
+      intro: "Core school heritage essentials connecting geography, timelines, ancient engineering breakthroughs, and UNESCO World Heritage conservation.",
+      examTip: "Map tip: always link a monument to its river, mountain, or trade route — geography explains how and why it was built!",
+      dailyQuote: "Heritage connects our geography classrooms with the brilliant builders who stood here centuries before us.",
+      recommendedSites: ["brihadeeswarar-temple", "petra", "colosseum", "machu-picchu"],
+      pillars: [
+        { num: "01", title: "Ancient Civilizations", summary: "Compare how Egypt, Rome, Greece, China, the Chola Dynasty, and the Inca solved climate and building challenges." },
+        { num: "02", title: "Smart Engineering", summary: "Mortar-free granite joints, sticky-rice lime mortar, underground drainage beds, and desert rainwater dams." },
+        { num: "03", title: "UNESCO Protection", summary: "How nations cooperate to shield endangered historic sites from weathering, pollution, and mass tourism." },
+        { num: "04", title: "Timeline Mastery", summary: "Order key eras cleanly: Ancient (pre-500 BCE), Classical, Medieval Golden Age, and Early Modern." }
+      ],
+      quickTopics: ["Water Engineering", "Trade & Silk Road", "UNESCO World Heritage", "Ancient Astronomy"],
+      primaryAction: { label: "Open World Atlas", tab: "map" }
+    },
+    "High School (Grades 9–12)": {
+      shortLabel: "Grades 9–12",
+      track: "Heritage Scholars Track",
+      headline: "Architecture, Cultural Synthesis & Conservation",
+      intro: "Board- and exam-ready cultural heritage studies emphasizing architectural analysis, historical continuity, civic identity, and evidence-backed essays.",
+      examTip: "Essay formula: Name the architectural feature + explain its structural function + connect it to the empire's economy or culture.",
+      dailyQuote: "To read architecture critically is to read society itself — its science, faith, trade, and ambition carved in stone.",
+      recommendedSites: ["parthenon", "angkor-wat", "taj-mahal", "himeji-castle"],
+      pillars: [
+        { num: "01", title: "Architectural Orders", summary: "Distinguish Doric symmetry, Indo-Islamic charbagh geometry, Dravidian vimanas, Khmer lotus towers, and Sudano-Sahelian adobe." },
+        { num: "02", title: "Cultural Diffusion", summary: "Trace how Greek columns influenced Petra, Persian gardens shaped Agra, and maritime trade energized Chola & Khmer hubs." },
+        { num: "03", title: "Living Sustainability", summary: "Analyze passive thermal mudbrick walls in Djenne, groundwater moats at Angkor, and seismic dry-stone joints in Peru." },
+        { num: "04", title: "Citation & Synthesis", summary: "Use Markiva's Field Notes & Citation Copy tool to back essays and school projects with crisp verified facts." }
+      ],
+      quickTopics: ["Optical Curves & Symmetry", "Cultural Diffusion", "Seismic Architecture", "Primary Source Writing"],
+      primaryAction: { label: "Start 10-Question Exam", tab: "quiz" }
+    },
+    "College / University": {
+      shortLabel: "College",
+      track: "Research Fellows Track",
+      headline: "Historiography, Sustainability & Heritage Policy",
+      intro: "Comparative heritage perspectives linking vernacular material science, community stewardship, preservation ethics, and urban hydrology.",
+      examTip: "Seminar prompt: contrast stone monumentality (Brihadeeswarar, Giza) against living annual stewardship (Djenne Crépissage).",
+      dailyQuote: "Preservation is not freezing the past in amber — it is negotiating living continuity between memory and modern cities.",
+      recommendedSites: ["djenne-mosque", "angkor-wat", "parthenon", "petra"],
+      pillars: [
+        { num: "01", title: "Material Science", summary: "Evaluate lime-rice biopolymers, interlocking ashlar friction, pozzolanic Roman concrete, and thermal-mass earth construction." },
+        { num: "02", title: "Community Stewardship", summary: "Examine participatory conservation models where local guilds actively renew heritage sites every season." },
+        { num: "03", title: "Spatial Cosmology", summary: "Investigate astronomical alignment in Chichen Itza, Angkor Wat, Giza, and Intihuatana solar observatories." },
+        { num: "04", title: "Critical Research", summary: "Build comparative notes in your Journal and export clean `.txt` briefings for coursework and presentations." }
+      ],
+      quickTopics: ["Vernacular Sustainability", "Heritage Ethics", "Archaeoastronomy", "Urban Hydrology"],
+      primaryAction: { label: "Open My Journal", tab: "journal" }
+    },
+    "Educator / Teacher": {
+      shortLabel: "Educator",
+      track: "Classroom Guide Track",
+      headline: "Structured Heritage Lessons for Every Classroom",
+      intro: "Quick-launch teaching prompts, discussion starters, vocabulary drills, and cross-grade heritage activities ready for interactive classes.",
+      examTip: "Warm-up idea: project the World Atlas and ask students to guess which continent used mudbrick vs. granite before opening lessons.",
+      dailyQuote: "Students remember heritage best when they move from reading dates to questioning how real people built the extraordinary.",
+      recommendedSites: ["taj-mahal", "brihadeeswarar-temple", "colosseum", "djenne-mosque"],
+      pillars: [
+        { num: "01", title: "Discussion Starters", summary: "Ask: 'How did builders move 80-ton stones without cranes?' or 'Why does Angkor Wat need a giant moat?'" },
+        { num: "02", title: "Multi-Modal Learning", summary: "Pair visual artwork, audio narration, tactile flashcards, and quiz streaks for diverse student learning speeds." },
+        { num: "03", title: "Assessment Ready", summary: "Use Quick 5 warm-ups, Full 10 exams, and per-site quizzes to check comprehension in under 5 minutes." },
+        { num: "04", title: "Grade Differentiation", summary: "Switch the Home Page grade filter live on screen to adapt vocabulary and depth for any class level." }
+      ],
+      quickTopics: ["Lesson Warm-Ups", "Group Debates", "Audio Read-Aloud", "Quick Assessments"],
+      primaryAction: { label: "Launch Quiz Lab", tab: "quiz" }
+    }
+  },
+
+  aiMoods: [
+    {
+      id: "curious",
+      label: "Curious",
+      tagline: "Surprise me with cool secrets",
+      message: "Let's spark your curiosity with hidden engineering tricks and myth-busting stories from around the world.",
+      actionLabel: "Explore a Secret Story",
+      targetType: "lesson",
+      siteId: "petra"
+    },
+    {
+      id: "focused",
+      label: "Focused",
+      tagline: "Deep study & field notes",
+      message: "Great headspace for deep learning. Read an architectural breakdown and jot down 3 key exam points in Field Notes.",
+      actionLabel: "Open Brihadeeswarar Lesson",
+      targetType: "lesson",
+      siteId: "brihadeeswarar-temple"
+    },
+    {
+      id: "exam",
+      label: "Exam Prep",
+      tagline: "Fast active recall & quizzes",
+      message: "Let's sharpen memory quickly: test yourself with high-yield questions and review any missed explanations immediately.",
+      actionLabel: "Start Quick Quiz",
+      targetType: "quiz",
+      mode: "quick"
+    },
+    {
+      id: "playful",
+      label: "Playful",
+      tagline: "Learn through mini-games",
+      message: "Keep studying light and engaging! Match iconic monuments to their signature engineering secrets and earn +60 XP.",
+      actionLabel: "Launch Match Game",
+      targetType: "tab",
+      tab: "match"
+    },
+    {
+      id: "calm",
+      label: "Calm / Listen",
+      tagline: "Audio narration & timelines",
+      message: "Rest your eyes and listen. Open Angkor Wat and tap 'Listen to Lesson' for a calm guided narration.",
+      actionLabel: "Listen to Angkor Wat",
+      targetType: "lesson",
+      siteId: "angkor-wat"
+    },
+    {
+      id: "flash",
+      label: "Quick Revision",
+      tagline: "Flip through flashcards",
+      message: "Short on time? Flip through your 3D flashcard deck using Space and Arrow keys to lock in core facts.",
+      actionLabel: "Open Flashcards",
+      targetType: "tab",
+      tab: "flashcards"
+    }
+  ],
+
+  stdHighlights: {
+    "Std 1": "My Home, Family Festivals & Clean Surroundings",
+    "Std 2": "Local Heritage, Traditional Clothes & Folk Songs",
+    "Std 3": "National Monuments, Maps & Early Stories",
+    "Std 4": "Wonders of India & the World, Rivers & Heritage Care",
+    "Std 5": "Early Civilizations, Pyramids & Ancient Trade Routes",
+    "Std 6": "Ancient Empires: Egypt, Greece, Rome & Chola Art",
+    "Std 7": "Medieval Golden Age: Temples, Forts & Architecture",
+    "Std 8": "Cultural Synthesis, Museums & Heritage Preservation",
+    "Std 9": "World History Revolutions, Heritage & Civic Identity",
+    "Std 10": "Board Exam Focus: Heritage, Culture & Conservation",
+    "Std 11": "Architectural History, Archaeology & World Civilizations",
+    "Std 12": "Comparative Historiography, UNESCO Policy & Research"
+  },
+
+  videoLessons: [
+    {
+      id: "vid-taj",
+      siteId: "taj-mahal",
+      title: "How Symmetry & Pietra Dura Shaped the Taj Mahal",
+      duration: "03:20",
+      level: "Std 4–12",
+      thumb: "assets/images/taj-mahal.jpg",
+      easySummary: "See how a four-part charbagh garden, tilted minarets, and gemstone inlays work together like a textbook diagram.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Taj+Mahal+architecture+explained+for+students"
+    },
+    {
+      id: "vid-giza",
+      siteId: "great-pyramid",
+      title: "Building the Great Pyramid Without Modern Cranes",
+      duration: "04:05",
+      level: "Std 4–10",
+      thumb: "assets/images/great-pyramid.svg",
+      easySummary: "Visual walkthrough of Nile stone barges, relieving chambers, and compass alignment in Ancient Egypt.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Great+Pyramid+of+Giza+explained+for+students"
+    },
+    {
+      id: "vid-chola",
+      siteId: "brihadeeswarar-temple",
+      title: "Brihadeeswarar Temple: Mortar-Free Granite Genius",
+      duration: "03:45",
+      level: "Std 5–12",
+      thumb: "assets/images/brihadeeswarar-temple.svg",
+      easySummary: "Easy textbook explanation of interlocking granite blocks and the famous 80-ton capstone.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Brihadeeswarar+temple+architecture+explained+for+students"
+    },
+    {
+      id: "vid-petra",
+      siteId: "petra",
+      title: "Petra: How a Desert City Carved Cliffs & Saved Rainwater",
+      duration: "03:50",
+      level: "Std 5–12",
+      thumb: "assets/images/petra.jpg",
+      easySummary: "Step inside the Siq canyon to understand top-down carving and Nabataean ceramic water pipes.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Petra+Jordan+water+engineering+for+students"
+    },
+    {
+      id: "vid-colosseum",
+      siteId: "colosseum",
+      title: "Inside the Colosseum: Rome's First Modern Stadium",
+      duration: "03:15",
+      level: "Std 5–12",
+      thumb: "assets/images/colosseum.svg",
+      easySummary: "Discover concrete arches, 76 numbered exits, and hidden underground stage lifts.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Roman+Colosseum+engineering+for+students"
+    },
+    {
+      id: "vid-machu",
+      siteId: "machu-picchu",
+      title: "Machu Picchu: Earthquake-Proof Inca Mountain Engineering",
+      duration: "03:40",
+      level: "Std 5–12",
+      thumb: "assets/images/machu-picchu.jpg",
+      easySummary: "Simple visual guide to terraced farming and the hidden gravel drainage layers beneath the ruins.",
+      youtubeQuery: "https://www.youtube.com/results?search_query=Machu+Picchu+Inca+engineering+for+students"
+    }
+  ],
+
+  mythFacts: [
+    {
+      statement: "The Great Wall of China is easily visible from the Moon with the naked eye.",
+      answer: "Myth",
+      explanation: "Although over 21,000 km long, the Wall is only as wide as a two-lane road — far too narrow to spot unaided from the Moon."
+    },
+    {
+      statement: "The Taj Mahal's four corner minarets tilt slightly outward on purpose.",
+      answer: "Fact",
+      explanation: "Mughal engineers angled them outward so that in an earthquake, the towers would fall away from the central mausoleum."
+    },
+    {
+      statement: "Al-Khazneh ('The Treasury') in Petra was built to store a secret king's gold bank.",
+      answer: "Myth",
+      explanation: "Despite its nickname, archaeologists believe Al-Khazneh was actually carved as a monumental royal tomb."
+    },
+    {
+      statement: "Clapping in front of El Castillo at Chichen Itza produces an echo like a quetzal bird.",
+      answer: "Fact",
+      explanation: "The stepped risers reflect sound waves in a chirping pattern remarkably similar to the sacred quetzal bird."
+    },
+    {
+      statement: "Nearly 60% of the engineering work at Machu Picchu is hidden underground.",
+      answer: "Fact",
+      explanation: "Giant gravel and stone drainage layers lie beneath the citadel to stop mountain rain from triggering landslides."
+    },
+    {
+      statement: "The Parthenon in Athens was originally plain white marble with zero paint.",
+      answer: "Myth",
+      explanation: "Scientific trace analysis proves classical Greek temples shone brightly in blues, reds, and gold accents!"
+    }
+  ],
+
   badges: [
     { id: "first-step", title: "First Footstep", icon: "compass", desc: "Mark your first heritage site as learned.", check: (s) => s.learned.length >= 1 },
     { id: "bookmark-keeper", title: "Archivist", icon: "bookmark", desc: "Bookmark 3 sites to your reading list.", check: (s) => s.bookmarks.length >= 3 },

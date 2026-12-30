@@ -244,7 +244,7 @@
     return { ok: true, session };
   }
 
-  async function login({ email, password, remember }) {
+  async function login({ email, password, remember, grade }) {
     const cleanEmail = normalizeEmail(email);
     if (!validateEmail(cleanEmail)) {
       return { ok: false, error: "Please enter a valid email address." };
@@ -259,7 +259,9 @@
       return { ok: false, locked: true, remainingMs: remaining, error: `Too many failed attempts. Try again in ${secs}s.` };
     }
 
-    const user = getUsers().find((u) => u.email === cleanEmail);
+    const users = getUsers();
+    const userIdx = users.findIndex((u) => u.email === cleanEmail);
+    const user = userIdx !== -1 ? users[userIdx] : null;
     if (!user) {
       const rec = recordFailedAttempt(cleanEmail);
       const left = Math.max(0, MAX_ATTEMPTS - rec.count);
@@ -280,7 +282,11 @@
     }
 
     clearFailedAttempts(cleanEmail);
-    const session = createSession(user, Boolean(remember));
+    if (grade && String(grade).trim()) {
+      users[userIdx].grade = String(grade).trim();
+      saveUsers(users);
+    }
+    const session = createSession(users[userIdx], Boolean(remember));
     return { ok: true, session };
   }
 
@@ -346,6 +352,19 @@
     return { ok: true };
   }
 
+  function updateGrade(grade) {
+    const sess = getSession();
+    if (!sess) return { ok: false, error: "You must be signed in." };
+    const clean = String(grade || "").trim();
+    if (!clean) return { ok: false, error: "Invalid grade." };
+    const users = getUsers();
+    const idx = users.findIndex((u) => u.id === sess.userId);
+    if (idx === -1) return { ok: false, error: "Account not found." };
+    users[idx].grade = clean;
+    saveUsers(users);
+    return { ok: true, grade: clean };
+  }
+
   function hasAnyAccount() {
     return getUsers().length > 0;
   }
@@ -367,6 +386,7 @@
     login,
     resetPassword,
     changePassword,
+    updateGrade,
     logout
   };
 })();

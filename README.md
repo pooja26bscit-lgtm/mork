@@ -4,14 +4,21 @@
 
 ## Key Features
 
-- **Compulsory Secure Login Gate**: On first open/download, Markiva requires students to sign in with an **Email ID & Password** (or create an account) before accessing the app — there is no guest bypass.
+- **Compulsory Secure Login Gate (with Standard / Std Selection)**: On first open/download, Markiva requires students to sign in with an **Email ID, Password, and School Standard (`Std 1`–`Std 12`, College, or Educator)** before accessing the app.
   - Per-user salted **SHA-256** key-stretched password hashing via the Web Crypto API (no plaintext passwords stored).
-  - Email format validation, live password strength meter, and confirm-password verification.
   - Brute-force protection: **5 failed login attempts** trigger a **30-second temporary lockout** with live countdown.
-  - Forgot Password recovery using a hashed security question & answer.
-  - In-app **Account Menu** with initials avatar, **Change Password**, **Sign Out**, and "Keep me signed in" session toggle (`localStorage` vs `sessionStorage`).
-  - **Per-account isolated progress**: each student account has its own separate XP, streaks, bookmarks, badges, flashcards, and field notes.
-- **Explore Library**: Browse 12 world heritage sites with instant search, region filters, and historical era chips.
+  - Forgot Password recovery using a hashed security question & answer, plus in-app **Change Password** and **Sign Out**.
+  - **Per-account isolated progress** keyed by student ID.
+- **Black & White Editorial Home Page (Mockup-Faithful Design)**:
+  - High-contrast monochrome cards with crisp borders, `✓ Offline` status pill, and 4 primary navigation buttons: **Home Page**, **AI Mood**, **Bookmarks**, and **User Profile** (plus mobile 4-button bottom dock).
+  - **Scan Heritage Bookmark**: Device camera preview, photo upload, or instant offline sample card recognition that automatically saves the scanned monument to Bookmarks and grants `+15 XP`.
+  - **Featured Bookmark of the Day**: *The Ancient Silk Road Bookmark* (`★ Pick of the Week`, `✓ Saved Offline`, `5 min read`) with custom editorial line-art illustration.
+  - **Activities & Quizzes**: Quick **60s Quiz**, **History Notes**, **Myth or Fact** interactive mini-game (`+20 XP`), and **AI Mood** assistant.
+  - **School Standard (`Std 1`–`Std 12`) Adaptive Curriculum**: Home Page culture & heritage pillars, daily insights, and exam tips automatically adapt to the student's chosen Standard on login or from the Home/Profile selector.
+- **Picture & Video Textbook Lessons**:
+  - Dedicated **Visual Textbook Video Lessons** section on the Home Page with monument pictures, easy summaries, and linked YouTube educational searches.
+  - Built-in **Animated Picture-Story Video Player** inside every lesson's **▶ Video & Visuals** tab (works 100% offline with Play/Pause, scene dots, and Ken Burns motion).
+- **Explore Library, World Atlas, Timeline, Flashcards, Quiz Lab, Match Game & Journal**: Full interactive heritage suite covering 12 world monuments.
 - **Featured Daily Monument & Progress Tracker**: Live student XP, levels (*Novice Explorer* → *Grand Historian*), daily streak, and course completion bar.
 - **Interactive Lesson Modal**:
   - Student-friendly **Story** with Web Speech API **audio narration** (`Listen to Lesson`)

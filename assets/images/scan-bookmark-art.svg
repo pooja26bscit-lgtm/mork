@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+  <!-- Background card frame -->
+  <rect x="6" y="6" width="208" height="208" rx="18" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+  <!-- Open book behind phone -->
+  <path d="M18 68 C48 64, 72 72, 92 84 L74 196 C54 186, 30 180, 12 184 Z" fill="#f7f7f7" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M186 58 C162 60, 144 68, 130 78 L148 190 C166 180, 184 176, 206 180 Z" fill="#f7f7f7" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Book page text lines -->
+  <g stroke="#666666" stroke-width="1.5" stroke-linecap="round">
+    <line x1="28" y1="92" x2="62" y2="96"/><line x1="25" y1="106" x2="58" y2="110"/>
+    <line x1="23" y1="120" x2="56" y2="124"/><line x1="20" y1="134" x2="54" y2="138"/>
+    <line x1="18" y1="148" x2="52" y2="152"/><line x1="158" y1="88" x2="188" y2="85"/>
+    <line x1="160" y1="102" x2="190" y2="99"/><line x1="162" y1="116" x2="192" y2="113"/>
+    <line x1="164" y1="130" x2="194" y2="127"/><line x1="166" y1="144" x2="196" y2="141"/>
+  </g>
+  <!-- Tilted smartphone scanning -->
+  <g transform="rotate(-11 110 112)">
+    <rect x="64" y="28" width="92" height="162" rx="16" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+    <rect x="70" y="34" width="80" height="150" rx="11" fill="#111111"/>
+    <rect x="75" y="42" width="70" height="122" rx="7" fill="#ffffff"/>
+    <!-- Home button circle -->
+    <circle cx="110" cy="175" r="5" stroke="#ffffff" stroke-width="1.8"/>
+    <!-- Scanner corner brackets -->
+    <g stroke="#111111" stroke-width="2.2" stroke-linecap="round">
+      <path d="M84 62 V53 H93"/><path d="M127 53 H136 V62"/>
+      <path d="M84 144 V153 H93"/><path d="M127 153 H136 V144"/>
+    </g>
+    <!-- Ornate bookmark inside screen -->
+    <rect x="94" y="60" width="32" height="86" rx="4" fill="#fafafa" stroke="#111111" stroke-width="2"/>
+    <rect x="98" y="64" width="24" height="78" rx="2" stroke="#111111" stroke-width="1"/>
+    <!-- Diamond medallion motif -->
+    <polygon points="110,72 119,86 110,100 101,86" fill="#111111"/>
+    <polygon points="110,78 114,86 110,94 106,86" fill="#ffffff"/>
+    <polygon points="110,105 119,119 110,133 101,119" fill="#444444"/>
+    <polygon points="110,111 114,119 110,127 106,119" fill="#ffffff"/>
+    <!-- Horizontal scan line -->
+    <line x1="78" y1="102" x2="142" y2="102" stroke="#111111" stroke-width="1.8" stroke-dasharray="4 3"/>
+  </g>
+  <!-- Spark burst lines top-left -->
+  <g stroke="#111111" stroke-width="2.2" stroke-linecap="round">
+    <line x1="36" y1="28" x2="48" y2="42"/>
+    <line x1="25" y1="45" x2="42" y2="52"/>
+    <line x1="56" y1="20" x2="60" y2="34"/>
+  </g>
+</svg>

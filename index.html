@@ -84,6 +84,26 @@
             </div>
           </label>
 
+          <label class="field">
+            <span>Which Standard (Std) Are You Studying?</span>
+            <select id="loginGrade" required>
+              <option value="Std 1">Std 1 (Primary)</option>
+              <option value="Std 2">Std 2 (Primary)</option>
+              <option value="Std 3">Std 3 (Primary)</option>
+              <option value="Std 4">Std 4 (Primary)</option>
+              <option value="Std 5">Std 5 (Middle School)</option>
+              <option value="Std 6">Std 6 (Middle School)</option>
+              <option value="Std 7">Std 7 (Middle School)</option>
+              <option value="Std 8">Std 8 (Middle School)</option>
+              <option value="Std 9">Std 9 (High School)</option>
+              <option value="Std 10" selected>Std 10 (High School)</option>
+              <option value="Std 11">Std 11 (Higher Secondary)</option>
+              <option value="Std 12">Std 12 (Higher Secondary)</option>
+              <option value="College / University">College / University</option>
+              <option value="Educator / Teacher">Educator / Teacher</option>
+            </select>
+          </label>
+
           <div class="auth-row">
             <label class="check-label">
               <input id="loginRemember" type="checkbox" checked />
@@ -103,10 +123,20 @@
               <input id="regName" type="text" autocomplete="name" placeholder="e.g. Ananya Rao" required />
             </label>
             <label class="field">
-              <span>Level / Grade</span>
-              <select id="regGrade">
-                <option value="Middle School (Grades 5–8)">Grades 5–8</option>
-                <option value="High School (Grades 9–12)" selected>Grades 9–12</option>
+              <span>Standard / Std</span>
+              <select id="regGrade" required>
+                <option value="Std 1">Std 1 (Primary)</option>
+                <option value="Std 2">Std 2 (Primary)</option>
+                <option value="Std 3">Std 3 (Primary)</option>
+                <option value="Std 4">Std 4 (Primary)</option>
+                <option value="Std 5">Std 5 (Middle School)</option>
+                <option value="Std 6">Std 6 (Middle School)</option>
+                <option value="Std 7">Std 7 (Middle School)</option>
+                <option value="Std 8">Std 8 (Middle School)</option>
+                <option value="Std 9">Std 9 (High School)</option>
+                <option value="Std 10" selected>Std 10 (High School)</option>
+                <option value="Std 11">Std 11 (Higher Secondary)</option>
+                <option value="Std 12">Std 12 (Higher Secondary)</option>
                 <option value="College / University">College / University</option>
                 <option value="Educator / Teacher">Educator / Teacher</option>
               </select>
@@ -204,7 +234,7 @@
   <div id="appShell" hidden>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#explore" data-go-tab="explore" aria-label="Markiva Home">
+      <a class="brand" href="#home" data-go-tab="home" aria-label="Markiva Home">
         <div class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 21h18" />
@@ -227,6 +257,9 @@
       </div>
 
       <div class="topbar-stats">
+        <span class="offline-pill" title="Saved heritage cards work offline">
+          ✓ Offline
+        </span>
         <span class="stat-pill xp" title="Student Experience Points">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
           <span id="xpCount">0 XP</span>
@@ -258,41 +291,97 @@
       </div>
     </div>
 
-    <nav class="nav-bar" aria-label="Primary Navigation">
-      <button class="nav-tab active" data-tab="explore" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <!-- PRIMARY 4-BUTTON HOME HUB DOCK -->
+    <nav class="nav-bar hub-bar" aria-label="Primary Navigation">
+      <button class="nav-tab hub-btn active" data-tab="home" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+        <span>Home Page</span>
+      </button>
+      <button class="nav-tab hub-btn" data-tab="aimood" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.2 3.4L16 18l-4-2.7L8 18l1.2-5.1L5 9.5l5.1-1.7z"/></svg>
+        <span>AI Mood</span>
+      </button>
+      <button class="nav-tab hub-btn" data-tab="bookmarks" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        <span>Bookmark</span>
+        <span id="navBookmarkCount" class="nav-badge">0</span>
+      </button>
+      <button class="nav-tab hub-btn" data-tab="profile" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>User Profile</span>
+      </button>
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <button class="nav-tab" data-tab="explore" type="button">
         Explore <span id="navExploreCount" class="nav-badge">12</span>
       </button>
       <button class="nav-tab" data-tab="map" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         World Atlas
       </button>
       <button class="nav-tab" data-tab="timeline" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
         Timeline
       </button>
       <button class="nav-tab" data-tab="flashcards" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
         Flashcards <span id="navCardCount" class="nav-badge">0/12</span>
       </button>
       <button class="nav-tab" data-tab="quiz" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
         Quiz Lab
       </button>
       <button class="nav-tab" data-tab="match" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.3L20 9.1l-4 3.9.9 5.5L12 16l-4.9 2.5.9-5.5-4-3.9 5.4-.8z"/></svg>
         Match Game
       </button>
       <button class="nav-tab" data-tab="journal" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         My Journal <span id="navLearnedCount" class="nav-badge">0</span>
       </button>
     </nav>
   </header>
 
   <main class="app-main">
+    <!-- HOME PAGE (GRADE-ADAPTIVE BLACK & WHITE EDITION) -->
+    <section id="view-home" class="view-panel active">
+      <div id="homeDashboard"></div>
+    </section>
+
+    <!-- AI MOOD COMPANION VIEW -->
+    <section id="view-aimood" class="view-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Smart Study Assistant</div>
+          <h2 class="section-title">AI Mood Learning Studio</h2>
+          <p class="section-desc">Tell Markiva how you feel right now or ask any question about culture, architecture, heritage exams, or study tips.</p>
+        </div>
+      </div>
+      <div id="aiMoodContainer"></div>
+    </section>
+
+    <!-- BOOKMARKS VIEW -->
+    <section id="view-bookmarks" class="view-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Saved Collection</div>
+          <h2 class="section-title">Bookmarked Heritage Sites</h2>
+          <p class="section-desc">Your curated reading list for quick school revision, essays, and exam preparation.</p>
+        </div>
+        <button id="browseAllFromBmBtn" class="btn btn-outline btn-sm" type="button">Browse All 12 Sites</button>
+      </div>
+      <div id="bookmarksContainer"></div>
+    </section>
+
+    <!-- USER PROFILE VIEW -->
+    <section id="view-profile" class="view-panel">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Student Account</div>
+          <h2 class="section-title">User Profile &amp; Grade Settings</h2>
+          <p class="section-desc">Manage your account details, switch your school grade to adapt the Home Page, track achievements, or update your password.</p>
+        </div>
+      </div>
+      <div id="profileContainer"></div>
+    </section>
+
     <!-- EXPLORE VIEW -->
-    <section id="view-explore" class="view-panel active">
+    <section id="view-explore" class="view-panel">
       <div id="heroBanner" class="hero-card"></div>
 
       <div class="section-head">
@@ -412,6 +501,48 @@
   <div id="lessonModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div id="lessonDialog" class="modal-dialog"></div>
   </div>
+
+  <!-- SCAN HERITAGE BOOKMARK MODAL -->
+  <div id="scanModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="scanModalTitle">
+    <div class="modal-dialog" style="max-width:500px;">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="scanModalTitle" style="margin:0;font-family:var(--font-display);">Scan Heritage Bookmark</h3>
+        <button id="closeScanModalBtn" class="icon-btn" type="button" aria-label="Close scanner">✕</button>
+      </div>
+      <div id="scanModalBody" style="padding:20px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- MYTH OR FACT CHALLENGE MODAL -->
+  <div id="mythModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mythModalTitle">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div style="padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="mythModalTitle" style="margin:0;font-family:var(--font-display);">Myth or Fact Challenge</h3>
+        <button id="closeMythModalBtn" class="icon-btn" type="button" aria-label="Close challenge">✕</button>
+      </div>
+      <div id="mythModalBody" style="padding:20px 22px;"></div>
+    </div>
+  </div>
+
+  <!-- MOBILE 4-BUTTON BOTTOM DOCK (MATCHING MARKIVA MOCKUP) -->
+  <nav class="mobile-dock" aria-label="Quick Navigation">
+    <button class="dock-btn active" data-tab="home" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-tab="aimood" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.8L19 9.5l-4.2 3.4L16 18l-4-2.7L8 18l1.2-5.1L5 9.5l5.1-1.7z"/></svg>
+      <span>AI Mood</span>
+    </button>
+    <button class="dock-btn" data-tab="bookmarks" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Bookmarks</span>
+    </button>
+    <button class="dock-btn" data-tab="profile" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+      <span>Account</span>
+    </button>
+  </nav>
 
   <!-- CHANGE PASSWORD MODAL -->
   <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
