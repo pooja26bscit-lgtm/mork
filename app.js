@@ -1398,6 +1398,8 @@
   function renderProfile() {
     const lvl = getLevelInfo(state.xp);
     const gradeKey = getActiveGradeKey();
+    const rawStd = currentSession && currentSession.grade ? currentSession.grade : "Std 10";
+    const stdTopic = (DATA.stdHighlights && DATA.stdHighlights[rawStd]) || (DATA.gradeCurricula[gradeKey] && DATA.gradeCurricula[gradeKey].headline) || "";
     const initials = currentSession && currentSession.name
       ? currentSession.name.split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join("")
       : "S";
@@ -1409,13 +1411,29 @@
           <div class="profile-avatar-lg">${escapeHtml(initials)}</div>
           <div>
             <div class="section-eyebrow" style="color:rgba(255,255,255,0.68);margin-bottom:2px;">Verified Student Account</div>
-            <h2 style="margin:0;font-family:var(--font-display);font-size:1.75rem;">${escapeHtml(currentSession ? currentSession.name : "Student")}</h2>
-            <div style="font-size:0.9rem;opacity:0.8;">${escapeHtml(currentSession ? currentSession.email : "")} · Lv. ${lvl.level} ${escapeHtml(lvl.title)}</div>
+            <h2 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.75rem;">${escapeHtml(currentSession ? currentSession.name : "Student")}</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:0.86rem;">
+              <span style="padding:4px 10px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);">✉ ${escapeHtml(currentSession ? currentSession.email : "")}</span>
+              <span style="padding:4px 10px;border-radius:999px;background:#ffffff;color:#0a0a0a;font-weight:800;">🎓 ${escapeHtml(rawStd)}</span>
+              <span style="opacity:0.82;">Lv. ${lvl.level} ${escapeHtml(lvl.title)}</span>
+            </div>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn" type="button" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.35);" id="profileChangePwBtn">Change Password</button>
           <button class="btn" type="button" style="background:#fff;color:#0a0a0a;" id="profileLogoutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="panel-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:20px;">
+        <div>
+          <div class="kpi-label">Registered Email ID</div>
+          <div style="font-weight:700;font-size:1rem;margin-top:4px;word-break:break-all;">${escapeHtml(currentSession ? currentSession.email : "")}</div>
+        </div>
+        <div>
+          <div class="kpi-label">Currently Learning Standard</div>
+          <div style="font-weight:800;font-size:1.05rem;margin-top:4px;">${escapeHtml(rawStd)}</div>
+          <div style="font-size:0.82rem;color:var(--ink-soft);margin-top:2px;">${escapeHtml(stdTopic)}</div>
         </div>
       </div>
 
