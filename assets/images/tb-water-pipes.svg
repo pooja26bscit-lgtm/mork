@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <rect width="480" height="300" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">Petra: Saving Every Drop of Rain</text>
+  <!-- Raindrops -->
+  <g fill="#111111">
+    <circle cx="72" cy="70" r="3"/><circle cx="96" cy="84" r="3"/><circle cx="122" cy="68" r="3"/>
+  </g>
+  <!-- Canyon cliff + Dam -->
+  <path d="M40 100 L110 100 L110 185 L40 185 Z" fill="#dcdcdc" stroke="#111111" stroke-width="2"/>
+  <rect x="110" y="138" width="22" height="47" fill="#111111"/>
+  <text x="102" y="204" font-family="sans-serif" font-size="11" font-weight="700" fill="#111111">Dam</text>
+  <!-- Clay pipe -->
+  <path d="M132 162 H260" stroke="#111111" stroke-width="10" stroke-linecap="round"/>
+  <path d="M132 162 H260" stroke="#ffffff" stroke-width="4" stroke-dasharray="10 8"/>
+  <text x="155" y="146" font-family="sans-serif" font-size="11" font-weight="700" fill="#111111">Clay Pipe</text>
+  <!-- Underground cistern -->
+  <rect x="260" y="145" width="90" height="65" rx="6" fill="#efefef" stroke="#111111" stroke-width="2"/>
+  <rect x="264" y="175" width="82" height="31" fill="#111111" opacity="0.25"/>
+  <text x="272" y="166" font-family="sans-serif" font-size="11" font-weight="700" fill="#111111">Water Tank</text>
+  <text x="40" y="246" font-family="sans-serif" font-size="13" fill="#333333">1. Stone dams catch flash floods  →  2. Clay pipes carry water  →  3. Tanks store it</text>
+</svg>

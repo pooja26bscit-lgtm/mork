@@ -1202,6 +1202,73 @@ window.MARKIVA_DATA = {
     }
   ],
 
+  textbookPictures: [
+    {
+      id: "pic-charbagh",
+      siteId: "taj-mahal",
+      title: "Charbagh: 4-Part Mirror Garden",
+      topic: "Symmetry & Gardens",
+      image: "assets/images/tb-charbagh-garden.svg",
+      caption: "How 4 equal garden squares and a center water pool create mirror balance."
+    },
+    {
+      id: "pic-interlock",
+      siteId: "brihadeeswarar-temple",
+      title: "Glue-Free Puzzle Stone Joints",
+      topic: "Chola Engineering",
+      image: "assets/images/tb-interlocking-stone.svg",
+      caption: "Heavy granite blocks cut like puzzle pieces lock together with zero cement."
+    },
+    {
+      id: "pic-petra-water",
+      siteId: "petra",
+      title: "Desert Dams & Clay Water Pipes",
+      topic: "Water Conservation",
+      image: "assets/images/tb-water-pipes.svg",
+      caption: "How Petra caught rare desert rain and carried it into underground tanks."
+    },
+    {
+      id: "pic-colosseum",
+      siteId: "colosseum",
+      title: "Roman Arches & 76 Fast Exits",
+      topic: "Stadium Design",
+      image: "assets/images/tb-roman-arches.svg",
+      caption: "Rounded arches hold heavy stone while 76 doors let 50,000 people exit fast."
+    },
+    {
+      id: "pic-entasis",
+      siteId: "parthenon",
+      title: "Parthenon: Gentle Column Curve",
+      topic: "Optical Illusion",
+      image: "assets/images/tb-entasis-curve.svg",
+      caption: "Why Greek builders curved stone columns slightly so they look straight."
+    },
+    {
+      id: "pic-machu",
+      siteId: "machu-picchu",
+      title: "Mountain Farm Steps & Gravel Drains",
+      topic: "Landslide Safety",
+      image: "assets/images/tb-terrace-drainage.svg",
+      caption: "Flat farm steps and deep gravel drains keep mountain cities safe in heavy rain."
+    },
+    {
+      id: "pic-solar",
+      siteId: "chichen-itza",
+      title: "365-Day Stone Calendar Pyramid",
+      topic: "Maya Astronomy",
+      image: "assets/images/tb-solar-steps.svg",
+      caption: "Four stairways of 91 steps + 1 top temple = 365 days in a solar year."
+    },
+    {
+      id: "pic-adobe",
+      siteId: "djenne-mosque",
+      title: "Mudbrick Cooling & Toron Ladders",
+      topic: "Eco Architecture",
+      image: "assets/images/tb-adobe-cooling.svg",
+      caption: "Thick mud walls keep rooms cool while wooden poles act as built-in ladders."
+    }
+  ],
+
   badges: [
     { id: "first-step", title: "First Footstep", icon: "compass", desc: "Mark your first heritage site as learned.", check: (s) => s.learned.length >= 1 },
     { id: "bookmark-keeper", title: "Archivist", icon: "bookmark", desc: "Bookmark 3 sites to your reading list.", check: (s) => s.bookmarks.length >= 3 },

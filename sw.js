@@ -27,7 +27,15 @@ const PRECACHE_ASSETS = [
   "./assets/images/djenne-mosque.jpg",
   "./assets/images/scan-bookmark-art.svg",
   "./assets/images/silk-road-bookmark.svg",
-  "./assets/images/markiva-logo.jpg"
+  "./assets/images/markiva-logo.jpg",
+  "./assets/images/tb-charbagh-garden.svg",
+  "./assets/images/tb-interlocking-stone.svg",
+  "./assets/images/tb-water-pipes.svg",
+  "./assets/images/tb-roman-arches.svg",
+  "./assets/images/tb-entasis-curve.svg",
+  "./assets/images/tb-terrace-drainage.svg",
+  "./assets/images/tb-solar-steps.svg",
+  "./assets/images/tb-adobe-cooling.svg"
 ];
 
 self.addEventListener("install", (event) => {

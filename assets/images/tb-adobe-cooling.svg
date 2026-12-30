@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <rect width="480" height="300" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">Djenne: Mudbrick Cooling &amp; Ladders</text>
+  <!-- Sun outside -->
+  <circle cx="72" cy="95" r="20" fill="#111111"/>
+  <text x="48" y="132" font-family="sans-serif" font-size="11" font-weight="700" fill="#111111">Hot Sun</text>
+  <!-- Thick mud wall -->
+  <rect x="135" y="75" width="46" height="170" fill="#d8d8d8" stroke="#111111" stroke-width="2"/>
+  <!-- Toron wooden poles -->
+  <rect x="118" y="106" width="80" height="8" rx="3" fill="#111111"/>
+  <rect x="118" y="156" width="80" height="8" rx="3" fill="#111111"/>
+  <rect x="118" y="206" width="80" height="8" rx="3" fill="#111111"/>
+  <!-- Cool interior -->
+  <rect x="181" y="75" width="76" height="170" fill="#f7f7f7" stroke="#111111" stroke-width="1.5"/>
+  <text x="195" y="164" font-family="sans-serif" font-size="12" font-weight="700" fill="#111111">Cool Room</text>
+  <g font-family="sans-serif" font-size="13" fill="#111111">
+    <text x="278" y="114" font-weight="700">Natural Air Cooling</text>
+    <text x="278" y="134" fill="#444444">Thick mud walls block heat.</text>
+    <text x="278" y="176" font-weight="700">Toron Wooden Poles</text>
+    <text x="278" y="196" fill="#444444">Built-in ladders for the</text>
+    <text x="278" y="214" fill="#444444">yearly repair festival.</text>
+  </g>
+</svg>

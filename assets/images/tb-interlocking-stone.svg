@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" fill="none">
+  <rect width="480" height="300" rx="14" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+  <text x="24" y="34" font-family="sans-serif" font-size="16" font-weight="700" fill="#111111">Glue-Free Puzzle Stone Joints</text>
+  <!-- Bottom granite block with notch -->
+  <path d="M46 190 H130 V168 H190 V190 H264 V246 H46 Z" fill="#e6e6e6" stroke="#111111" stroke-width="2.2"/>
+  <!-- Top granite block fitting down into notch -->
+  <path d="M56 96 H254 V160 H188 V184 H132 V160 H56 Z" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+  <!-- Arrows showing weight locking -->
+  <path d="M160 66 V88" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="154,84 166,84 160,94" fill="#111111"/>
+  <text x="282" y="108" font-family="sans-serif" font-size="13" font-weight="700" fill="#111111">Zero Cement Used</text>
+  <text x="282" y="128" font-family="sans-serif" font-size="12" fill="#444444">Blocks are cut like</text>
+  <text x="282" y="145" font-family="sans-serif" font-size="12" fill="#444444">interlocking puzzle pieces.</text>
+  <text x="282" y="188" font-family="sans-serif" font-size="13" font-weight="700" fill="#111111">Heavy Weight Locks</text>
+  <text x="282" y="208" font-family="sans-serif" font-size="12" fill="#444444">130,000 tons of granite</text>
+  <text x="282" y="225" font-family="sans-serif" font-size="12" fill="#444444">hold firm in rain &amp; wind.</text>
+</svg>

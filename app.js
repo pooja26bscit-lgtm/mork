@@ -254,6 +254,7 @@
     const videos = DATA.videoLessons || [];
     const arts = DATA.traditionalArts || [];
     const stories = DATA.heritageStories || [];
+    const tbPics = DATA.textbookPictures || [];
     const readStories = Array.isArray(state.readStories) ? state.readStories : [];
     const totalTasks = DATA.sites.length + stories.length + DATA.sites.length;
     const doneTasks = state.learned.length + readStories.length + state.masteredCards.length;
@@ -436,6 +437,30 @@
             </article>
           `;
         }).join("")}
+      </div>
+
+      <!-- TEXTBOOK PICTURE DIAGRAMS (PROMPT 20) -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Visual Textbook Guide</div>
+          <h2 class="section-title">Textbook Picture Diagrams</h2>
+          <p class="section-desc">Clear labelled pictures to help you understand school textbook topics in seconds.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        ${tbPics.map((pic) => `
+          <article class="culture-card" style="padding:14px;">
+            <img src="${escapeHtml(pic.image)}" alt="${escapeHtml(pic.title)}" style="width:100%;border-radius:10px;" loading="lazy" />
+            <div class="site-meta" style="margin-top:6px;"><span>Diagram</span><span>${escapeHtml(pic.topic)}</span></div>
+            <h4>${escapeHtml(pic.title)}</h4>
+            <p>${escapeHtml(pic.caption)}</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button class="btn btn-primary btn-sm" type="button" data-art-site="${escapeHtml(pic.siteId)}">Open Lesson →</button>
+              ${renderStarButton({ id: `pic:${pic.id}`, siteId: pic.siteId, siteName: pic.title, label: pic.topic, text: pic.caption })}
+            </div>
+          </article>
+        `).join("")}
       </div>
 
       <!-- PICTURE & VIDEO TEXTBOOK LESSONS (PROMPT 6) -->
@@ -2366,6 +2391,7 @@
     const noteText = state.notes[site.id] || "";
 
     let tabBody = "";
+    const tbPic = (DATA.textbookPictures || []).find((p) => p.siteId === site.id);
     if (currentModalTab === "story") {
       const gTerm = site.glossary[activeGlossaryIdx] || site.glossary[0];
       tabBody = `
@@ -2379,6 +2405,13 @@
           <div class="callout callout-with-star" style="margin-top:0;">
             <div><strong>Easy Summary:</strong> ${escapeHtml(site.easyExplain)}</div>
             ${renderStarButton({ id: `${site.id}:easy`, siteId: site.id, siteName: site.name, label: "Easy Summary", text: site.easyExplain })}
+          </div>
+        ` : ""}
+        ${tbPic ? `
+          <div class="mk-card" style="padding:14px;margin:14px 0;">
+            <div style="font-size:0.75rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);">Textbook Diagram · ${escapeHtml(tbPic.topic)}</div>
+            <img src="${escapeHtml(tbPic.image)}" alt="${escapeHtml(tbPic.title)}" style="width:100%;max-height:260px;object-fit:contain;border-radius:10px;" />
+            <div style="font-size:0.84rem;color:var(--ink-soft);">${escapeHtml(tbPic.caption)}</div>
           </div>
         ` : ""}
         ${site.story.map((p) => `<p style="margin:0 0 12px;font-size:0.96rem;line-height:1.65;">${escapeHtml(p)}</p>`).join("")}
