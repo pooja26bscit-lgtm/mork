@@ -1,0 +1,14 @@
+{
+  "appId": "com.markiva.heritage",
+  "appName": "Markiva",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#1b2f46",
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "markiva-heritage-app",
+  "version": "1.0.0",
+  "description": "Markiva — Interactive Heritage Learning App for Students (Web + Android via Java, Gradle, and Capacitor)",
+  "private": true,
+  "scripts": {
+    "sync:www": "node scripts/sync-www.js",
+    "cap:sync": "node scripts/sync-www.js && npx cap sync android",
+    "cap:open": "npx cap open android",
+    "build:apk": "node scripts/sync-www.js && npx cap copy android && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.2.0",
+    "@capacitor/core": "^7.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.2.0"
+  }
+}

@@ -44,4 +44,23 @@
 
 ## How to Run
 
-Open `index.html` directly in any modern browser — no build step or package installation required. All student progress, notes, bookmarks, and badges persist locally in `localStorage`.
+### Web App
+Open `index.html` directly in any modern browser — no build step or package installation required. All accounts and student progress persist locally in `localStorage` / `sessionStorage`.
+
+### Android APK (Java + Gradle + Capacitor)
+A ready-to-install debug APK built with **Java (JDK 21)**, **Capacitor 7**, and **Gradle** is available at:
+
+- **[apk/Markiva-debug.apk](apk/Markiva-debug.apk)** (`com.markiva.heritage`, Android 7.0+ / API 24–37)
+
+The native Android project lives in `android/`, including:
+- `android/app/src/main/java/com/markiva/heritage/MainActivity.java` — Java entry point extending Capacitor's `BridgeActivity`, with WebView security hardening, deep lapis system bars, and double-back-to-exit navigation.
+- Adaptive Markiva launcher icon (`res/drawable-v24/ic_launcher_foreground.xml` & `res/values/ic_launcher_background.xml`).
+
+To rebuild the APK after editing web assets:
+```bash
+npm install
+npm run sync:www
+npx cap copy android
+cd android
+gradlew.bat assembleDebug
+```
