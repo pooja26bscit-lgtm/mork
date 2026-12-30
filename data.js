@@ -1329,6 +1329,33 @@ window.MARKIVA_DATA = {
     }
   ],
 
+  cultureConcepts: [
+    {
+      id: "cc-culture",
+      title: "What Is Culture?",
+      tag: "Core Concept",
+      text: "Culture is the way a group of people lives every day — their language, festivals, traditional dress, food, music, dance, and good values."
+    },
+    {
+      id: "cc-heritage",
+      title: "What Is Heritage?",
+      tag: "Core Concept",
+      text: "Heritage means the special treasures passed down to us from our ancestors — old buildings, art, stories, songs, and nature."
+    },
+    {
+      id: "cc-types",
+      title: "Two Types of Heritage",
+      tag: "For Exams",
+      text: "1) Tangible Heritage: Things we can touch, like the Taj Mahal or Brihadeeswarar Temple. 2) Intangible Heritage: Traditions we experience, like folk dance, festivals, and music."
+    },
+    {
+      id: "cc-protect",
+      title: "Why Protect Heritage?",
+      tag: "Our Duty",
+      text: "Heritage teaches us who we are, brings communities together, and inspires future generations — so we must keep monuments clean and safe."
+    }
+  ],
+
   badges: [
     { id: "first-step", title: "First Footstep", icon: "compass", desc: "Mark your first heritage site as learned.", check: (s) => s.learned.length >= 1 },
     { id: "bookmark-keeper", title: "Archivist", icon: "bookmark", desc: "Bookmark 3 sites to your reading list.", check: (s) => s.bookmarks.length >= 3 },

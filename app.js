@@ -255,6 +255,7 @@
     const arts = DATA.traditionalArts || [];
     const stories = DATA.heritageStories || [];
     const tbPics = DATA.textbookPictures || [];
+    const concepts = DATA.cultureConcepts || [];
     const readStories = Array.isArray(state.readStories) ? state.readStories : [];
     const totalTasks = DATA.sites.length + stories.length + DATA.sites.length;
     const doneTasks = state.learned.length + readStories.length + state.masteredCards.length;
@@ -364,6 +365,28 @@
             ${stdList.map((s) => `<option value="${escapeHtml(s)}" ${s === rawStd ? "selected" : ""}>${escapeHtml(s)}</option>`).join("")}
           </select>
         </div>
+      </div>
+
+      <!-- CULTURE & HERITAGE IN EASY ENGLISH (PROMPT 23) -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Culture &amp; Heritage Basics</div>
+          <h2 class="section-title">Understanding Culture &amp; Heritage in Easy English</h2>
+          <p class="section-desc">Four simple ideas every student should know for school and exams.</p>
+        </div>
+      </div>
+
+      <div class="culture-grid">
+        ${concepts.map((c) => `
+          <article class="culture-card">
+            <div class="site-meta"><span>${escapeHtml(c.tag)}</span><span>Easy English</span></div>
+            <h4>${escapeHtml(c.title)}</h4>
+            <p>${escapeHtml(c.text)}</p>
+            <div style="margin-top:4px;">
+              ${renderStarButton({ id: `concept:${c.id}`, siteId: "taj-mahal", siteName: c.title, label: c.tag, text: c.text })}
+            </div>
+          </article>
+        `).join("")}
       </div>
 
       <!-- 4 Important Culture & Heritage Pillars for This Standard -->
