@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="csky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#315e87"/>
+      <stop offset="60%" stop-color="#8eb2cc"/>
+      <stop offset="100%" stop-color="#f2cda1"/>
+    </linearGradient>
+    <linearGradient id="trav" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d7b892"/>
+      <stop offset="65%" stop-color="#bd966c"/>
+      <stop offset="100%" stop-color="#96704c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#csky)"/>
+  <circle cx="675" cy="118" r="44" fill="#fff1d2" opacity="0.58"/>
+  <!-- Plaza ground -->
+  <rect y="392" width="800" height="108" fill="#bfa686"/>
+  <path d="M0,425 Q400,408 800,428 L800,500 L0,500 Z" fill="#a89071"/>
+  <!-- Colosseum main curved silhouette -->
+  <path d="M115,398 L115,212 Q345,168 530,192 L582,258 L692,262 L692,398 Z" fill="url(#trav)" stroke="#755336" stroke-width="2"/>
+  <!-- Horizontal cornices -->
+  <path d="M112,262 Q345,222 578,248" fill="none" stroke="#7c5a3c" stroke-width="6"/>
+  <path d="M112,326 Q385,295 695,318" fill="none" stroke="#7c5a3c" stroke-width="6"/>
+  <path d="M112,212 Q345,168 530,192" fill="none" stroke="#e8cfb0" stroke-width="7"/>
+  <!-- Attic windows -->
+  <g fill="#573d29">
+    <rect x="165" y="218" width="16" height="18"/><rect x="215" y="209" width="16" height="18"/>
+    <rect x="268" y="202" width="16" height="18"/><rect x="320" y="196" width="16" height="18"/>
+    <rect x="372" y="194" width="16" height="18"/><rect x="424" y="196" width="16" height="18"/>
+    <rect x="476" y="202" width="16" height="18"/>
+  </g>
+  <!-- Upper tier arches -->
+  <g fill="#4c3523">
+    <path d="M140,320 V284 A16,18 0 0 1 172,284 V320 Z"/><path d="M188,314 V278 A16,18 0 0 1 220,278 V314 Z"/>
+    <path d="M236,309 V273 A16,18 0 0 1 268,273 V309 Z"/><path d="M284,306 V270 A16,18 0 0 1 316,270 V306 Z"/>
+    <path d="M332,304 V268 A16,18 0 0 1 364,268 V304 Z"/><path d="M380,303 V267 A16,18 0 0 1 412,267 V303 Z"/>
+    <path d="M428,304 V268 A16,18 0 0 1 460,268 V304 Z"/><path d="M476,307 V271 A16,18 0 0 1 508,271 V307 Z"/>
+    <path d="M524,311 V275 A16,18 0 0 1 556,275 V311 Z"/><path d="M572,315 V279 A16,18 0 0 1 604,279 V315 Z"/>
+    <path d="M620,318 V284 A16,16 0 0 1 652,284 V318 Z"/>
+  </g>
+  <!-- Ground tier arches -->
+  <g fill="#3f2b1c">
+    <path d="M140,398 V352 A16,20 0 0 1 172,352 V398 Z"/><path d="M188,398 V349 A16,20 0 0 1 220,349 V398 Z"/>
+    <path d="M236,398 V346 A16,20 0 0 1 268,346 V398 Z"/><path d="M284,398 V345 A16,20 0 0 1 316,345 V398 Z"/>
+    <path d="M332,398 V344 A16,20 0 0 1 364,344 V398 Z"/><path d="M380,398 V344 A16,20 0 0 1 412,344 V398 Z"/>
+    <path d="M428,398 V345 A16,20 0 0 1 460,345 V398 Z"/><path d="M476,398 V347 A16,20 0 0 1 508,347 V398 Z"/>
+    <path d="M524,398 V349 A16,20 0 0 1 556,349 V398 Z"/><path d="M572,398 V352 A16,20 0 0 1 604,352 V398 Z"/>
+    <path d="M620,398 V354 A16,20 0 0 1 652,354 V398 Z"/>
+  </g>
+  <!-- Mediterranean cypress trees -->
+  <g fill="#364f39">
+    <path d="M65,405 Q46,320 65,260 Q84,320 65,405 Z"/>
+    <path d="M90,405 Q77,345 90,305 Q103,345 90,405 Z"/>
+    <path d="M735,405 Q716,310 735,248 Q754,310 735,405 Z"/>
+    <path d="M762,405 Q748,340 762,292 Q776,340 762,405 Z"/>
+  </g>
+</svg>

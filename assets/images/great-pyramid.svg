@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#224a73"/>
+      <stop offset="55%" stop-color="#6b96bd"/>
+      <stop offset="100%" stop-color="#f2cf94"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5bd78"/>
+      <stop offset="100%" stop-color="#c4914a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#gsky)"/>
+  <circle cx="150" cy="128" r="46" fill="#fff0c9" opacity="0.7"/>
+  <!-- Far pyramid -->
+  <polygon points="560,185 450,335 560,335" fill="#d9ad68"/>
+  <polygon points="560,185 560,335 668,335" fill="#a67b3e"/>
+  <!-- Great Pyramid of Khufu -->
+  <polygon points="340,108 115,345 340,345" fill="#ebd09a"/>
+  <polygon points="340,108 340,345 552,345" fill="#b48342"/>
+  <!-- Subtle masonry lines -->
+  <g stroke="#8e6530" stroke-width="1" opacity="0.28">
+    <line x1="286" y1="165" x2="394" y2="165"/><line x1="230" y1="225" x2="446" y2="225"/>
+    <line x1="175" y1="285" x2="500" y2="285"/>
+  </g>
+  <!-- Third small pyramid -->
+  <polygon points="665,248 602,338 665,338" fill="#e0bc7b"/>
+  <polygon points="665,248 665,338 725,338" fill="#9c7138"/>
+  <!-- Desert dunes -->
+  <path d="M0,332 Q220,308 420,338 T800,322 L800,500 L0,500 Z" fill="url(#sand)"/>
+  <path d="M0,378 Q240,348 520,388 T800,372 L800,500 L0,500 Z" fill="#c79550" opacity="0.65"/>
+  <path d="M0,432 Q300,398 560,442 T800,425 L800,500 L0,500 Z" fill="#ad7a3c" opacity="0.55"/>
+  <!-- Stylized Sphinx silhouette -->
+  <g transform="translate(465,322)">
+    <rect x="0" y="68" width="175" height="22" rx="4" fill="#9a6b35"/>
+    <path d="M18,68 L42,50 L118,52 L134,26 Q146,16 158,28 L166,46 L170,68 Z" fill="#c99550" stroke="#7d5326" stroke-width="1.5"/>
+    <path d="M134,26 Q146,16 158,28 L162,48 L128,48 Z" fill="#b4803e"/>
+    <rect x="148" y="62" width="42" height="12" rx="3" fill="#c99550"/>
+  </g>
+</svg>

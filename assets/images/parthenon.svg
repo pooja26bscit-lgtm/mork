@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="psky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#214d7c"/>
+      <stop offset="58%" stop-color="#6092bf"/>
+      <stop offset="100%" stop-color="#f0d9b5"/>
+    </linearGradient>
+    <linearGradient id="marble" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7efe1"/>
+      <stop offset="100%" stop-color="#d2bfa0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#psky)"/>
+  <ellipse cx="215" cy="112" rx="110" ry="18" fill="#ffffff" opacity="0.28"/>
+  <ellipse cx="620" cy="88" rx="85" ry="14" fill="#ffffff" opacity="0.22"/>
+  <!-- Acropolis rocky hill -->
+  <path d="M0,370 L110,330 L215,316 L610,316 L710,336 L800,378 L800,500 L0,500 Z" fill="#8b7c68"/>
+  <path d="M0,415 Q260,372 490,410 T800,400 L800,500 L0,500 Z" fill="#6f6452"/>
+  <!-- Stylobate stepped marble base -->
+  <rect x="190" y="302" width="420" height="16" fill="#dfd0b6" stroke="#9e8b6f" stroke-width="1"/>
+  <rect x="200" y="290" width="400" height="12" fill="#efe4d2" stroke="#9e8b6f" stroke-width="1"/>
+  <!-- Interior shadow cella -->
+  <rect x="242" y="182" width="316" height="108" fill="#46515c" opacity="0.55"/>
+  <!-- 8 iconic Doric marble columns -->
+  <g fill="url(#marble)" stroke="#a38f72" stroke-width="1.2">
+    <rect x="212" y="182" width="24" height="108"/><rect x="260" y="182" width="24" height="108"/>
+    <rect x="308" y="182" width="24" height="108"/><rect x="356" y="182" width="24" height="108"/>
+    <rect x="420" y="182" width="24" height="108"/><rect x="468" y="182" width="24" height="108"/>
+    <rect x="516" y="182" width="24" height="108"/><rect x="564" y="182" width="24" height="108"/>
+  </g>
+  <!-- Column capitals -->
+  <g fill="#f7efe1" stroke="#a38f72" stroke-width="1">
+    <rect x="208" y="176" width="32" height="7"/><rect x="256" y="176" width="32" height="7"/>
+    <rect x="304" y="176" width="32" height="7"/><rect x="352" y="176" width="32" height="7"/>
+    <rect x="416" y="176" width="32" height="7"/><rect x="464" y="176" width="32" height="7"/>
+    <rect x="512" y="176" width="32" height="7"/><rect x="560" y="176" width="32" height="7"/>
+  </g>
+  <!-- Entablature & triglyphs -->
+  <rect x="198" y="150" width="404" height="26" fill="#ece0cb" stroke="#9e8b6f" stroke-width="1.2"/>
+  <rect x="198" y="150" width="404" height="8" fill="#c7b292"/>
+  <!-- Pediment triangle (lightly weathered top) -->
+  <polygon points="188,150 400,92 612,150" fill="#efe4cf" stroke="#9e8b6f" stroke-width="1.5"/>
+  <polygon points="222,144 400,104 578,144" fill="#d9c6a7"/>
+  <!-- Olive trees on hillside -->
+  <g fill="#4c6449">
+    <circle cx="96" cy="368" r="34"/><circle cx="132" cy="382" r="24"/>
+    <circle cx="695" cy="368" r="38"/><circle cx="655" cy="386" r="24"/>
+  </g>
+  <g fill="#3a2f24">
+    <rect x="92" y="388" width="8" height="30"/><rect x="691" y="390" width="9" height="30"/>
+  </g>
+</svg>

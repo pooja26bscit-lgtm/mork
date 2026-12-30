@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="asky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#35436e"/>
+      <stop offset="48%" stop-color="#c47e6c"/>
+      <stop offset="80%" stop-color="#f2b886"/>
+      <stop offset="100%" stop-color="#f7dfb3"/>
+    </linearGradient>
+    <linearGradient id="amoat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2c896"/>
+      <stop offset="45%" stop-color="#a6726b"/>
+      <stop offset="100%" stop-color="#2c3857"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="310" fill="url(#asky)"/>
+  <circle cx="400" cy="242" r="86" fill="#ffebc2" opacity="0.45"/>
+  <!-- Moat reflection water -->
+  <rect y="310" width="800" height="190" fill="url(#amoat)"/>
+  <!-- Angkor silhouette -->
+  <g fill="#2b262c">
+    <rect x="110" y="274" width="580" height="36"/>
+    <rect x="175" y="246" width="450" height="30"/>
+    <!-- 5 lotus towers -->
+    <path d="M188,248 Q195,196 206,182 Q217,196 224,248 Z"/>
+    <path d="M276,248 Q284,174 298,154 Q312,174 320,248 Z"/>
+    <path d="M368,248 Q380,140 400,112 Q420,140 432,248 Z"/>
+    <path d="M480,248 Q488,174 502,154 Q516,174 524,248 Z"/>
+    <path d="M576,248 Q583,196 594,182 Q605,196 612,248 Z"/>
+    <!-- Spire tips -->
+    <rect x="204" y="168" width="4" height="18"/>
+    <rect x="296" y="138" width="4" height="20"/>
+    <rect x="397" y="92" width="6" height="24"/>
+    <rect x="500" y="138" width="4" height="20"/>
+    <rect x="592" y="168" width="4" height="18"/>
+    <!-- Side jungle trees -->
+    <path d="M0,310 L0,210 Q55,198 115,260 L115,310 Z"/>
+    <path d="M800,310 L800,206 Q742,196 685,260 L685,310 Z"/>
+  </g>
+  <!-- Water reflection of Angkor Wat -->
+  <g fill="#2b262c" opacity="0.46" transform="translate(0,620) scale(1,-1)">
+    <rect x="110" y="274" width="580" height="36"/>
+    <rect x="175" y="246" width="450" height="30"/>
+    <path d="M188,248 Q195,196 206,182 Q217,196 224,248 Z"/>
+    <path d="M276,248 Q284,174 298,154 Q312,174 320,248 Z"/>
+    <path d="M368,248 Q380,140 400,112 Q420,140 432,248 Z"/>
+    <path d="M480,248 Q488,174 502,154 Q516,174 524,248 Z"/>
+    <path d="M576,248 Q583,196 594,182 Q605,196 612,248 Z"/>
+  </g>
+  <!-- Ripples & lotus pads -->
+  <g stroke="#ffe7bf" stroke-width="1.4" opacity="0.32">
+    <line x1="250" y1="365" x2="550" y2="365"/><line x1="290" y1="402" x2="510" y2="402"/>
+    <line x1="330" y1="438" x2="470" y2="438"/>
+  </g>
+  <ellipse cx="145" cy="442" rx="22" ry="6" fill="#2c4435" opacity="0.8"/>
+  <ellipse cx="178" cy="454" rx="14" ry="4" fill="#2c4435" opacity="0.75"/>
+  <ellipse cx="645" cy="446" rx="20" ry="6" fill="#2c4435" opacity="0.8"/>
+</svg>

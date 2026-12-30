@@ -1,0 +1,5 @@
+# Ignore local template/tracking folder and OS files
+Common-Template/
+.DS_Store
+Thumbs.db
+*.log

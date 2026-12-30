@@ -1,0 +1,9 @@
+{
+  "name": "Markiva — Interactive Heritage Learning",
+  "short_name": "Markiva",
+  "description": "An interactive world heritage learning studio for students with maps, timelines, flashcards, quizzes, and study journals.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#254463"
+}
