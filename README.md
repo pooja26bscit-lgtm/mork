@@ -4,6 +4,13 @@
 
 ## Key Features
 
+- **Compulsory Secure Login Gate**: On first open/download, Markiva requires students to sign in with an **Email ID & Password** (or create an account) before accessing the app — there is no guest bypass.
+  - Per-user salted **SHA-256** key-stretched password hashing via the Web Crypto API (no plaintext passwords stored).
+  - Email format validation, live password strength meter, and confirm-password verification.
+  - Brute-force protection: **5 failed login attempts** trigger a **30-second temporary lockout** with live countdown.
+  - Forgot Password recovery using a hashed security question & answer.
+  - In-app **Account Menu** with initials avatar, **Change Password**, **Sign Out**, and "Keep me signed in" session toggle (`localStorage` vs `sessionStorage`).
+  - **Per-account isolated progress**: each student account has its own separate XP, streaks, bookmarks, badges, flashcards, and field notes.
 - **Explore Library**: Browse 12 world heritage sites with instant search, region filters, and historical era chips.
 - **Featured Daily Monument & Progress Tracker**: Live student XP, levels (*Novice Explorer* → *Grand Historian*), daily streak, and course completion bar.
 - **Interactive Lesson Modal**:

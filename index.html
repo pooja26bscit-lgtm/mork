@@ -12,6 +12,196 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- COMPULSORY STUDENT LOGIN / ACCOUNT GATE -->
+  <section id="authGate" class="auth-gate" aria-label="Markiva Account Sign In">
+    <div class="auth-showcase">
+      <img class="auth-bg-img" src="assets/images/taj-mahal.jpg" alt="" aria-hidden="true" />
+      <div class="auth-showcase-scrim">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18" />
+              <path d="M5 21V9l7-5 7 5v12" />
+              <path d="M9 21v-6a3 3 0 0 1 6 0v6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Markiva</span>
+            <span class="brand-sub" style="color:rgba(243,215,163,0.92);">Heritage Studio</span>
+          </div>
+        </div>
+
+        <div class="auth-showcase-copy">
+          <div class="auth-pill">Secure Student Access Required</div>
+          <h1>Explore 4,500 years of world heritage.</h1>
+          <p>Sign in with your email ID and password to unlock interactive lessons, the World Atlas, flashcards, Quiz Lab, and your private study journal.</p>
+          <ul class="auth-feature-list">
+            <li><span>✓</span> Salted SHA-256 encrypted password protection</li>
+            <li><span>✓</span> Brute-force login lockout &amp; security question recovery</li>
+            <li><span>✓</span> Private per-account XP, badges, and field notes</li>
+          </ul>
+        </div>
+
+        <div class="auth-showcase-foot">
+          Protected locally with Web Crypto API · Markiva Learning Suite
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <div>
+            <h2 id="authHeading" class="auth-heading">Sign in to Markiva</h2>
+            <p id="authSubheading" class="auth-sub">Login is required before entering the heritage app.</p>
+          </div>
+          <button id="authThemeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Switch theme">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="authModeTabs" class="auth-tabs" role="tablist">
+          <button id="tabSignIn" class="auth-tab active" type="button" role="tab" aria-selected="true">Sign In</button>
+          <button id="tabSignUp" class="auth-tab" type="button" role="tab" aria-selected="false">Create Account</button>
+        </div>
+
+        <div id="authAlert" class="auth-alert" role="alert" hidden></div>
+
+        <!-- SIGN IN FORM -->
+        <form id="signInForm" class="auth-form" novalidate>
+          <label class="field">
+            <span>Email ID</span>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="student@school.edu" required />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <div class="pw-wrap">
+              <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              <button class="pw-toggle" type="button" data-toggle-pw="loginPassword" aria-label="Show password">Show</button>
+            </div>
+          </label>
+
+          <div class="auth-row">
+            <label class="check-label">
+              <input id="loginRemember" type="checkbox" checked />
+              <span>Keep me signed in on this device</span>
+            </label>
+            <button id="forgotPwLink" class="text-link" type="button">Forgot password?</button>
+          </div>
+
+          <button id="signInSubmitBtn" class="btn btn-primary auth-submit" type="submit">Sign In &amp; Open Markiva</button>
+        </form>
+
+        <!-- CREATE ACCOUNT FORM -->
+        <form id="signUpForm" class="auth-form" novalidate hidden>
+          <div class="field-row-2">
+            <label class="field">
+              <span>Full Name</span>
+              <input id="regName" type="text" autocomplete="name" placeholder="e.g. Ananya Rao" required />
+            </label>
+            <label class="field">
+              <span>Level / Grade</span>
+              <select id="regGrade">
+                <option value="Middle School (Grades 5–8)">Grades 5–8</option>
+                <option value="High School (Grades 9–12)" selected>Grades 9–12</option>
+                <option value="College / University">College / University</option>
+                <option value="Educator / Teacher">Educator / Teacher</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Email ID</span>
+            <input id="regEmail" type="email" autocomplete="email" placeholder="you@school.edu" required />
+          </label>
+
+          <div class="field-row-2">
+            <label class="field">
+              <span>Password</span>
+              <div class="pw-wrap">
+                <input id="regPassword" type="password" autocomplete="new-password" placeholder="Min. 8 chars + number" required />
+                <button class="pw-toggle" type="button" data-toggle-pw="regPassword" aria-label="Show password">Show</button>
+              </div>
+            </label>
+            <label class="field">
+              <span>Confirm Password</span>
+              <div class="pw-wrap">
+                <input id="regConfirm" type="password" autocomplete="new-password" placeholder="Re-enter password" required />
+                <button class="pw-toggle" type="button" data-toggle-pw="regConfirm" aria-label="Show password">Show</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="strength-wrap" aria-live="polite">
+            <div class="strength-bar"><div id="pwStrengthFill" class="strength-fill"></div></div>
+            <span id="pwStrengthLabel" class="strength-label">Enter 8+ chars with a letter &amp; number</span>
+          </div>
+
+          <label class="field">
+            <span>Security Question (for password reset)</span>
+            <select id="regSecQuestion"></select>
+          </label>
+
+          <label class="field">
+            <span>Security Answer</span>
+            <input id="regSecAnswer" type="text" autocomplete="off" placeholder="Remember this answer carefully" required />
+          </label>
+
+          <label class="check-label">
+            <input id="regRemember" type="checkbox" checked />
+            <span>Keep me signed in on this device</span>
+          </label>
+
+          <button id="signUpSubmitBtn" class="btn btn-accent auth-submit" type="submit">Create Secure Account</button>
+        </form>
+
+        <!-- FORGOT / RESET PASSWORD FORM -->
+        <form id="resetForm" class="auth-form" novalidate hidden>
+          <label class="field">
+            <span>Registered Email ID</span>
+            <div class="pw-wrap">
+              <input id="resetEmail" type="email" autocomplete="email" placeholder="you@school.edu" required />
+              <button id="lookupQuestionBtn" class="pw-toggle" type="button">Find</button>
+            </div>
+          </label>
+
+          <div id="resetQuestionBox" hidden>
+            <div class="callout" style="margin:6px 0 12px;">
+              <strong>Security Question:</strong> <span id="resetQuestionText"></span>
+            </div>
+            <label class="field">
+              <span>Your Answer</span>
+              <input id="resetAnswer" type="text" autocomplete="off" placeholder="Enter your saved answer" required />
+            </label>
+            <div class="field-row-2">
+              <label class="field">
+                <span>New Password</span>
+                <input id="resetNewPw" type="password" autocomplete="new-password" placeholder="Min. 8 chars + number" required />
+              </label>
+              <label class="field">
+                <span>Confirm New Password</span>
+                <input id="resetConfirmPw" type="password" autocomplete="new-password" placeholder="Re-enter password" required />
+              </label>
+            </div>
+            <button class="btn btn-primary auth-submit" type="submit" style="margin-top:8px;">Reset Password</button>
+          </div>
+
+          <button id="backToSignInBtn" class="btn btn-soft auth-submit" type="button">← Back to Sign In</button>
+        </form>
+
+        <p class="auth-security-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Account credentials are stored hashed on this device (never plaintext). Always sign out on shared computers.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN APPLICATION SHELL (LOCKED/HIDDEN UNTIL SIGNED IN) -->
+  <div id="appShell" hidden>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="#explore" data-go-tab="explore" aria-label="Markiva Home">
@@ -50,6 +240,21 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
         </button>
+        <div class="account-wrap">
+          <button id="accountMenuBtn" class="account-btn" type="button" aria-expanded="false" aria-haspopup="menu" title="Account & Security">
+            <span id="accountAvatar" class="account-avatar">S</span>
+            <span id="accountShortName" class="account-name">Student</span>
+          </button>
+          <div id="accountDropdown" class="account-dropdown" role="menu" hidden>
+            <div class="account-drop-head">
+              <strong id="dropUserName">Student</strong>
+              <span id="dropUserEmail">student@markiva.app</span>
+              <span id="dropUserGrade" class="account-grade">High School</span>
+            </div>
+            <button id="openChangePwBtn" class="account-drop-item" type="button" role="menuitem">Change Password</button>
+            <button id="logoutBtn" class="account-drop-item danger" type="button" role="menuitem">Sign Out</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -208,10 +413,41 @@
     <div id="lessonDialog" class="modal-dialog"></div>
   </div>
 
+  <!-- CHANGE PASSWORD MODAL -->
+  <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwModalTitle">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div style="padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="pwModalTitle" style="margin:0;font-family:var(--font-display);">Change Account Password</h3>
+        <button id="closePwModalBtn" class="icon-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <form id="changePwForm" class="auth-form" style="padding:22px;" novalidate>
+        <div id="changePwAlert" class="auth-alert" role="alert" hidden></div>
+        <label class="field">
+          <span>Current Password</span>
+          <input id="cpCurrent" type="password" autocomplete="current-password" required />
+        </label>
+        <label class="field">
+          <span>New Password</span>
+          <input id="cpNew" type="password" autocomplete="new-password" placeholder="Min. 8 chars + letter & number" required />
+        </label>
+        <label class="field">
+          <span>Confirm New Password</span>
+          <input id="cpConfirm" type="password" autocomplete="new-password" required />
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button id="cancelPwModalBtn" class="btn btn-soft btn-sm" type="button">Cancel</button>
+          <button class="btn btn-primary btn-sm" type="submit">Update Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div><!-- /#appShell -->
+
   <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js"></script>
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

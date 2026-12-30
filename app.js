@@ -4,7 +4,11 @@
   "use strict";
 
   const DATA = window.MARKIVA_DATA;
-  const STORAGE_KEY = "markiva_student_state_v1";
+  const AUTH = window.MarkivaAuth;
+  const THEME_KEY = "markiva_theme_pref_v1";
+
+  let currentSession = null;
+  let storageKey = "markiva_student_state_default";
 
   const defaultState = () => ({
     xp: 0,
@@ -17,12 +21,12 @@
     bestQuizPct: 0,
     quizzesTaken: 0,
     matchWins: 0,
-    theme: "light"
+    theme: localStorage.getItem(THEME_KEY) || "light"
   });
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(storageKey);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
@@ -39,7 +43,7 @@
     }
   }
 
-  let state = loadState();
+  let state = defaultState();
   let activeTab = "explore";
   let selectedRegion = "All";
   let selectedEra = "All";
@@ -66,8 +70,9 @@
   let isSpeaking = false;
 
   function saveState() {
+    if (!currentSession) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {}
     updateHeaderStats();
   }
@@ -117,6 +122,7 @@
 
   function applyTheme(theme) {
     state.theme = theme;
+    try { localStorage.setItem(THEME_KEY, theme); } catch {}
     document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
     const icon = document.getElementById("themeIcon");
     if (icon) {
@@ -124,7 +130,7 @@
         ? '<circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>'
         : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
     }
-    saveState();
+    if (currentSession) saveState();
   }
 
   function updateHeaderStats() {
@@ -196,9 +202,11 @@
     const pct = Math.round((state.learned.length / DATA.sites.length) * 100);
     const lvl = getLevelInfo(state.xp);
 
+    const firstName = currentSession && currentSession.name ? currentSession.name.split(" ")[0] : "Explorer";
+
     document.getElementById("heroBanner").innerHTML = `
       <div class="hero-content">
-        <div class="hero-eyebrow">Featured Monument of the Day</div>
+        <div class="hero-eyebrow">Welcome back, ${escapeHtml(firstName)} · Monument of the Day</div>
         <h1 class="hero-title">Discover living history with Markiva.</h1>
         <p class="hero-sub">Journey across 12 iconic heritage wonders through interactive stories, audio narration, world maps, flashcards, quizzes, and your own student field journal.</p>
         <div class="hero-actions">
@@ -1216,6 +1224,7 @@
     const lvl = getLevelInfo(state.xp);
     const lines = [
       "MARKIVA — STUDENT HERITAGE LEARNING SUMMARY",
+      `Student: ${currentSession ? `${currentSession.name} (${currentSession.email})` : "Student"}`,
       `Generated: ${new Date().toLocaleString()}`,
       `Scholar Level: Lv. ${lvl.level} (${lvl.title}) · ${state.xp} XP · ${state.streak}-day streak`,
       `Sites Learned: ${state.learned.length}/${DATA.sites.length}`,
@@ -1244,14 +1253,265 @@
     showToast("Downloaded markiva-study-journal.txt");
   }
 
-  /* ---------- Wire Events ---------- */
-  function init() {
-    applyTheme(state.theme || "light");
+  /* ---------- Authentication Gate & Account UI ---------- */
+  let appEventsBound = false;
+  let lockoutTimer = null;
+
+  function setAuthAlert(msg, isSuccess = false) {
+    const el = document.getElementById("authAlert");
+    if (!msg) {
+      el.hidden = true;
+      el.textContent = "";
+      el.classList.remove("success");
+      return;
+    }
+    el.hidden = false;
+    el.textContent = msg;
+    el.classList.toggle("success", isSuccess);
+  }
+
+  function showAuthMode(mode) {
+    setAuthAlert("");
+    const signInForm = document.getElementById("signInForm");
+    const signUpForm = document.getElementById("signUpForm");
+    const resetForm = document.getElementById("resetForm");
+    const tabs = document.getElementById("authModeTabs");
+    const heading = document.getElementById("authHeading");
+    const sub = document.getElementById("authSubheading");
+
+    signInForm.hidden = mode !== "signin";
+    signUpForm.hidden = mode !== "signup";
+    resetForm.hidden = mode !== "reset";
+    tabs.hidden = mode === "reset";
+
+    document.getElementById("tabSignIn").classList.toggle("active", mode === "signin");
+    document.getElementById("tabSignIn").setAttribute("aria-selected", String(mode === "signin"));
+    document.getElementById("tabSignUp").classList.toggle("active", mode === "signup");
+    document.getElementById("tabSignUp").setAttribute("aria-selected", String(mode === "signup"));
+
+    if (mode === "signin") {
+      heading.textContent = "Sign in to Markiva";
+      sub.textContent = "Login is required before entering the heritage app.";
+    } else if (mode === "signup") {
+      heading.textContent = "Create your student account";
+      sub.textContent = "Set up a secure email & password to save your heritage journey.";
+    } else {
+      heading.textContent = "Reset your password";
+      sub.textContent = "Verify your registered email and security question to regain access.";
+      document.getElementById("resetQuestionBox").hidden = true;
+    }
+  }
+
+  function populateAccountHeader() {
+    if (!currentSession) return;
+    const initials = currentSession.name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((p) => p[0].toUpperCase())
+      .join("") || "S";
+    const first = currentSession.name.split(/\s+/)[0] || "Student";
+    document.getElementById("accountAvatar").textContent = initials;
+    document.getElementById("accountShortName").textContent = first;
+    document.getElementById("dropUserName").textContent = currentSession.name;
+    document.getElementById("dropUserEmail").textContent = currentSession.email;
+    document.getElementById("dropUserGrade").textContent = currentSession.grade || "Student";
+  }
+
+  function enterAuthenticatedApp(session) {
+    currentSession = session;
+    storageKey = `markiva_student_state_${session.userId}`;
+    state = loadState();
+    applyTheme(localStorage.getItem(THEME_KEY) || state.theme || "light");
+
+    document.getElementById("authGate").hidden = true;
+    document.getElementById("appShell").hidden = false;
+
+    populateAccountHeader();
     updateHeaderStats();
     renderHero();
     renderExploreFilters();
     renderSiteGrid();
+    switchTab("explore");
 
+    if (!appEventsBound) {
+      bindAppEvents();
+      appEventsBound = true;
+    }
+  }
+
+  function lockToAuthScreen(initialMode) {
+    closeLesson();
+    stopSpeech();
+    document.getElementById("passwordModal").classList.remove("open");
+    document.getElementById("accountDropdown").hidden = true;
+    document.getElementById("accountMenuBtn").setAttribute("aria-expanded", "false");
+
+    currentSession = null;
+    quizSession = null;
+    matchState = null;
+
+    document.getElementById("appShell").hidden = true;
+    document.getElementById("authGate").hidden = false;
+
+    const mode = initialMode || (AUTH.hasAnyAccount() ? "signin" : "signup");
+    showAuthMode(mode);
+  }
+
+  function bindAuthEvents() {
+    // Populate security question options
+    const sqSelect = document.getElementById("regSecQuestion");
+    sqSelect.innerHTML = AUTH.SECURITY_QUESTIONS
+      .map((q) => `<option value="${escapeHtml(q)}">${escapeHtml(q)}</option>`)
+      .join("");
+
+    document.getElementById("tabSignIn").addEventListener("click", () => showAuthMode("signin"));
+    document.getElementById("tabSignUp").addEventListener("click", () => showAuthMode("signup"));
+    document.getElementById("forgotPwLink").addEventListener("click", () => {
+      document.getElementById("resetEmail").value = document.getElementById("loginEmail").value.trim();
+      showAuthMode("reset");
+    });
+    document.getElementById("backToSignInBtn").addEventListener("click", () => showAuthMode("signin"));
+
+    document.getElementById("authThemeToggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    // Show / Hide password buttons
+    document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        if (!input) return;
+        const show = input.type === "password";
+        input.type = show ? "text" : "password";
+        btn.textContent = show ? "Hide" : "Show";
+      });
+    });
+
+    // Live password strength indicator
+    document.getElementById("regPassword").addEventListener("input", (e) => {
+      const res = AUTH.evaluatePassword(e.target.value);
+      const fill = document.getElementById("pwStrengthFill");
+      const label = document.getElementById("pwStrengthLabel");
+      const pct = e.target.value ? Math.max(15, (res.score / 5) * 100) : 0;
+      fill.style.width = `${pct}%`;
+      fill.style.background = res.score >= 4 ? "var(--sage)" : res.score === 3 ? "var(--gold)" : "var(--danger)";
+      label.textContent = e.target.value
+        ? `Strength: ${res.label} ${res.isValid ? "✓" : "· Add 8+ chars, a letter & a number"}`
+        : "Enter 8+ chars with a letter & number";
+    });
+
+    // Sign In submission
+    document.getElementById("signInForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAuthAlert("");
+      const btn = document.getElementById("signInSubmitBtn");
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+      const remember = document.getElementById("loginRemember").checked;
+
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+      const res = await AUTH.login({ email, password, remember });
+      btn.disabled = false;
+      btn.textContent = "Sign In & Open Markiva";
+
+      if (!res.ok) {
+        setAuthAlert(res.error);
+        if (res.locked && res.remainingMs) {
+          clearInterval(lockoutTimer);
+          let left = Math.ceil(res.remainingMs / 1000);
+          lockoutTimer = setInterval(() => {
+            left -= 1;
+            if (left <= 0) {
+              clearInterval(lockoutTimer);
+              setAuthAlert("");
+            } else {
+              setAuthAlert(`Too many failed attempts. Try again in ${left}s.`);
+            }
+          }, 1000);
+        }
+        return;
+      }
+
+      document.getElementById("loginPassword").value = "";
+      enterAuthenticatedApp(res.session);
+      showToast(`Welcome back, ${res.session.name.split(" ")[0]}!`);
+    });
+
+    // Sign Up submission
+    document.getElementById("signUpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAuthAlert("");
+      const btn = document.getElementById("signUpSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Securing account...";
+
+      const res = await AUTH.register({
+        name: document.getElementById("regName").value,
+        grade: document.getElementById("regGrade").value,
+        email: document.getElementById("regEmail").value,
+        password: document.getElementById("regPassword").value,
+        confirmPassword: document.getElementById("regConfirm").value,
+        securityQuestion: document.getElementById("regSecQuestion").value,
+        securityAnswer: document.getElementById("regSecAnswer").value,
+        remember: document.getElementById("regRemember").checked
+      });
+
+      btn.disabled = false;
+      btn.textContent = "Create Secure Account";
+
+      if (!res.ok) {
+        setAuthAlert(res.error);
+        return;
+      }
+
+      document.getElementById("signUpForm").reset();
+      document.getElementById("pwStrengthFill").style.width = "0%";
+      document.getElementById("pwStrengthLabel").textContent = "Enter 8+ chars with a letter & number";
+      enterAuthenticatedApp(res.session);
+      showToast(`Account created! Welcome to Markiva, ${res.session.name.split(" ")[0]}.`);
+    });
+
+    // Forgot Password lookup
+    document.getElementById("lookupQuestionBtn").addEventListener("click", () => {
+      setAuthAlert("");
+      const email = document.getElementById("resetEmail").value;
+      const q = AUTH.getSecurityQuestion(email);
+      if (!q) {
+        document.getElementById("resetQuestionBox").hidden = true;
+        setAuthAlert("No account found with that email address.");
+        return;
+      }
+      document.getElementById("resetQuestionText").textContent = q;
+      document.getElementById("resetQuestionBox").hidden = false;
+    });
+
+    // Reset Password submission
+    document.getElementById("resetForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAuthAlert("");
+      const res = await AUTH.resetPassword({
+        email: document.getElementById("resetEmail").value,
+        securityAnswer: document.getElementById("resetAnswer").value,
+        newPassword: document.getElementById("resetNewPw").value,
+        confirmPassword: document.getElementById("resetConfirmPw").value
+      });
+      if (!res.ok) {
+        setAuthAlert(res.error);
+        return;
+      }
+      const email = document.getElementById("resetEmail").value.trim();
+      document.getElementById("resetForm").reset();
+      showAuthMode("signin");
+      document.getElementById("loginEmail").value = email;
+      setAuthAlert("Password updated! Sign in with your new password.", true);
+    });
+  }
+
+  /* ---------- Wire Authenticated App Events ---------- */
+  function bindAppEvents() {
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
@@ -1273,6 +1533,63 @@
       applyTheme(state.theme === "dark" ? "light" : "dark");
     });
 
+    // Account dropdown menu
+    const acctBtn = document.getElementById("accountMenuBtn");
+    const acctDrop = document.getElementById("accountDropdown");
+    acctBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = acctDrop.hidden;
+      acctDrop.hidden = !open;
+      acctBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".account-wrap")) {
+        acctDrop.hidden = true;
+        acctBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      AUTH.logout();
+      lockToAuthScreen("signin");
+      showToast("You have been signed out safely.");
+    });
+
+    // Change Password modal
+    const pwModal = document.getElementById("passwordModal");
+    const closePwModal = () => {
+      pwModal.classList.remove("open");
+      document.getElementById("changePwForm").reset();
+      document.getElementById("changePwAlert").hidden = true;
+    };
+    document.getElementById("openChangePwBtn").addEventListener("click", () => {
+      acctDrop.hidden = true;
+      acctBtn.setAttribute("aria-expanded", "false");
+      pwModal.classList.add("open");
+    });
+    document.getElementById("closePwModalBtn").addEventListener("click", closePwModal);
+    document.getElementById("cancelPwModalBtn").addEventListener("click", closePwModal);
+    pwModal.addEventListener("click", (e) => { if (e.target.id === "passwordModal") closePwModal(); });
+
+    document.getElementById("changePwForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertEl = document.getElementById("changePwAlert");
+      alertEl.hidden = true;
+      const res = await AUTH.changePassword({
+        currentPassword: document.getElementById("cpCurrent").value,
+        newPassword: document.getElementById("cpNew").value,
+        confirmPassword: document.getElementById("cpConfirm").value
+      });
+      if (!res.ok) {
+        alertEl.textContent = res.error;
+        alertEl.classList.remove("success");
+        alertEl.hidden = false;
+        return;
+      }
+      closePwModal();
+      showToast("Password changed securely!");
+    });
+
     document.getElementById("surpriseBtn").addEventListener("click", () => {
       const pick = DATA.sites[Math.floor(Math.random() * DATA.sites.length)];
       openLesson(pick.id);
@@ -1281,7 +1598,7 @@
     document.getElementById("newMatchBtn").addEventListener("click", startMatchRound);
     document.getElementById("exportJournalBtn").addEventListener("click", exportJournal);
     document.getElementById("resetProgressBtn").addEventListener("click", () => {
-      if (confirm("Reset all Markiva XP, badges, mastered flashcards, and field notes?")) {
+      if (confirm("Reset all Markiva XP, badges, mastered flashcards, and field notes for this account?")) {
         state = defaultState();
         saveState();
         renderHero();
@@ -1296,9 +1613,10 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && currentModalSiteId) {
-        closeLesson();
-        return;
+      if (!currentSession) return;
+      if (e.key === "Escape") {
+        if (pwModal.classList.contains("open")) { closePwModal(); return; }
+        if (currentModalSiteId) { closeLesson(); return; }
       }
       if (activeTab === "flashcards" && !currentModalSiteId && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
         if (e.key === " ") {
@@ -1317,6 +1635,17 @@
         }
       }
     });
+  }
+
+  function init() {
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    bindAuthEvents();
+    const existing = AUTH.getSession();
+    if (existing) {
+      enterAuthenticatedApp(existing);
+    } else {
+      lockToAuthScreen();
+    }
   }
 
   init();
