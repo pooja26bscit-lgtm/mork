@@ -1128,6 +1128,80 @@ window.MARKIVA_DATA = {
     }
   },
 
+  traditionalArts: [
+    {
+      id: "art-pietra",
+      title: "Pietra Dura (Gemstone Inlay)",
+      origin: "Agra, India",
+      category: "Traditional Art",
+      siteId: "taj-mahal",
+      easyDesc: "Artists cut colorful stones like jade and jasper into tiny petal shapes and fit them smoothly into white marble.",
+      materials: "White marble, jade, jasper, lapis lazuli"
+    },
+    {
+      id: "art-dravidian",
+      title: "Mortar-Free Granite Carving",
+      origin: "Thanjavur, South India",
+      category: "Architecture",
+      siteId: "brihadeeswarar-temple",
+      easyDesc: "Builders shaped hard granite blocks so they lock together like puzzle pieces without using any cement.",
+      materials: "Hard granite stone, hand chisels"
+    },
+    {
+      id: "art-silk",
+      title: "Silk Road Weaving & Natural Dyes",
+      origin: "Silk Road Trade Routes",
+      category: "Traditional Craft",
+      siteId: "great-wall",
+      easyDesc: "Weavers used plant roots, indigo leaves, and spices to dye silk and wool into bright patterns traded across Asia.",
+      materials: "Silk thread, natural plant dyes, handlooms"
+    },
+    {
+      id: "art-adobe",
+      title: "Sudano-Sahelian Mudbrick & Toron",
+      origin: "Djenne, Mali",
+      category: "Living Architecture",
+      siteId: "djenne-mosque",
+      easyDesc: "Sun-dried mud bricks keep rooms cool in desert heat, while palm-wood poles act as built-in repair ladders.",
+      materials: "River clay, rice husks, palm wood"
+    }
+  ],
+
+  heritageStories: [
+    {
+      id: "story-djenne",
+      title: "The Joyful Mud Festival of Djenne",
+      region: "Mali · Living Culture",
+      readTime: "2 min",
+      siteId: "djenne-mosque",
+      story: "Every spring in Djenne, music fills the town square. Neighbors mix smooth river mud and climb wooden poles to put a fresh protective coat on their mosque together — turning building care into a happy community celebration."
+    },
+    {
+      id: "story-rice",
+      title: "How Sticky Rice Held the Great Wall Together",
+      region: "China · Smart Science",
+      readTime: "2 min",
+      siteId: "great-wall",
+      story: "Hundreds of years ago, builders cooked sticky rice soup and mixed it with lime paste. The rice starch made a super-strong natural glue that still holds Great Wall bricks tightly together today."
+    },
+    {
+      id: "story-echo",
+      title: "The Bird-Song Steps of Chichen Itza",
+      region: "Mexico · Maya Culture",
+      readTime: "2 min",
+      siteId: "chichen-itza",
+      story: "When Maya families gathered in front of El Castillo pyramid and clapped their hands, the stone steps bounced the sound back like the sweet chirp of a sacred quetzal bird."
+    },
+    {
+      id: "story-letters",
+      title: "Why Taj Mahal Letters Grow Taller Up High",
+      region: "India · Art Trick",
+      readTime: "2 min",
+      siteId: "taj-mahal",
+      story: "Calligraphers knew words high up look smaller from the ground. So they carved the black marble letters bigger near the top of the arch — making every line look the same size to your eyes!"
+    }
+  ],
+
   badges: [
     { id: "first-step", title: "First Footstep", icon: "compass", desc: "Mark your first heritage site as learned.", check: (s) => s.learned.length >= 1 },
     { id: "bookmark-keeper", title: "Archivist", icon: "bookmark", desc: "Bookmark 3 sites to your reading list.", check: (s) => s.bookmarks.length >= 3 },

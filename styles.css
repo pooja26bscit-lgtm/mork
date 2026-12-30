@@ -3062,6 +3062,85 @@ img { display: block; max-width: 100%; }
   color: var(--ink-soft);
 }
 
+/* ---------- Learner Progress Tracker & Culture Cards ---------- */
+.tracker-card {
+  background: var(--bg-elev);
+  border: 1.7px solid var(--ink);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tracker-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.tracker-stat {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+}
+
+.tracker-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.tracker-stat span {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.culture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.culture-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s, transform 0.16s;
+}
+
+.culture-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.culture-card h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+}
+
+.culture-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  flex: 1;
+}
+
+@media (max-width: 780px) {
+  .tracker-metrics { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Scanner modal elements */
 .scan-preview-zone {
   border: 2px dashed var(--line-strong);

@@ -21,6 +21,7 @@
     bestQuizPct: 0,
     quizzesTaken: 0,
     matchWins: 0,
+    readStories: [],
     recentSearches: [],
     theme: localStorage.getItem(THEME_KEY) || "light"
   });
@@ -249,6 +250,12 @@
       "College / University", "Educator / Teacher"
     ];
     const videos = DATA.videoLessons || [];
+    const arts = DATA.traditionalArts || [];
+    const stories = DATA.heritageStories || [];
+    const readStories = Array.isArray(state.readStories) ? state.readStories : [];
+    const totalTasks = DATA.sites.length + stories.length + DATA.sites.length;
+    const doneTasks = state.learned.length + readStories.length + state.masteredCards.length;
+    const overallPct = Math.min(100, Math.round((doneTasks / totalTasks) * 100));
 
     document.getElementById("homeDashboard").innerHTML = `
       <!-- EXACT MOCKUP SIGNATURE CARDS: SCAN + FEATURED + ACTIVITIES -->
@@ -324,6 +331,24 @@
         </section>
       </div>
 
+      <!-- LEARNER PROGRESS TRACKER -->
+      <section class="tracker-card" aria-label="Learner Progress Tracker">
+        <div class="mk-card-head">
+          <div>
+            <div class="section-eyebrow" style="margin-bottom:2px;">Learner Progress Tracker</div>
+            <h2 class="mk-card-title">Your Heritage &amp; Culture Mastery: ${overallPct}%</h2>
+          </div>
+          <button id="trackerJournalBtn" class="btn btn-outline btn-sm" type="button">Full Journal →</button>
+        </div>
+        <div class="progress-line" style="margin:12px 0 4px;"><div class="progress-line-fill" style="width:${overallPct}%"></div></div>
+        <div class="tracker-metrics">
+          <div class="tracker-stat"><strong>${state.learned.length} / ${DATA.sites.length}</strong><span>Monuments Learned</span></div>
+          <div class="tracker-stat"><strong>${readStories.length} / ${stories.length}</strong><span>Culture Stories Read</span></div>
+          <div class="tracker-stat"><strong>${state.masteredCards.length} / ${DATA.sites.length}</strong><span>Flashcards Mastered</span></div>
+          <div class="tracker-stat"><strong>${state.quizzesTaken}</strong><span>Quizzes Completed</span></div>
+        </div>
+      </section>
+
       <!-- School Standard (Std) Adaptive Selector Bar -->
       <div class="grade-bar">
         <div>
@@ -358,6 +383,53 @@
             <p>${escapeHtml(p.summary)}</p>
           </div>
         `).join("")}
+      </div>
+
+      <!-- TRADITIONAL ART & ARCHITECTURE SHOWCASE -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Culture &amp; Craft</div>
+          <h2 class="section-title">Traditional Art &amp; Architecture</h2>
+          <p class="section-desc">Explore timeless building crafts, natural dyes, and stone art in simple English.</p>
+        </div>
+      </div>
+
+      <div class="culture-grid">
+        ${arts.map((art) => `
+          <article class="culture-card">
+            <div class="site-meta"><span>${escapeHtml(art.category)}</span><span>${escapeHtml(art.origin)}</span></div>
+            <h4>${escapeHtml(art.title)}</h4>
+            <p>${escapeHtml(art.easyDesc)}</p>
+            <div style="font-size:0.76rem;color:var(--ink-muted);"><strong>Materials:</strong> ${escapeHtml(art.materials)}</div>
+            <button class="btn btn-outline btn-sm" type="button" data-art-site="${escapeHtml(art.siteId)}" style="align-self:flex-start;margin-top:4px;">Explore Monument →</button>
+          </article>
+        `).join("")}
+      </div>
+
+      <!-- HERITAGE STORIES & LIVING CULTURE -->
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Short Easy Reads</div>
+          <h2 class="section-title">Heritage Stories &amp; Living Culture</h2>
+          <p class="section-desc">Read short cultural stories from around the world and mark each one complete (+15 XP).</p>
+        </div>
+      </div>
+
+      <div class="culture-grid">
+        ${stories.map((st) => {
+          const isRead = readStories.includes(st.id);
+          return `
+            <article class="culture-card">
+              <div class="site-meta"><span>${escapeHtml(st.region)}</span><span>${escapeHtml(st.readTime)}</span></div>
+              <h4>${escapeHtml(st.title)}</h4>
+              <p>${escapeHtml(st.story)}</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+                <button class="btn ${isRead ? "btn-sage" : "btn-primary"} btn-sm" type="button" data-read-story="${escapeHtml(st.id)}">${isRead ? "✓ Story Read" : "Mark Read (+15 XP)"}</button>
+                <button class="btn btn-outline btn-sm" type="button" data-art-site="${escapeHtml(st.siteId)}">Open Lesson</button>
+              </div>
+            </article>
+          `;
+        }).join("")}
       </div>
 
       <!-- PICTURE & VIDEO TEXTBOOK LESSONS (PROMPT 6) -->
@@ -480,6 +552,26 @@
     });
 
     document.getElementById("homeViewAllBtn").addEventListener("click", () => switchTab("explore"));
+    document.getElementById("trackerJournalBtn").addEventListener("click", () => switchTab("journal"));
+
+    document.querySelectorAll("[data-art-site]").forEach((btn) => {
+      btn.addEventListener("click", () => openLesson(btn.dataset.artSite));
+    });
+
+    document.querySelectorAll("[data-read-story]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sid = btn.dataset.readStory;
+        if (!Array.isArray(state.readStories)) state.readStories = [];
+        if (!state.readStories.includes(sid)) {
+          state.readStories.push(sid);
+          addXP(15, "Culture story read!");
+        } else {
+          state.readStories = state.readStories.filter((x) => x !== sid);
+          saveState();
+        }
+        renderHome();
+      });
+    });
 
     document.querySelectorAll("[data-hub-go]").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.hubGo));
