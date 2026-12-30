@@ -51,8 +51,8 @@
 
 ## How to Run
 
-### Web App
-Open `index.html` directly in any modern browser — no build step or package installation required. All accounts and student progress persist locally in `localStorage` / `sessionStorage`.
+### Web App (100% Offline-First)
+Open `index.html` directly in any modern browser, or serve it locally — `sw.js` pre-caches the entire app, Easy English lessons, quizzes, maps, and all 14 illustrations for **100% offline study**. All accounts and student progress persist locally in `localStorage` / `sessionStorage`.
 
 ### Android APK (Java + Gradle + Capacitor)
 A ready-to-install debug APK built with **Java (JDK 21)**, **Capacitor 7**, and **Gradle** is available at:

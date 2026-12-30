@@ -10,7 +10,8 @@ const files = [
   "data.js",
   "auth.js",
   "app.js",
-  "manifest.json"
+  "manifest.json",
+  "sw.js"
 ];
 
 function copyDir(src, dest) {

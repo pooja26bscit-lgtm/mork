@@ -458,8 +458,8 @@
               <h4>${escapeHtml(v.title)}</h4>
               <p>${escapeHtml(v.easySummary)}</p>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" type="button" data-play-video="${escapeHtml(v.siteId)}">▶ Play Story Video</button>
-                <a class="btn btn-outline btn-sm" href="${escapeHtml(v.youtubeQuery)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">YouTube ↗</a>
+                <button class="btn btn-primary btn-sm" type="button" data-play-video="${escapeHtml(v.siteId)}">▶ Play Offline Video</button>
+                <a class="btn btn-outline btn-sm" href="${escapeHtml(v.youtubeQuery)}" data-yt-link="${escapeHtml(v.siteId)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">YouTube ↗</a>
               </div>
             </div>
           </article>
@@ -579,6 +579,16 @@
 
     document.querySelectorAll("[data-play-video]").forEach((el) => {
       el.addEventListener("click", () => openLesson(el.dataset.playVideo, "video"));
+    });
+
+    document.querySelectorAll("[data-yt-link]").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (!navigator.onLine) {
+          e.preventDefault();
+          showToast("You are offline — playing built-in offline Story Video!");
+          openLesson(link.dataset.ytLink, "video");
+        }
+      });
     });
 
     document.querySelectorAll("[data-home-site]").forEach((card) => {
@@ -2898,7 +2908,23 @@
     });
   }
 
+  function registerOfflineSupport() {
+    const updatePill = () => {
+      const pill = document.getElementById("offlineStatusPill");
+      if (!pill) return;
+      pill.textContent = navigator.onLine ? "✓ Offline Ready" : "✓ Offline Mode";
+    };
+    window.addEventListener("online", updatePill);
+    window.addEventListener("offline", updatePill);
+    updatePill();
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+  }
+
   function init() {
+    registerOfflineSupport();
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
     bindAuthEvents();
     const existing = AUTH.getSession();
