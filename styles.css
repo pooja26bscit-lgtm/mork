@@ -3062,6 +3062,52 @@ img { display: block; max-width: 100%; }
   color: var(--ink-soft);
 }
 
+/* ---------- Star Emoji Important-Point Bookmarks ---------- */
+.star-point-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.3px solid var(--line-strong);
+  background: var(--bg-elev);
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: transform 0.14s, background 0.14s, color 0.14s;
+}
+
+.star-point-btn:hover {
+  transform: scale(1.04);
+  border-color: var(--ink);
+}
+
+.star-point-btn.starred {
+  background: var(--ink);
+  color: var(--bg-elev);
+  border-color: var(--ink);
+}
+
+.callout-with-star {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.starred-point-card {
+  background: var(--bg-elev);
+  border: 1.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 15px 17px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
 /* ---------- Learner Progress Tracker & Culture Cards ---------- */
 .tracker-card {
   background: var(--bg-elev);

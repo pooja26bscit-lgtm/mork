@@ -22,6 +22,7 @@
     quizzesTaken: 0,
     matchWins: 0,
     readStories: [],
+    starredPoints: [],
     recentSearches: [],
     theme: localStorage.getItem(THEME_KEY) || "light"
   });
@@ -157,7 +158,8 @@
     document.getElementById("navLearnedCount").textContent = `${state.learned.length}`;
     document.getElementById("navCardCount").textContent = `${state.masteredCards.length}/${DATA.sites.length}`;
     const bmBadge = document.getElementById("navBookmarkCount");
-    if (bmBadge) bmBadge.textContent = `${state.bookmarks.length}`;
+    const starredCount = Array.isArray(state.starredPoints) ? state.starredPoints.length : 0;
+    if (bmBadge) bmBadge.textContent = `${state.bookmarks.length + starredCount}`;
   }
 
   function siteImageMarkup(site, cls = "") {
@@ -401,7 +403,10 @@
             <h4>${escapeHtml(art.title)}</h4>
             <p>${escapeHtml(art.easyDesc)}</p>
             <div style="font-size:0.76rem;color:var(--ink-muted);"><strong>Materials:</strong> ${escapeHtml(art.materials)}</div>
-            <button class="btn btn-outline btn-sm" type="button" data-art-site="${escapeHtml(art.siteId)}" style="align-self:flex-start;margin-top:4px;">Explore Monument →</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+              <button class="btn btn-outline btn-sm" type="button" data-art-site="${escapeHtml(art.siteId)}">Explore Monument →</button>
+              ${renderStarButton({ id: `art:${art.id}`, siteId: art.siteId, siteName: art.title, label: art.category, text: art.easyDesc })}
+            </div>
           </article>
         `).join("")}
       </div>
@@ -426,6 +431,7 @@
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
                 <button class="btn ${isRead ? "btn-sage" : "btn-primary"} btn-sm" type="button" data-read-story="${escapeHtml(st.id)}">${isRead ? "✓ Story Read" : "Mark Read (+15 XP)"}</button>
                 <button class="btn btn-outline btn-sm" type="button" data-art-site="${escapeHtml(st.siteId)}">Open Lesson</button>
+                ${renderStarButton({ id: `story:${st.id}`, siteId: st.siteId, siteName: st.title, label: st.region, text: st.story })}
               </div>
             </article>
           `;
@@ -553,6 +559,7 @@
 
     document.getElementById("homeViewAllBtn").addEventListener("click", () => switchTab("explore"));
     document.getElementById("trackerJournalBtn").addEventListener("click", () => switchTab("journal"));
+    bindStarButtons(document.getElementById("homeDashboard"));
 
     document.querySelectorAll("[data-art-site]").forEach((btn) => {
       btn.addEventListener("click", () => openLesson(btn.dataset.artSite));
@@ -1218,55 +1225,151 @@
     });
   }
 
+  function isPointStarred(pointId) {
+    return Array.isArray(state.starredPoints) && state.starredPoints.some((p) => p.id === pointId);
+  }
+
+  function toggleStarPoint({ id, siteId, siteName, label, text }) {
+    if (!Array.isArray(state.starredPoints)) state.starredPoints = [];
+    const idx = state.starredPoints.findIndex((p) => p.id === id);
+    if (idx === -1) {
+      state.starredPoints.unshift({ id, siteId, siteName, label, text });
+      showToast("⭐ Important point bookmarked!");
+    } else {
+      state.starredPoints.splice(idx, 1);
+      showToast("☆ Removed from starred points");
+    }
+    saveState();
+    if (activeTab === "bookmarks") renderBookmarks();
+    if (activeTab === "home") renderHome();
+    if (currentModalSiteId) renderModalDialog();
+  }
+
+  function renderStarButton(point) {
+    const starred = isPointStarred(point.id);
+    return `<button class="star-point-btn ${starred ? "starred" : ""}" type="button"
+      data-star-id="${escapeHtml(point.id)}"
+      data-star-site="${escapeHtml(point.siteId)}"
+      data-star-sname="${escapeHtml(point.siteName)}"
+      data-star-label="${escapeHtml(point.label)}"
+      data-star-text="${escapeHtml(point.text)}"
+      aria-label="${starred ? "Remove star bookmark" : "Star this important point"}"
+      title="${starred ? "Starred in Bookmarks" : "Bookmark important point with star"}">
+      ${starred ? "⭐ Starred" : "☆ Bookmark"}
+    </button>`;
+  }
+
+  function bindStarButtons(root = document) {
+    root.querySelectorAll("[data-star-id]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleStarPoint({
+          id: btn.dataset.starId,
+          siteId: btn.dataset.starSite,
+          siteName: btn.dataset.starSname,
+          label: btn.dataset.starLabel,
+          text: btn.dataset.starText
+        });
+      });
+    });
+  }
+
   /* ---------- Dedicated Bookmarks View ---------- */
   function renderBookmarks() {
     const box = document.getElementById("bookmarksContainer");
     const savedSites = state.bookmarks
       .map((id) => DATA.sites.find((s) => s.id === id))
       .filter(Boolean);
+    const starred = Array.isArray(state.starredPoints) ? state.starredPoints : [];
 
-    if (!savedSites.length) {
+    if (!savedSites.length && !starred.length) {
       box.innerHTML = `<div class="empty-state">
         <h3 style="margin:0 0 8px;font-family:var(--font-display);">No bookmarks saved yet</h3>
-        <p style="margin:0 0 16px;">Tap the bookmark icon on any heritage site to pin it here for quick school revision.</p>
+        <p style="margin:0 0 16px;">Tap <strong>☆ Bookmark</strong> on any important point inside a lesson, or bookmark any heritage monument card to save it here.</p>
         <button class="btn btn-primary btn-sm" type="button" id="bmGoExploreBtn">Explore Monuments</button>
       </div>`;
       document.getElementById("bmGoExploreBtn").addEventListener("click", () => switchTab("explore"));
       return;
     }
 
-    box.innerHTML = `<div class="card-grid">
-      ${savedSites.map((site) => {
-        const learned = state.learned.includes(site.id);
-        const extra = (DATA.bookmarkExtras && DATA.bookmarkExtras[site.id]) || {};
-        return `
-          <article class="site-card" data-bm-site="${escapeHtml(site.id)}" tabindex="0" role="button">
-            <div class="site-media">
-              ${siteImageMarkup(site)}
-              <div class="media-badges">
-                <span class="era-pill">${escapeHtml(site.era)}</span>
-                <button class="bookmark-fab saved" type="button" data-bookmark="${escapeHtml(site.id)}" aria-label="Remove bookmark" title="Remove">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-                </button>
-              </div>
-              ${learned ? `<span class="learned-ribbon">✓ Learned</span>` : ""}
+    const starredHtml = `
+      <div style="margin-bottom:26px;">
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Quick Revision Notes</div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">⭐ Starred Important Points (${starred.length})</h3>
+          </div>
+        </div>
+        ${starred.length ? starred.map((pt) => `
+          <div class="starred-point-card">
+            <div>
+              <div style="font-size:0.74rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted);margin-bottom:4px;">⭐ ${escapeHtml(pt.siteName)} · ${escapeHtml(pt.label)}</div>
+              <div style="font-size:0.93rem;line-height:1.5;color:var(--ink);">${escapeHtml(pt.text)}</div>
             </div>
-            <div class="site-body">
-              <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
-              <h3 class="site-title">${escapeHtml(site.name)}</h3>
-              <p class="site-summary">${escapeHtml(site.summary)}</p>
-              ${extra.journalPrompt ? `<div class="bm-prompt-box" style="margin-bottom:10px;"><strong>1-Sentence Journal Prompt:</strong> ${escapeHtml(extra.journalPrompt)}</div>` : ""}
-              <div class="bm-challenge-bar" style="margin-top:auto;">
-                <button class="btn btn-primary btn-sm" type="button" data-bm-quiz3="${escapeHtml(site.id)}">3-Q Quiz</button>
-                <button class="btn btn-outline btn-sm" type="button" data-bm-myth60="${escapeHtml(site.id)}">⏱ 60s True/Myth</button>
-                <button class="btn btn-soft btn-sm" type="button" data-bm-note="${escapeHtml(site.id)}">✎ Journal</button>
-              </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" type="button" data-bm-open="${escapeHtml(pt.siteId)}">Lesson</button>
+              <button class="star-point-btn starred" type="button" data-unstar-id="${escapeHtml(pt.id)}" title="Remove star">⭐ Remove</button>
             </div>
-          </article>
-        `;
-      }).join("")}
-    </div>`;
+          </div>
+        `).join("") : `<div class="note-list-item" style="color:var(--ink-soft);font-size:0.9rem;">No starred points yet. Open any lesson and tap <strong>☆ Bookmark</strong> next to an important point to save it here!</div>`}
+      </div>
+    `;
 
+    const sitesHtml = savedSites.length ? `
+      <div>
+        <div class="section-head" style="margin-bottom:12px;">
+          <div>
+            <div class="section-eyebrow">Saved Lessons</div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Bookmarked Heritage Sites (${savedSites.length})</h3>
+          </div>
+        </div>
+        <div class="card-grid">
+          ${savedSites.map((site) => {
+            const learned = state.learned.includes(site.id);
+            const extra = (DATA.bookmarkExtras && DATA.bookmarkExtras[site.id]) || {};
+            return `
+              <article class="site-card" data-bm-site="${escapeHtml(site.id)}" tabindex="0" role="button">
+                <div class="site-media">
+                  ${siteImageMarkup(site)}
+                  <div class="media-badges">
+                    <span class="era-pill">${escapeHtml(site.era)}</span>
+                    <button class="bookmark-fab saved" type="button" data-bookmark="${escapeHtml(site.id)}" aria-label="Remove bookmark" title="Remove">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                  </div>
+                  ${learned ? `<span class="learned-ribbon">✓ Learned</span>` : ""}
+                </div>
+                <div class="site-body">
+                  <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
+                  <h3 class="site-title">${escapeHtml(site.name)}</h3>
+                  <p class="site-summary">${escapeHtml(site.summary)}</p>
+                  ${extra.journalPrompt ? `<div class="bm-prompt-box" style="margin-bottom:10px;"><strong>1-Sentence Journal Prompt:</strong> ${escapeHtml(extra.journalPrompt)}</div>` : ""}
+                  <div class="bm-challenge-bar" style="margin-top:auto;">
+                    <button class="btn btn-primary btn-sm" type="button" data-bm-quiz3="${escapeHtml(site.id)}">3-Q Quiz</button>
+                    <button class="btn btn-outline btn-sm" type="button" data-bm-myth60="${escapeHtml(site.id)}">⏱ 60s True/Myth</button>
+                    <button class="btn btn-soft btn-sm" type="button" data-bm-note="${escapeHtml(site.id)}">✎ Journal</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    ` : "";
+
+    box.innerHTML = starredHtml + sitesHtml;
+
+    box.querySelectorAll("[data-bm-open]").forEach((btn) => {
+      btn.addEventListener("click", () => openLesson(btn.dataset.bmOpen));
+    });
+    box.querySelectorAll("[data-unstar-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.starredPoints = (state.starredPoints || []).filter((p) => p.id !== btn.dataset.unstarId);
+        saveState();
+        showToast("☆ Removed from starred points");
+        renderBookmarks();
+      });
+    });
     box.querySelectorAll("[data-bm-site]").forEach((card) => {
       card.addEventListener("click", (e) => {
         if (e.target.closest("button")) return;
@@ -2254,10 +2357,21 @@
             ${isSpeaking ? "⏸ Stop Voice" : "🔊 Listen in Easy English"}
           </button>
         </div>
-        ${site.easyExplain ? `<div class="callout" style="margin-top:0;"><strong>Easy Summary:</strong> ${escapeHtml(site.easyExplain)}</div>` : ""}
+        ${site.easyExplain ? `
+          <div class="callout callout-with-star" style="margin-top:0;">
+            <div><strong>Easy Summary:</strong> ${escapeHtml(site.easyExplain)}</div>
+            ${renderStarButton({ id: `${site.id}:easy`, siteId: site.id, siteName: site.name, label: "Easy Summary", text: site.easyExplain })}
+          </div>
+        ` : ""}
         ${site.story.map((p) => `<p style="margin:0 0 12px;font-size:0.96rem;line-height:1.65;">${escapeHtml(p)}</p>`).join("")}
-        <div class="callout"><strong>Why It Matters:</strong> ${escapeHtml(site.whyItMatters)}</div>
-        <div class="callout gold"><strong>Fun Secret Fact:</strong> ${escapeHtml(site.secretFact)}</div>
+        <div class="callout callout-with-star">
+          <div><strong>Why It Matters:</strong> ${escapeHtml(site.whyItMatters)}</div>
+          ${renderStarButton({ id: `${site.id}:why`, siteId: site.id, siteName: site.name, label: "Why It Matters", text: site.whyItMatters })}
+        </div>
+        <div class="callout gold callout-with-star">
+          <div><strong>Fun Secret Fact:</strong> ${escapeHtml(site.secretFact)}</div>
+          ${renderStarButton({ id: `${site.id}:secret`, siteId: site.id, siteName: site.name, label: "Secret Fact", text: site.secretFact })}
+        </div>
         <h4 style="margin:18px 0 6px;font-family:var(--font-display);">Easy Word Guide</h4>
         <div style="font-size:0.82rem;color:var(--ink-muted);">Tap any word below to read its simple meaning:</div>
         <div class="glossary-chips">
@@ -2271,7 +2385,10 @@
         <div class="arch-list">
           ${site.architecture.map((a, idx) => `
             <div class="arch-card">
-              <div class="arch-num">${idx + 1}</div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <div class="arch-num" style="margin-bottom:0;">${idx + 1}</div>
+                ${renderStarButton({ id: `${site.id}:arch:${idx}`, siteId: site.id, siteName: site.name, label: a.title, text: a.detail })}
+              </div>
               <h4 style="margin:0 0 6px;font-family:var(--font-display);font-size:1.05rem;">${escapeHtml(a.title)}</h4>
               <p style="margin:0;font-size:0.88rem;color:var(--ink-soft);">${escapeHtml(a.detail)}</p>
             </div>
@@ -2389,6 +2506,7 @@
 
     document.getElementById("modalCloseBtn").addEventListener("click", closeLesson);
     document.getElementById("modalBmBtn").addEventListener("click", () => toggleBookmark(site.id));
+    bindStarButtons(document.getElementById("lessonDialog"));
     document.querySelectorAll("[data-mtab]").forEach((t) => {
       t.addEventListener("click", () => {
         stopSpeech();
@@ -2526,6 +2644,10 @@
     state.learned.forEach((id) => {
       const s = DATA.sites.find((x) => x.id === id);
       if (s) lines.push(`- ${s.name} (${s.location}, ${s.yearLabel})`);
+    });
+    lines.push("", "STARRED IMPORTANT POINTS:");
+    (state.starredPoints || []).forEach((pt) => {
+      lines.push(`- [${pt.siteName} · ${pt.label}] ${pt.text}`);
     });
     lines.push("", "FIELD NOTES:");
     Object.entries(state.notes).forEach(([id, txt]) => {
