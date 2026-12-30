@@ -793,54 +793,54 @@ window.MARKIVA_DATA = {
 
   gradeCurricula: {
     "Primary (Grades 1–4)": {
-      shortLabel: "Grades 1–4",
-      track: "Young Explorers Track",
-      headline: "Stories, Wonders & Living Traditions",
-      intro: "Simple, exciting culture and heritage essentials for young students — discover famous buildings, festivals, music, and why we take care of our past.",
-      examTip: "Remember: heritage is like a treasure chest passed from grandparents to you — monuments, stories, songs, and food all count!",
-      dailyQuote: "Every old building has a story to tell if we stop and listen closely.",
-      recommendedSites: ["great-pyramid", "taj-mahal", "great-wall", "chichen-itza"],
+      shortLabel: "Std 1–4",
+      track: "India Young Explorers (Std 1–4)",
+      headline: "Stories, Indian Wonders & Living Traditions",
+      intro: "Simple, fun culture and heritage lessons for Indian school students — learn about famous Indian monuments, festivals, folk music, and keeping our surroundings clean.",
+      examTip: "Remember: Heritage is like a treasure box passed from our grandparents to us — monuments, festivals, folk songs, and traditional food all count!",
+      dailyQuote: "From the Taj Mahal in Agra to temples in Tamil Nadu, every old building in India tells a proud story.",
+      recommendedSites: ["taj-mahal", "brihadeeswarar-temple", "great-pyramid", "great-wall"],
       pillars: [
-        { num: "01", title: "What Is Culture?", summary: "The way people live, celebrate festivals, cook traditional food, speak languages, and share art and music." },
-        { num: "02", title: "Famous Wonders", summary: "Huge stone pyramids, white marble palaces, and winding mountain walls built by clever people long ago." },
-        { num: "03", title: "Respect & Care", summary: "Why we never write on monument walls, keep historic parks clean, and listen politely to elders' stories." },
-        { num: "04", title: "Fun Memory Game", summary: "Learn faster by matching each monument picture with its cool secret fact in the Match Game." }
+        { num: "01", title: "What Is Indian Culture?", summary: "The way we live, celebrate Diwali, Pongal, Eid, and Onam, cook traditional food, speak languages, and share music and dance." },
+        { num: "02", title: "Famous Wonders", summary: "White marble domes in Agra, tall granite temples in Thanjavur, stone pyramids in Egypt, and long mountain walls." },
+        { num: "03", title: "Care for Monuments", summary: "Never write on monument walls, keep heritage parks clean, and respect local traditions." },
+        { num: "04", title: "Fun Memory Game", summary: "Learn easily by matching each monument picture with its cool secret fact in the Match Game." }
       ],
-      quickTopics: ["Festivals & Traditions", "Wonders of the World", "Keeping Monuments Clean", "Folk Music & Stories"],
+      quickTopics: ["Indian Festivals", "Famous Monuments", "Clean Heritage", "Folk Music & Dance"],
       primaryAction: { label: "Play Match Game", tab: "match" }
     },
     "Middle School (Grades 5–8)": {
-      shortLabel: "Grades 5–8",
-      track: "Junior Historians Track",
-      headline: "Civilizations, Engineering & Global Heritage",
-      intro: "Core school heritage essentials connecting geography, timelines, ancient engineering breakthroughs, and UNESCO World Heritage conservation.",
-      examTip: "Map tip: always link a monument to its river, mountain, or trade route — geography explains how and why it was built!",
-      dailyQuote: "Heritage connects our geography classrooms with the brilliant builders who stood here centuries before us.",
-      recommendedSites: ["brihadeeswarar-temple", "petra", "colosseum", "machu-picchu"],
+      shortLabel: "Std 5–8",
+      track: "India Junior Historians (Std 5–8 · NCERT/State)",
+      headline: "Indian Empires, Engineering & World Heritage",
+      intro: "Easy-to-understand school heritage lessons linking Indian history (Chola & Mughal eras) with world civilizations, timelines, and UNESCO protection.",
+      examTip: "Map & exam tip: Always connect a monument to its river or trade route — like the Yamuna River at Agra or the Kaveri delta near Thanjavur!",
+      dailyQuote: "Understanding India's Chola stone builders and Mughal artisans helps us appreciate world heritage everywhere.",
+      recommendedSites: ["brihadeeswarar-temple", "taj-mahal", "petra", "colosseum"],
       pillars: [
-        { num: "01", title: "Ancient Civilizations", summary: "Compare how Egypt, Rome, Greece, China, the Chola Dynasty, and the Inca solved climate and building challenges." },
-        { num: "02", title: "Smart Engineering", summary: "Mortar-free granite joints, sticky-rice lime mortar, underground drainage beds, and desert rainwater dams." },
-        { num: "03", title: "UNESCO Protection", summary: "How nations cooperate to shield endangered historic sites from weathering, pollution, and mass tourism." },
-        { num: "04", title: "Timeline Mastery", summary: "Order key eras cleanly: Ancient (pre-500 BCE), Classical, Medieval Golden Age, and Early Modern." }
+        { num: "01", title: "Great Empires", summary: "Compare India's Chola Dynasty and Mughal Empire with ancient Egypt, Rome, Greece, China, and the Inca." },
+        { num: "02", title: "Smart Indian Engineering", summary: "See how Brihadeeswarar Temple stands without cement and how Taj Mahal towers tilt outward for earthquake safety." },
+        { num: "03", title: "UNESCO Protection", summary: "Learn how India and the world protect heritage sites from monsoon rain, pollution, and heavy crowds." },
+        { num: "04", title: "Timeline Mastery", summary: "Remember key periods easily: Ancient World, Classical Era, Medieval Golden Age, and Early Modern." }
       ],
-      quickTopics: ["Water Engineering", "Trade & Silk Road", "UNESCO World Heritage", "Ancient Astronomy"],
+      quickTopics: ["Chola & Mughal Art", "Water Engineering", "UNESCO Sites in India", "Timelines"],
       primaryAction: { label: "Open World Atlas", tab: "map" }
     },
     "High School (Grades 9–12)": {
-      shortLabel: "Grades 9–12",
-      track: "Heritage Scholars Track",
+      shortLabel: "Std 9–12",
+      track: "India Board Exam Track (Std 9–12 · CBSE/ICSE)",
       headline: "Architecture, Culture & Saving Our Past",
-      intro: "Clear, exam-ready lessons in simple English — understand building styles, how cultures shared ideas, and how we protect old monuments.",
-      examTip: "Easy essay trick: 1) Name one building feature, 2) Explain how it works in simple words, 3) Tell why it helped people.",
-      dailyQuote: "Every old building is like an open storybook showing how people lived, thought, and solved problems.",
-      recommendedSites: ["parthenon", "angkor-wat", "taj-mahal", "himeji-castle"],
+      intro: "Clear, board-exam-ready lessons in simple Indian English — understand building styles, cultural exchange along the Silk Road, and heritage conservation.",
+      examTip: "Board exam trick: 1) Name one building feature (like Pietra Dura or Vimana), 2) Explain how it works in simple words, 3) Tell why it helped people.",
+      dailyQuote: "Every monument in India and across the world is like an open history book carved in stone and marble.",
+      recommendedSites: ["taj-mahal", "brihadeeswarar-temple", "parthenon", "angkor-wat"],
       pillars: [
-        { num: "01", title: "Building Styles", summary: "Spot key styles easily: Greek columns, Mughal gardens, South Indian stone towers, Khmer lotus towers, and African mudbrick." },
-        { num: "02", title: "Sharing Ideas", summary: "See how traders and travelers shared building ideas across countries — like Greek columns inspiring Petra in Jordan." },
-        { num: "03", title: "Nature-Friendly Design", summary: "Learn how mud walls keep Djenne cool, water moats steady Angkor Wat, and loose-fit stones keep Machu Picchu safe." },
-        { num: "04", title: "Easy Exam Notes", summary: "Save clear study points in Field Notes and copy ready-made citations for school projects." }
+        { num: "01", title: "Indian & World Styles", summary: "Spot key styles easily: Dravidian stone vimanas, Indo-Islamic charbagh gardens, Greek columns, and Khmer lotus towers." },
+        { num: "02", title: "Silk Road Exchange", summary: "See how Indian traders, weavers, and artists shared ideas, spices, and building styles across Asia and Europe." },
+        { num: "03", title: "Nature-Friendly Design", summary: "Learn how thick mud walls cool rooms, water moats steady temples, and loose-fit stones survive earthquakes." },
+        { num: "04", title: "Easy Board Notes", summary: "Save clear study points with ⭐ Star Bookmarks and copy ready-made citations for school projects." }
       ],
-      quickTopics: ["Building Styles", "Shared Ideas", "Earthquake Safety", "Easy Exam Notes"],
+      quickTopics: ["Dravidian & Mughal Styles", "Silk Road Trade", "Earthquake Safety", "Board Exam Notes"],
       primaryAction: { label: "Start 10-Question Exam", tab: "quiz" }
     },
     "College / University": {
@@ -937,18 +937,18 @@ window.MARKIVA_DATA = {
   ],
 
   stdHighlights: {
-    "Std 1": "My Home, Family Festivals & Clean Surroundings",
-    "Std 2": "Local Heritage, Traditional Clothes & Folk Songs",
-    "Std 3": "National Monuments, Maps & Early Stories",
+    "Std 1": "My Home, Indian Festivals & Clean Surroundings",
+    "Std 2": "Local Heritage, Traditional Dress & Folk Songs",
+    "Std 3": "Indian Monuments, Maps & Early Stories",
     "Std 4": "Wonders of India & the World, Rivers & Heritage Care",
-    "Std 5": "Early Civilizations, Pyramids & Ancient Trade Routes",
-    "Std 6": "Ancient Empires: Egypt, Greece, Rome & Chola Art",
-    "Std 7": "Medieval Golden Age: Temples, Forts & Architecture",
-    "Std 8": "Cultural Synthesis, Museums & Heritage Preservation",
-    "Std 9": "World History Revolutions, Heritage & Civic Identity",
-    "Std 10": "Board Exam Focus: Heritage, Culture & Conservation",
-    "Std 11": "Architectural History, Archaeology & World Civilizations",
-    "Std 12": "Comparative Historiography, UNESCO Policy & Research"
+    "Std 5": "Early Civilizations, Chola Builders & Trade Routes",
+    "Std 6": "Ancient Empires: India, Egypt, Greece & Rome",
+    "Std 7": "Medieval India: Brihadeeswarar Temple, Forts & Art",
+    "Std 8": "Cultural Exchange, Museums & Heritage Preservation",
+    "Std 9": "World History, Indian Heritage & Civic Identity",
+    "Std 10": "Board Exam Focus: Indian Culture, Taj Mahal & Conservation",
+    "Std 11": "Indian & World Architecture, Archaeology & Civilizations",
+    "Std 12": "Comparative Heritage, UNESCO Policy & Research"
   },
 
   videoLessons: [
