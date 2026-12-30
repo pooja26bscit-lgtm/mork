@@ -57,6 +57,10 @@
   let mythIdx = 0;
   let mythAnswered = false;
   let mythScore = 0;
+  let mythSecondsLeft = 60;
+  let mythTimerHandle = null;
+  let mythTopicList = [];
+  let mythTopicLabel = "World Heritage";
   let searchCategory = "all";
   let selectedRegion = "All";
   let selectedEra = "All";
@@ -289,6 +293,14 @@
                 </div>
               </div>
             </div>
+            <div class="bm-prompt-box">
+              <strong>1-Sentence Journal Prompt:</strong> ${escapeHtml((DATA.bookmarkExtras["great-wall"] || {}).journalPrompt || "Write one sentence about why Silk Road trade connected distant cultures.")}
+            </div>
+            <div class="bm-challenge-bar">
+              <button id="featQuiz3Btn" class="btn btn-primary btn-sm" type="button">3-Question Quiz</button>
+              <button id="featMyth60Btn" class="btn btn-outline btn-sm" type="button">⏱ 60s True or Myth</button>
+              <button id="featPromptBtn" class="btn btn-soft btn-sm" type="button">✎ Write 1-Sentence Note</button>
+            </div>
           </section>
         </div>
 
@@ -436,7 +448,22 @@
 
     // Wire Mockup Card Actions
     document.getElementById("openScannerBtn").addEventListener("click", openScanModal);
-    document.getElementById("featuredSilkRoadCard").addEventListener("click", () => openLesson("great-wall", "video"));
+    document.getElementById("featuredSilkRoadCard").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      openLesson("great-wall", "video");
+    });
+    document.getElementById("featQuiz3Btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      startBookmarkQuiz3("great-wall");
+    });
+    document.getElementById("featMyth60Btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openMythModal("great-wall");
+    });
+    document.getElementById("featPromptBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openLesson("great-wall", "notes");
+    });
     document.getElementById("actSearchTopicBtn").addEventListener("click", () => {
       switchTab("search");
       setTimeout(() => document.getElementById("hubSearchInput")?.focus(), 120);
@@ -446,7 +473,7 @@
       startQuiz("quick");
     });
     document.getElementById("actHistoryNotesBtn").addEventListener("click", () => switchTab("journal"));
-    document.getElementById("actMythFactBtn").addEventListener("click", openMythModal);
+    document.getElementById("actMythFactBtn").addEventListener("click", () => openMythModal());
 
     document.getElementById("homeStdSelect").addEventListener("change", (e) => {
       changeStudentGrade(e.target.value);
@@ -575,49 +602,96 @@
     });
   }
 
-  /* ---------- Myth or Fact Modal ---------- */
-  function openMythModal() {
+  /* ---------- 60-Second True or Myth Modal (Prompt 9) ---------- */
+  function stopMythTimer() {
+    clearInterval(mythTimerHandle);
+    mythTimerHandle = null;
+  }
+
+  function closeMythModal() {
+    stopMythTimer();
+    document.getElementById("mythModal").classList.remove("open");
+  }
+
+  function openMythModal(siteId = null) {
+    stopMythTimer();
     mythIdx = 0;
     mythAnswered = false;
     mythScore = 0;
+    mythSecondsLeft = 60;
+
+    const all = [...(DATA.mythFacts || [])];
+    if (siteId) {
+      const site = DATA.sites.find((s) => s.id === siteId);
+      mythTopicLabel = site ? site.name : "Bookmark Topic";
+      const match = all.filter((m) => m.siteId === siteId);
+      const rest = all.filter((m) => m.siteId !== siteId).sort(() => Math.random() - 0.5);
+      mythTopicList = [...match, ...rest].slice(0, 6);
+    } else {
+      mythTopicLabel = "World Heritage";
+      mythTopicList = all.sort(() => Math.random() - 0.5).slice(0, 6);
+    }
+
+    document.getElementById("mythModalTitle").textContent = `60s True or Myth · ${mythTopicLabel}`;
     document.getElementById("mythModal").classList.add("open");
+
+    mythTimerHandle = setInterval(() => {
+      mythSecondsLeft -= 1;
+      const clockEl = document.getElementById("mythClockValue");
+      if (clockEl) clockEl.textContent = `${Math.max(0, mythSecondsLeft)}s`;
+      if (mythSecondsLeft <= 0) {
+        stopMythTimer();
+        mythIdx = mythTopicList.length;
+        renderMythModal();
+      }
+    }, 1000);
+
     renderMythModal();
   }
 
   function renderMythModal() {
-    const list = DATA.mythFacts || [];
+    const list = mythTopicList;
     const body = document.getElementById("mythModalBody");
-    if (mythIdx >= list.length) {
+    if (mythIdx >= list.length || mythSecondsLeft <= 0) {
+      stopMythTimer();
+      const reason = mythSecondsLeft <= 0 ? "Time's up! 60 seconds finished." : "60-second round complete!";
       body.innerHTML = `
         <div style="text-align:center;padding:12px 0;">
-          <div class="section-eyebrow">Challenge Complete</div>
+          <div class="section-eyebrow">${escapeHtml(reason)}</div>
           <h3 style="margin:6px 0 8px;font-family:var(--font-display);font-size:2rem;">${mythScore} / ${list.length}</h3>
-          <p style="margin:0 0 18px;color:var(--ink-soft);">Awesome critical thinking! You earned +20 XP.</p>
-          <button id="mythDoneBtn" class="btn btn-primary btn-sm" type="button">Done</button>
+          <p style="margin:0 0 18px;color:var(--ink-soft);">Great thinking on <strong>${escapeHtml(mythTopicLabel)}</strong>! You earned +20 XP.</p>
+          <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+            <button id="mythPlayAgainBtn" class="btn btn-outline btn-sm" type="button">Play 60s Again</button>
+            <button id="mythDoneBtn" class="btn btn-primary btn-sm" type="button">Done</button>
+          </div>
         </div>
       `;
-      document.getElementById("mythDoneBtn").addEventListener("click", () => {
-        document.getElementById("mythModal").classList.remove("open");
-      });
+      document.getElementById("mythPlayAgainBtn").addEventListener("click", () => openMythModal());
+      document.getElementById("mythDoneBtn").addEventListener("click", closeMythModal);
       return;
     }
 
     const item = list[mythIdx];
+    const pct = Math.round((mythSecondsLeft / 60) * 100);
     body.innerHTML = `
-      <div style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);margin-bottom:8px;">Card ${mythIdx + 1} of ${list.length} · Score: ${mythScore}</div>
+      <div class="myth-timer-row">
+        <span>Card ${mythIdx + 1} of ${list.length} · Score: ${mythScore}</span>
+        <span class="myth-clock">⏱ <span id="mythClockValue">${mythSecondsLeft}s</span></span>
+      </div>
+      <div class="progress-line" style="margin-bottom:14px;"><div class="progress-line-fill" style="width:${pct}%"></div></div>
       <div class="mk-card" style="margin-bottom:16px;">
-        <p style="margin:0;font-family:var(--font-display);font-size:1.2rem;line-height:1.35;">“${escapeHtml(item.statement)}”</p>
+        <p style="margin:0;font-family:var(--font-display);font-size:1.16rem;line-height:1.38;">“${escapeHtml(item.statement)}”</p>
       </div>
       ${!mythAnswered ? `
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <button class="btn btn-outline" type="button" data-mf="Myth">✗ Myth</button>
-          <button class="btn btn-primary" type="button" data-mf="Fact">✓ Fact</button>
+          <button class="btn btn-primary" type="button" data-mf="Fact">✓ True</button>
         </div>
       ` : `
         <div class="callout" style="margin-top:0;">
-          <strong>Answer: ${escapeHtml(item.answer)}</strong> — ${escapeHtml(item.explanation)}
+          <strong>Answer: ${item.answer === "Fact" ? "True" : "Myth"}</strong> — ${escapeHtml(item.explanation)}
         </div>
-        <button id="mythNextBtn" class="btn btn-primary" style="width:100%;" type="button">${mythIdx + 1 === list.length ? "Finish Challenge (+20 XP)" : "Next Statement →"}</button>
+        <button id="mythNextBtn" class="btn btn-primary" style="width:100%;" type="button">${mythIdx + 1 === list.length ? "Finish Round (+20 XP)" : "Next Statement →"}</button>
       `}
     `;
 
@@ -633,7 +707,7 @@
       nextBtn.addEventListener("click", () => {
         mythIdx += 1;
         mythAnswered = false;
-        if (mythIdx >= list.length) addXP(20, "Completed Myth or Fact!");
+        if (mythIdx >= list.length) addXP(20, "Completed 60s True or Myth!");
         renderMythModal();
       });
     }
@@ -1024,6 +1098,7 @@
     box.innerHTML = `<div class="card-grid">
       ${savedSites.map((site) => {
         const learned = state.learned.includes(site.id);
+        const extra = (DATA.bookmarkExtras && DATA.bookmarkExtras[site.id]) || {};
         return `
           <article class="site-card" data-bm-site="${escapeHtml(site.id)}" tabindex="0" role="button">
             <div class="site-media">
@@ -1040,9 +1115,11 @@
               <div class="site-meta"><span>${escapeHtml(site.region)}</span><span>${escapeHtml(site.yearLabel)}</span></div>
               <h3 class="site-title">${escapeHtml(site.name)}</h3>
               <p class="site-summary">${escapeHtml(site.summary)}</p>
-              <div class="site-foot">
-                <span>${escapeHtml(site.gradeBand)}</span>
-                <span class="site-foot-cta">Open lesson →</span>
+              ${extra.journalPrompt ? `<div class="bm-prompt-box" style="margin-bottom:10px;"><strong>1-Sentence Journal Prompt:</strong> ${escapeHtml(extra.journalPrompt)}</div>` : ""}
+              <div class="bm-challenge-bar" style="margin-top:auto;">
+                <button class="btn btn-primary btn-sm" type="button" data-bm-quiz3="${escapeHtml(site.id)}">3-Q Quiz</button>
+                <button class="btn btn-outline btn-sm" type="button" data-bm-myth60="${escapeHtml(site.id)}">⏱ 60s True/Myth</button>
+                <button class="btn btn-soft btn-sm" type="button" data-bm-note="${escapeHtml(site.id)}">✎ Journal</button>
               </div>
             </div>
           </article>
@@ -1052,9 +1129,18 @@
 
     box.querySelectorAll("[data-bm-site]").forEach((card) => {
       card.addEventListener("click", (e) => {
-        if (e.target.closest("[data-bookmark]")) return;
+        if (e.target.closest("button")) return;
         openLesson(card.dataset.bmSite);
       });
+    });
+    box.querySelectorAll("[data-bm-quiz3]").forEach((btn) => {
+      btn.addEventListener("click", (e) => { e.stopPropagation(); startBookmarkQuiz3(btn.dataset.bmQuiz3); });
+    });
+    box.querySelectorAll("[data-bm-myth60]").forEach((btn) => {
+      btn.addEventListener("click", (e) => { e.stopPropagation(); openMythModal(btn.dataset.bmMyth60); });
+    });
+    box.querySelectorAll("[data-bm-note]").forEach((btn) => {
+      btn.addEventListener("click", (e) => { e.stopPropagation(); openLesson(btn.dataset.bmNote, "notes"); });
     });
     box.querySelectorAll("[data-bookmark]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
@@ -1587,6 +1673,11 @@
     let pool = [...siteQs, ...extraQs];
 
     if (mode === "site" && siteId) {
+      const bmExtra = DATA.bookmarkExtras && DATA.bookmarkExtras[siteId];
+      if (bmExtra && Array.isArray(bmExtra.quiz3) && bmExtra.quiz3.length === 3) {
+        const sName = (DATA.sites.find((s) => s.id === siteId) || {}).name || "Bookmark";
+        return bmExtra.quiz3.map((q) => ({ ...q, siteId, siteName: sName }));
+      }
       pool = pool.filter((q) => q.siteId === siteId);
     } else {
       pool.sort(() => Math.random() - 0.5);
@@ -1598,6 +1689,12 @@
       }
     }
     return pool;
+  }
+
+  function startBookmarkQuiz3(siteId) {
+    closeLesson();
+    switchTab("quiz");
+    startQuiz("site", siteId);
   }
 
   function startQuiz(mode, siteId = null) {
@@ -2090,9 +2187,11 @@
         </div>
       `;
     } else if (currentModalTab === "notes") {
+      const bmExtra = (DATA.bookmarkExtras && DATA.bookmarkExtras[site.id]) || {};
       tabBody = `
-        <p style="margin:0 0 10px;color:var(--ink-soft);font-size:0.92rem;">Write reflections, exam study points, or questions for class about <strong>${escapeHtml(site.name)}</strong>. Saved automatically on this device.</p>
-        <textarea id="siteNotesInput" class="notes-textarea" placeholder="Example: The outward-leaning minarets were an earthquake safety design...">${escapeHtml(noteText)}</textarea>
+        ${bmExtra.journalPrompt ? `<div class="callout" style="margin-top:0;"><strong>1-Sentence Journal Prompt:</strong> ${escapeHtml(bmExtra.journalPrompt)}</div>` : ""}
+        <p style="margin:0 0 10px;color:var(--ink-soft);font-size:0.92rem;">Write your one-sentence answer or study notes about <strong>${escapeHtml(site.name)}</strong>. Saved automatically on this device.</p>
+        <textarea id="siteNotesInput" class="notes-textarea" placeholder="Write your 1-sentence reflection here...">${escapeHtml(noteText)}</textarea>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" type="button" id="saveNotesBtn">Save Field Note</button>
           <button class="btn btn-outline btn-sm" type="button" id="copyCitationBtn">Copy Study Citation</button>
@@ -2138,7 +2237,10 @@
       <div class="modal-body">${tabBody}</div>
 
       <div class="modal-footer">
-        <button class="btn btn-outline btn-sm" type="button" id="quizThisSiteBtn">Quiz This Site</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" type="button" id="quizThisSiteBtn">3-Question Quiz</button>
+          <button class="btn btn-soft btn-sm" type="button" id="mythThisSiteBtn">⏱ 60s True or Myth</button>
+        </div>
         <button class="btn ${learned ? "btn-sage" : "btn-accent"}" type="button" id="markLearnedBtn">
           ${learned ? "✓ Marked as Learned" : "Mark as Learned (+50 XP)"}
         </button>
@@ -2241,9 +2343,12 @@
     }
 
     document.getElementById("quizThisSiteBtn").addEventListener("click", () => {
+      startBookmarkQuiz3(site.id);
+    });
+
+    document.getElementById("mythThisSiteBtn").addEventListener("click", () => {
       closeLesson();
-      switchTab("quiz");
-      startQuiz("site", site.id);
+      openMythModal(site.id);
     });
 
     document.getElementById("markLearnedBtn").addEventListener("click", () => {
@@ -2569,8 +2674,8 @@
     document.getElementById("browseAllFromBmBtn").addEventListener("click", () => switchTab("explore"));
     document.getElementById("closeScanModalBtn").addEventListener("click", closeScanModal);
     document.getElementById("scanModal").addEventListener("click", (e) => { if (e.target.id === "scanModal") closeScanModal(); });
-    document.getElementById("closeMythModalBtn").addEventListener("click", () => document.getElementById("mythModal").classList.remove("open"));
-    document.getElementById("mythModal").addEventListener("click", (e) => { if (e.target.id === "mythModal") document.getElementById("mythModal").classList.remove("open"); });
+    document.getElementById("closeMythModalBtn").addEventListener("click", closeMythModal);
+    document.getElementById("mythModal").addEventListener("click", (e) => { if (e.target.id === "mythModal") closeMythModal(); });
 
     document.querySelectorAll("[data-go-tab]").forEach((el) => {
       el.addEventListener("click", (e) => {

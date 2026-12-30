@@ -956,36 +956,177 @@ window.MARKIVA_DATA = {
 
   mythFacts: [
     {
+      siteId: "great-wall",
       statement: "The Great Wall of China is easily visible from the Moon with the naked eye.",
       answer: "Myth",
       explanation: "Although over 21,000 km long, the Wall is only as wide as a two-lane road — far too narrow to spot unaided from the Moon."
     },
     {
+      siteId: "taj-mahal",
       statement: "The Taj Mahal's four corner minarets tilt slightly outward on purpose.",
       answer: "Fact",
       explanation: "Mughal engineers angled them outward so that in an earthquake, the towers would fall away from the central mausoleum."
     },
     {
+      siteId: "petra",
       statement: "Al-Khazneh ('The Treasury') in Petra was built to store a secret king's gold bank.",
       answer: "Myth",
       explanation: "Despite its nickname, archaeologists believe Al-Khazneh was actually carved as a monumental royal tomb."
     },
     {
+      siteId: "chichen-itza",
       statement: "Clapping in front of El Castillo at Chichen Itza produces an echo like a quetzal bird.",
       answer: "Fact",
       explanation: "The stepped risers reflect sound waves in a chirping pattern remarkably similar to the sacred quetzal bird."
     },
     {
+      siteId: "machu-picchu",
       statement: "Nearly 60% of the engineering work at Machu Picchu is hidden underground.",
       answer: "Fact",
       explanation: "Giant gravel and stone drainage layers lie beneath the citadel to stop mountain rain from triggering landslides."
     },
     {
+      siteId: "parthenon",
       statement: "The Parthenon in Athens was originally plain white marble with zero paint.",
       answer: "Myth",
       explanation: "Scientific trace analysis proves classical Greek temples shone brightly in blues, reds, and gold accents!"
+    },
+    {
+      siteId: "brihadeeswarar-temple",
+      statement: "Builders used strong cement to glue the granite blocks of Brihadeeswarar Temple together.",
+      answer: "Myth",
+      explanation: "Chola builders used zero cement! They cut the heavy granite blocks so neatly that they lock together by weight alone."
+    },
+    {
+      siteId: "great-pyramid",
+      statement: "The Great Pyramid stayed the tallest building on Earth for nearly 3,800 years.",
+      answer: "Fact",
+      explanation: "From around 2560 BCE until the 1300s CE, no human-made building was taller than Khufu's Great Pyramid."
+    },
+    {
+      siteId: "colosseum",
+      statement: "The Colosseum had 76 numbered doors so 50,000 people could exit in under 15 minutes.",
+      answer: "Fact",
+      explanation: "Roman builders invented numbered radial exits — the exact same idea used in modern sports stadiums."
+    },
+    {
+      siteId: "himeji-castle",
+      statement: "Himeji Castle looks like it has 5 stories outside, and inside it also has exactly 5 floors.",
+      answer: "Myth",
+      explanation: "It looks like 5 stories from outside, but inside there are 6 floors plus a hidden basement!"
+    },
+    {
+      siteId: "angkor-wat",
+      statement: "Angkor Wat's giant water moat helps stop the heavy stone towers from sinking.",
+      answer: "Fact",
+      explanation: "The moat keeps the sandy soil damp and steady underneath all year round."
+    },
+    {
+      siteId: "djenne-mosque",
+      statement: "Every spring, the whole town of Djenne gathers with music to put fresh mud on the mosque walls.",
+      answer: "Fact",
+      explanation: "During the Crépissage festival, neighbors climb the wooden poles and coat the mudbrick walls together."
     }
   ],
+
+  bookmarkExtras: {
+    "taj-mahal": {
+      journalPrompt: "In one sentence, explain why tilting the Taj Mahal's four corner towers outward is a smart safety idea.",
+      quiz3: [
+        { question: "Why was the Taj Mahal built?", options: ["As a fort for soldiers", "To honor Mumtaz Mahal", "As a royal market", "As a lighthouse"], correct: 1, explanation: "Emperor Shah Jahan built it in Agra to remember his wife, Mumtaz Mahal." },
+        { question: "Why do the four corner towers lean slightly outward?", options: ["To catch more wind", "So they fall away from the tomb in an earthquake", "Because the river moved them", "To hold giant flags"], correct: 1, explanation: "Angling them outward keeps the main white marble building safe if a tower ever falls." },
+        { question: "What is 'Pietra Dura' on the Taj Mahal?", options: ["A type of garden pool", "Colorful stones fitted neatly into white marble", "A loud bell", "A wooden bridge"], correct: 1, explanation: "Artists pressed colorful shiny stones into carved marble to make flower patterns." }
+      ]
+    },
+    "brihadeeswarar-temple": {
+      journalPrompt: "Write one sentence about how Chola builders stacked heavy granite stones without using any cement.",
+      quiz3: [
+        { question: "What holds the granite blocks of Brihadeeswarar Temple together?", options: ["Thick cement", "Tight puzzle-fit stone joints", "Iron chains", "Clay mud"], correct: 1, explanation: "Chola builders cut the stones so neatly that they lock together by their own weight." },
+        { question: "About how heavy is the single stone on top of the main tower?", options: ["1 ton", "10 tons", "80 tons", "500 tons"], correct: 2, explanation: "The top stone weighs about 80 tons and was likely rolled up a long dirt ramp." },
+        { question: "What can we learn from the Tamil writing on the temple walls?", options: ["Dancers, music, and old village life", "Weather forecasts", "Modern train maps", "Space travel"], correct: 0, explanation: "The carved writing acts like a stone history book of Chola art and daily life." }
+      ]
+    },
+    "great-pyramid": {
+      journalPrompt: "In one sentence, describe one clever thing ancient Egyptians did to build the Great Pyramid.",
+      quiz3: [
+        { question: "How long was the Great Pyramid the tallest building on Earth?", options: ["About 200 years", "About 900 years", "Nearly 3,800 years", "100 years"], correct: 2, explanation: "It held the world height record from around 2560 BCE until the 1300s CE." },
+        { question: "Which directions do the pyramid's four sides line up with?", options: ["Random directions", "North, South, East, and West", "Only toward the sea", "Only toward mountains"], correct: 1, explanation: "Builders used the stars and water trenches to align the base almost perfectly with true compass points." },
+        { question: "Why are there empty spaces above the King's Room?", options: ["To hide gold", "To spread out the crushing weight of stones above", "To store water", "To keep pets"], correct: 1, explanation: "Those relieving chambers take heavy stone pressure off the ceiling." }
+      ]
+    },
+    "petra": {
+      journalPrompt: "Write one sentence explaining how Petra survived in a dry desert with very little rain.",
+      quiz3: [
+        { question: "How were Petra's famous rock buildings made?", options: ["Stacked from bricks", "Carved top-down into pink cliffs", "Built from wood", "Poured from concrete"], correct: 1, explanation: "Workers carved from the top of the cliff downward so they needed fewer ladders." },
+        { question: "How did Petra get drinking water in the dry desert?", options: ["Clay water pipes, dams, and underground tanks", "Melting snow trucks", "Ocean pipelines", "Giant windmills"], correct: 0, explanation: "The Nabataeans were water experts who caught rare desert rain in dams and cisterns." },
+        { question: "What is the narrow rock canyon entrance to Petra called?", options: ["The Siq", "The Vimana", "The Keep", "The Charbagh"], correct: 0, explanation: "Visitors walk through the 1.2 km narrow sandstone gorge called The Siq." }
+      ]
+    },
+    "colosseum": {
+      journalPrompt: "In one sentence, explain how the Colosseum's 76 doors are similar to sports stadiums today.",
+      quiz3: [
+        { question: "About how many people could sit inside the Colosseum?", options: ["5,000", "15,000", "50,000", "200,000"], correct: 2, explanation: "Rome's biggest stadium held roughly 50,000 spectators." },
+        { question: "What did the 76 numbered doors help people do?", options: ["Cook dinner", "Walk in and out in under 15 minutes", "Park chariots", "Catch fish"], correct: 1, explanation: "Numbered exits kept huge crowds moving smoothly — just like modern stadiums." },
+        { question: "What was hidden beneath the sandy stadium floor?", options: ["A swimming lake", "Tunnels and wooden lifts for scenery", "A subway train", "A flower farm"], correct: 1, explanation: "The underground Hypogeum used lifts and trapdoors to raise props into the arena." }
+      ]
+    },
+    "parthenon": {
+      journalPrompt: "Write one sentence about why Greek builders added tiny curves to the Parthenon's floor and columns.",
+      quiz3: [
+        { question: "Why did Parthenon builders make columns slightly wider in the middle?", options: ["To save marble", "So our eyes see them as straight and balanced", "Because stones melted", "To hold water"], correct: 1, explanation: "Dead-straight lines can look pinched from far away, so tiny curves fix that eye trick." },
+        { question: "What is the high rocky hill in Athens where the Parthenon stands called?", options: ["Acropolis", "Siq", "Charbagh", "Cenote"], correct: 0, explanation: "Acropolis means 'high city' — the rocky hilltop above Athens." },
+        { question: "Was the Parthenon always plain white?", options: ["Yes, never painted", "No, parts were painted bright blue, red, and gold", "It was painted green", "It was made of wood"], correct: 1, explanation: "Tiny paint traces show it originally had bright blue, red, and gold colors." }
+      ]
+    },
+    "machu-picchu": {
+      journalPrompt: "In one sentence, explain why Machu Picchu's stone walls stay safe during earthquakes.",
+      quiz3: [
+        { question: "Why don't Machu Picchu's walls fall apart in earthquakes?", options: ["They use steel glue", "Stones fit tightly with no cement so they can shake and settle back", "They are made of rubber", "They float on water"], correct: 1, explanation: "Dry-stone blocks wiggle safely during tremors and settle back into place." },
+        { question: "How much of Machu Picchu's building work is hidden underground?", options: ["5%", "20%", "About 60%", "99%"], correct: 2, explanation: "Deep gravel and rock drains hide underground to keep mountain rain from causing landslides." },
+        { question: "Why did the Inca cut flat steps into the steep mountain?", options: ["For race tracks", "To grow food and stop mudslides", "For parking", "To mine coal"], correct: 1, explanation: "Terrace steps created flat farmland and held the mountain soil steady." }
+      ]
+    },
+    "chichen-itza": {
+      journalPrompt: "Write one sentence about how the Maya pyramid at Chichen Itza works like a calendar.",
+      quiz3: [
+        { question: "What do the four stairways (91 steps each) plus the top platform add up to?", options: ["100", "250", "365 days in a year", "500"], correct: 2, explanation: "4 × 91 + 1 = 365, matching the days of the solar year." },
+        { question: "What does clapping in front of the pyramid stairs sound like?", options: ["Thunder", "A quetzal bird chirping", "A drum", "Ocean waves"], correct: 1, explanation: "The stepped risers bounce sound back like a bird's chirp." },
+        { question: "What shape does sunlight draw on the stairs twice a year?", options: ["A giant bird", "A snake sliding down", "A boat", "A crown"], correct: 1, explanation: "March and September sunlight casts triangular snake shadows down the steps." }
+      ]
+    },
+    "great-wall": {
+      journalPrompt: "In one sentence, write why the Great Wall and Silk Road were important for both safety and trade.",
+      quiz3: [
+        { question: "What kitchen ingredient made Ming Great Wall mortar super strong?", options: ["Honey", "Cooked sticky rice soup", "Olive oil", "Milk"], correct: 1, explanation: "Builders mixed sticky rice soup with lime to create an ultra-strong natural glue." },
+        { question: "How did soldiers send fast messages along the Wall?", options: ["Carrier pigeons only", "Smoke by day and fire by night from towers", "Telephones", "Drums"], correct: 1, explanation: "Watchtowers relayed smoke and fire signals across long mountain ridges." },
+        { question: "Can you easily see the Great Wall from the Moon with your eyes?", options: ["Yes, it glows", "No, it is long but as narrow as a two-lane road", "Yes, in winter", "Yes, at night"], correct: 1, explanation: "That's a famous myth — it's far too narrow to spot unaided from the Moon." }
+      ]
+    },
+    "himeji-castle": {
+      journalPrompt: "In one sentence, describe one clever trick Himeji Castle used to protect itself from fire or attackers.",
+      quiz3: [
+        { question: "Why is Himeji Castle covered in thick white plaster?", options: ["To look like snow", "To protect the wooden castle from fire and rain", "To hide gold", "Because paint ran out"], correct: 1, explanation: "White shikkui lime plaster keeps wood safe from fire and weather." },
+        { question: "How many floors are hidden inside Himeji's 5-story outside look?", options: ["3 floors", "5 floors", "6 floors plus a basement", "10 floors"], correct: 2, explanation: "It looks like 5 stories outside, but hides 6 floors and a basement inside." },
+        { question: "What helps absorb earthquake shaking inside the castle?", options: ["Two giant cypress tree trunks", "Water tanks", "Sandbags", "Steel springs"], correct: 0, explanation: "Two massive wooden pillars run straight up through the middle to keep it steady." }
+      ]
+    },
+    "angkor-wat": {
+      journalPrompt: "Write one sentence explaining why the giant water moat around Angkor Wat is so helpful.",
+      quiz3: [
+        { question: "What important job does Angkor Wat's giant moat do?", options: ["Powers windmills", "Keeps sandy soil damp so heavy towers don't sink", "Holds fishing boats", "Cools lava"], correct: 1, explanation: "Steady water underground keeps the sandy earth firm beneath the stone towers." },
+        { question: "What shape do Angkor Wat's five towers look like?", options: ["Pyramids", "Blooming lotus buds", "Ships", "Stars"], correct: 1, explanation: "The five carved towers are shaped like lotus flower buds." },
+        { question: "What is carved along the 800-meter stone walls?", options: ["Math formulas", "Stories, festivals, and daily life", "Maps of Europe", "Star charts"], correct: 1, explanation: "Long bas-relief carvings tell lively stories in stone." }
+      ]
+    },
+    "djenne-mosque": {
+      journalPrompt: "In one sentence, explain why the annual mud-plastering festival brings the town of Djenne together.",
+      quiz3: [
+        { question: "What is the Great Mosque of Djenne built from?", options: ["White marble", "Sun-dried mud bricks (adobe)", "Granite blocks", "Glass"], correct: 1, explanation: "It is the largest mudbrick building on Earth." },
+        { question: "What do the wooden poles sticking out of the walls do?", options: ["Hold flags", "Work as built-in ladders for yearly repairs", "Catch rain", "Hang bells"], correct: 1, explanation: "During the yearly festival, townspeople climb the toron poles to replaster the walls." },
+        { question: "How do thick mud walls help in the hot desert climate?", options: ["They heat the room", "They block daytime heat and keep the inside cool", "They make wind", "They reflect snow"], correct: 1, explanation: "Thick adobe walls act like natural air conditioning." }
+      ]
+    }
+  },
 
   badges: [
     { id: "first-step", title: "First Footstep", icon: "compass", desc: "Mark your first heritage site as learned.", check: (s) => s.learned.length >= 1 },
